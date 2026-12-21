@@ -1,0 +1,69 @@
+name: Update YouTube
+# YouTube Music コーナーの曲リスト（youtube.json）を YouTube Data API で作り直す。
+# 毎週月曜の朝と、手動の「Run workflow」で動く。検索は 1 日 100 回までなので、題（56 個）ごとに 1 回だけ。
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 18 * * 0"
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch videos
+        env:
+          YT_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import html, json, os, time, urllib.parse, urllib.request, urllib.error
+          key = os.environ.get("YT_KEY", "")
+          if not key:
+              raise SystemExit("Secrets に YOUTUBE_API_KEY がありません")
+          THEMES = ["夜", "雨", "海", "花", "星", "風", "空", "街", "光", "夢", "春", "夏", "秋", "冬", "月", "雪", "青", "赤", "白", "朝", "夕焼け", "記憶", "手紙", "約束", "旅", "駅", "電車", "部屋", "窓", "鏡", "煙草", "珈琲", "夜明け", "東京", "銀河", "宇宙", "花火", "向日葵", "桜", "雨上がり", "嘘", "孤独", "さよなら", "ただいま", "おやすみ", "誰か", "僕ら", "未来", "少年", "少女", "ダンス", "ラジオ", "ネオン", "群青"]
+          # 前回の結果を残しておき、今回取れなかった題はそのまま使う
+          out = {}
+          if os.path.exists("youtube.json"):
+              try: out = json.load(open("youtube.json", encoding="utf-8"))
+              except Exception: out = {}
+          for t in THEMES:
+              q = urllib.parse.urlencode({"part": "snippet", "type": "video", "videoCategoryId": "10", "videoEmbeddable": "true",
+                                          "videoSyndicated": "true", "regionCode": "JP", "relevanceLanguage": "ja",
+                                          "maxResults": 30, "q": t + " 曲", "key": key})
+              try:
+                  with urllib.request.urlopen("https://www.googleapis.com/youtube/v3/search?" + q, timeout=30) as r:
+                      data = json.load(r)
+              except urllib.error.HTTPError as e:
+                  print("error", t, e.code, e.read()[:300])
+                  if e.code == 403:   # 1 日の上限に達したら、ここまでの分で保存する
+                      break
+                  continue
+              items = []
+              for x in data.get("items", []):
+                  v = x.get("id", {}).get("videoId"); sn = x.get("snippet", {})
+                  if not v: continue
+                  a = sn.get("channelTitle", "").replace(" - Topic", "")
+                  th = (sn.get("thumbnails", {}).get("medium") or sn.get("thumbnails", {}).get("default") or {}).get("url", "")
+                  items.append({"v": v, "n": html.unescape(sn.get("title", "")), "a": a, "art": th})
+              if items:
+                  out[t] = items
+              print(t, len(items))
+              time.sleep(0.5)
+          if not out:
+              raise SystemExit("動画が1件も取れなかった")
+          with open("youtube.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+          PY
+      - name: Commit and redeploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add youtube.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update YouTube list"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
