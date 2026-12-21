@@ -1,0 +1,56 @@
+name: Update tracks
+# 曲リスト（tracks.json）を iTunes Search API から作り直す。毎週月曜の朝と、手動の「Run workflow」で動く
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 18 * * 0"
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch songs
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.parse, urllib.request
+          THEMES = ["夜", "雨", "海", "花", "星", "風", "空", "街", "光", "夢", "春", "夏", "秋", "冬", "月", "雪", "青", "赤", "白", "朝", "夕焼け", "記憶", "手紙", "約束", "旅", "駅", "電車", "部屋", "窓", "鏡", "煙草", "珈琲", "夜明け", "東京", "銀河", "宇宙", "花火", "向日葵", "桜", "雨上がり", "嘘", "孤独", "さよなら", "ただいま", "おやすみ", "誰か", "僕ら", "未来", "少年", "少女", "ダンス", "ラジオ", "ネオン", "群青"]
+          out = {}
+          for t in THEMES:
+              q = urllib.parse.urlencode({"country": "JP", "lang": "ja_jp", "media": "music", "entity": "song", "limit": 60, "term": t})
+              data = None
+              for attempt in range(3):
+                  try:
+                      req = urllib.request.Request("https://itunes.apple.com/search?" + q, headers={"User-Agent": "Mozilla/5.0"})
+                      with urllib.request.urlopen(req, timeout=30) as r:
+                          data = json.load(r)
+                      break
+                  except Exception as e:
+                      print("retry", t, e)
+                      time.sleep(15)
+              if data:
+                  items = [{"n": x["trackName"], "a": x.get("artistName", ""), "art": x.get("artworkUrl100", ""),
+                            "p": x["previewUrl"], "u": x.get("trackViewUrl", "")}
+                           for x in data.get("results", []) if x.get("previewUrl") and x.get("trackName")]
+                  if items:
+                      out[t] = items
+                  print(t, len(items))
+              time.sleep(3.5)
+          if not out:
+              raise SystemExit("曲が1件も取れなかった")
+          with open("tracks.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+          PY
+      - name: Commit and redeploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add tracks.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update tracks"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
