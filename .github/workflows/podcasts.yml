@@ -1,0 +1,124 @@
+name: Update podcasts
+# ポッドキャストの本のリスト（podcasts.json）を作り直す。
+#   it … iTunes Search API で探した日本の番組（登録いらず）
+#   px … Podcast Index の日本語の人気番組（Secrets に PODCASTINDEX_KEY と PODCASTINDEX_SECRET があるときだけ）
+# 毎週月曜の朝と、手動の「Run workflow」で動く。
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 19 * * 0"
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch podcasts
+        env:
+          PI_KEY: ${{ secrets.PODCASTINDEX_KEY }}
+          PI_SECRET: ${{ secrets.PODCASTINDEX_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, time, urllib.parse, urllib.request
+          import xml.etree.ElementTree as ET
+          UA = {"User-Agent": "LibraryOfPosts/1.0 (+https://github.com)"}
+          def get(url, headers=None, timeout=20):
+              req = urllib.request.Request(url, headers={**UA, **(headers or {})})
+              with urllib.request.urlopen(req, timeout=timeout) as r:
+                  return r.read()
+          def date(s):
+              m = re.search(r"(\d{1,2}) (\w{3}) (\d{4})", s or "")
+              if not m: return ""
+              mon = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split().index(m.group(2)) + 1 if m.group(2) in "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec" else 0
+              return f"{m.group(3)}/{mon}/{int(m.group(1))}" if mon else m.group(3)
+          def episodes_from_rss(feed):
+              # RSS から新しい回を 8 つ（https の音声だけ）
+              root = ET.fromstring(get(feed, timeout=25))
+              eps = []
+              for item in root.iter("item"):
+                  enc = item.find("enclosure")
+                  if enc is None: continue
+                  u = enc.get("url", "")
+                  if not u.startswith("https://"): continue
+                  t = (item.findtext("title") or "").strip()
+                  eps.append({"t": t[:120], "u": u, "d": date(item.findtext("pubDate"))})
+                  if len(eps) >= 8: break
+              return eps
+          out = {"it": [], "px": []}
+          if os.path.exists("podcasts.json"):
+              try: out.update(json.load(open("podcasts.json", encoding="utf-8")))
+              except Exception: pass
+
+          # ---- iTunes ----
+          TOPICS = ["ニュース", "雑談", "音楽", "映画", "本", "歴史", "科学", "英語", "ビジネス", "テクノロジー",
+                    "お笑い", "ラジオ", "アニメ", "ゲーム", "スポーツ", "旅", "料理", "心理", "哲学", "睡眠"]
+          shows, seen = [], set()
+          for t in TOPICS:
+              q = urllib.parse.urlencode({"media": "podcast", "country": "JP", "lang": "ja_jp", "limit": 6, "term": t})
+              try:
+                  res = json.loads(get("https://itunes.apple.com/search?" + q)).get("results", [])
+              except Exception as e:
+                  print("itunes error", t, e); time.sleep(5); continue
+              for x in res:
+                  feed = x.get("feedUrl")
+                  if not feed or feed in seen: continue
+                  seen.add(feed)
+                  try:
+                      eps = episodes_from_rss(feed)
+                  except Exception as e:
+                      print("rss error", feed, e); continue
+                  if not eps: continue
+                  shows.append({"n": x.get("collectionName", ""), "a": x.get("artistName", ""), "art": x.get("artworkUrl600") or x.get("artworkUrl100", ""),
+                                "l": x.get("collectionViewUrl", ""), "g": t, "eps": eps})
+              print("itunes", t, len(shows))
+              time.sleep(3.5)   # iTunes は 1 分に 20 回くらいまで
+          if shows: out["it"] = shows
+
+          # ---- Podcast Index ----
+          key, secret = os.environ.get("PI_KEY", ""), os.environ.get("PI_SECRET", "")
+          if key and secret:
+              def pi(path, params):
+                  now = str(int(time.time()))
+                  h = {"X-Auth-Key": key, "X-Auth-Date": now, "Authorization": hashlib.sha1((key + secret + now).encode()).hexdigest()}
+                  return json.loads(get("https://api.podcastindex.org/api/1.0/" + path + "?" + urllib.parse.urlencode(params), h))
+              feeds = []
+              try:
+                  feeds = pi("podcasts/trending", {"max": 60, "lang": "ja"}).get("feeds", [])
+              except Exception as e:
+                  print("pi trending error", e)
+              px = []
+              for f in feeds:
+                  try:
+                      items = pi("episodes/byfeedid", {"id": f["id"], "max": 8}).get("items", [])
+                  except Exception as e:
+                      print("pi episodes error", f.get("id"), e); continue
+                  eps = [{"t": (i.get("title") or "")[:120], "u": i.get("enclosureUrl", ""),
+                          "d": time.strftime("%Y/%-m/%-d", time.gmtime(i.get("datePublished", 0))) if i.get("datePublished") else ""}
+                         for i in items if (i.get("enclosureUrl") or "").startswith("https://")]
+                  if not eps: continue
+                  px.append({"n": f.get("title", ""), "a": f.get("author", ""), "art": f.get("artwork") or f.get("image", ""),
+                             "l": f.get("link") or f.get("url", ""), "eps": eps})
+                  time.sleep(0.3)
+              print("podcast index", len(px))
+              if px: out["px"] = px
+          else:
+              print("PODCASTINDEX_KEY / PODCASTINDEX_SECRET がないので Podcast Index は飛ばします")
+
+          if not out["it"] and not out["px"]:
+              raise SystemExit("番組が 1 つも取れなかった")
+          with open("podcasts.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+          PY
+      - name: Commit and redeploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add podcasts.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update podcasts"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
