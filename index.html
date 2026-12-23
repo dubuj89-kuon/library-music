@@ -508,6 +508,7 @@
       <div style="margin-top:10px;font-weight:600">表示の設定</div>
       <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="liteChk" style="width:auto"> 軽量モード（光の筋・遠くのホールなどを省いて軽くする）</label>
       <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="pianoChk" style="width:auto"> ピアノの音を消す（ミュート）</label>
+      <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="pcSnd" style="width:auto"> 近くのパソコンの音を聞く</label>
       <div id="sensRow" style="font-size:13px">マウスの感度：<b id="sensV"></b><input type="range" id="sens" min="0.3" max="3" step="0.1" style="padding:0;width:100%" aria-label="マウスの感度"></div>
       <div style="font-size:13px">ほかの人をくわしく表示する距離：<b id="avRv"></b>（近い順に最大5人）</div>
       <input type="range" id="avR" min="0" max="30" step="1" style="padding:0">
@@ -555,7 +556,7 @@
         });
         return c;
       })(),
-      locateFile: function (p) { return p + '?v=1797999622'; },   // 更新したときに古い index.wasm が使われないように
+      locateFile: function (p) { return p + '?v=1798001682'; },   // 更新したときに古い index.wasm が使われないように
       print: function (t) { console.log(t); },
       printErr: function (t) { console.warn(t); },
       setStatus: function (t) {
@@ -1656,7 +1657,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       };
     })();
   </script>
-  <script async type="text/javascript" src="index.js?v=1797999622"></script>
+  <script async type="text/javascript" src="index.js?v=1798001682"></script>
 
   <script>
     // ---- みんなで：Supabase Realtime で同じ部屋の人と位置・スタンプを送り合う ----
@@ -2364,15 +2365,16 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
 
       // ---- 表示の設定：軽量モードと、ほかの人をくわしく描く距離 ----
       var phone = isTouch && Math.min(screen.width, screen.height) < 600;
-      var conf = { lite: phone, avR: phone ? 10 : 15, sens: 1 };
-      try { var c0 = JSON.parse(localStorage.getItem('view_conf') || 'null'); if (c0) { conf.lite = !!c0.lite; conf.avR = +c0.avR; if (+c0.sens > 0) conf.sens = +c0.sens; } } catch (e) {}
+      var conf = { lite: phone, avR: phone ? 10 : 15, sens: 1, pcSnd: true };
+      try { var c0 = JSON.parse(localStorage.getItem('view_conf') || 'null'); if (c0) { conf.lite = !!c0.lite; conf.avR = +c0.avR; if (+c0.sens > 0) conf.sens = +c0.sens; if (c0.pcSnd === false) conf.pcSnd = false; } } catch (e) {}
       function applyConf() {
         Module.lite = conf.lite; Module.mouseSens = conf.sens; $('sens').value = conf.sens; $('sensV').textContent = conf.sens.toFixed(1) + ' 倍'; $('sensRow').style.display = isTouch ? 'none' : '';
         Module.pixScale = Math.min(window.devicePixelRatio || 1, conf.lite ? 1.5 : 2);   // 3D をどれだけ細かく描くか（変えるとすぐ反映）
-        $('liteChk').checked = conf.lite; $('avR').value = conf.avR; $('avRv').textContent = conf.avR + 'm';
+        $('liteChk').checked = conf.lite; $('pcSnd').checked = conf.pcSnd; $('avR').value = conf.avR; $('avRv').textContent = conf.avR + 'm';
         try { localStorage.setItem('view_conf', JSON.stringify(conf)); } catch (e) {}
       }
       $('liteChk').onchange = function () { conf.lite = this.checked; applyConf(); };
+      $('pcSnd').onchange = function () { conf.pcSnd = this.checked; applyConf(); };
       $('sens').oninput = function () { conf.sens = +this.value; applyConf(); };
       $('avR').oninput = function () { conf.avR = +this.value; applyConf(); };
       applyConf();
@@ -2388,7 +2390,33 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         var win = $('pcWin'), scr = $('pcScr'), slot = $('pcSlot'), low = $('pcLow'), opened = false, view = '', dirty = true, near = false, farT = 0;
         var awake = false, seat = false, mouse = false, aimOn = false, aimEl = null, aimT = 0, sleepT = 0;   // 3D の画面を直接さわるときの状態
         function using() { return opened || (awake && (seat || mouse)); }
-        function hear() { if (cur) { if (cur.P) cur.P.mute(!using()); if (cur.v) cur.v.muted = !using() || S.by === myId; } }
+        // 音：使っている人にはそのまま、近くにいる人には距離に合わせた大きさで聞こえる（iPhone は音量を変えられないので、近くに入ったら鳴る）
+        var dst = 99, FAR = isTouch ? 7 : 10;
+        function level() {
+          if (using()) return 1;
+          if (!conf.pcSnd || !/^(nico|yt|share)$/.test(S.a) || dst > FAR + (cur && cur.on ? 0.8 : 0)) return 0;
+          if (document.body.classList.contains('reading') && !$('reader').classList.contains('show')) return 0;   // 自分の本で曲を聴いている間は消す
+          return isTouch ? 1 : Math.max(0.04, Math.pow(1 - Math.max(0, Math.min(dst, FAR) - 2.5) / (FAR - 2.5), 1.4));
+        }
+        function hear(force) {
+          var c = cur, L = level(); if (!c || (!c.P && !c.v)) return;
+          if (using()) c.block = 0; else if (c.block) L = 0;
+          if (L > 0 && !c.on && !using() && c.P && !c.P.playing()) L = 0;   // 消音で動きだしてから、音を出す
+          var on = L > 0;
+          if (on !== c.on || force === true) { c.on = on; c.np = 0; if (c.P) c.P.mute(!on); if (c.v) c.v.muted = !on || S.by === myId; if (on) c.vol = -1; }
+          if (on && Math.abs(L - c.vol) > 0.03) { c.vol = L; if (c.P && c.P.vol) c.P.vol(L); if (c.v) c.v.volume = L; }
+        }
+        function stuck() { return S.p && (cur.v ? cur.v.srcObject && cur.v.paused : cur.P && !cur.P.playing() && !(cur.P.ended && cur.P.ended())); }
+        setInterval(function () {
+          hear(); var c = cur, n = performance.now(); if (!c || !c.on || using()) return;
+          // 端末が「さわるまで音を出さない」決まりで止めたとき：消音で続けて、次にさわったときにもう一度鳴らす
+          if (!stuck()) { c.np = 0; return; } if (!c.np) { c.np = n; return; }
+          if (n - c.np > 1500) { c.block = 1; hear(); if (c.P) { c.mine = n; c.P.play(); } else c.v.play().catch(function () {}); }
+        }, 300);
+        ['touchend', 'mousedown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () {
+          var c = cur; if (!c || !c.block || using() || !conf.pcSnd || (c.tr = (c.tr || 0) + 1) > 6) return;
+          c.block = 0; hear(); if (c.on) { if (c.P) { c.mine = performance.now(); c.P.play(); } else if (c.v) c.v.play().catch(function () {}); }
+        }, true); });
         var cur = null, okUrl = '', lastRemote = 0, share = null, pcs = {}, rx = null, wantT = 0;
         function mk(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
         function tx(ev, o) { if (st.ch && st.joined) { o.i = myId; st.ch.send({ type: 'broadcast', event: ev, payload: o }); } }
@@ -2490,9 +2518,9 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
             if (cur !== c) { clearInterval(iv); return; } if (!window.YT || !window.YT.Player) return; clearInterval(iv);
             var p = new YT.Player(box, { width: '100%', height: '100%', videoId: u, playerVars: { autoplay: S.p ? 1 : 0, mute: using() ? 0 : 1, playsinline: 1, rel: 0, start: Math.floor(pos()), origin: location.origin }, events: {
               onReady: function () {
-                if (cur !== c) return; c.ready = true; var P = c.P = { play: function () { p.playVideo(); }, pause: function () { p.pauseVideo(); }, seek: function (t) { p.seekTo(t, true); }, mute: function (m) { m ? p.mute() : (p.unMute(), p.setVolume(100)); },
+                if (cur !== c) return; c.ready = true; var P = c.P = { play: function () { p.playVideo(); }, pause: function () { p.pauseVideo(); }, seek: function (t) { p.seekTo(t, true); }, mute: function (m) { m ? p.mute() : p.unMute(); }, vol: function (x) { p.setVolume(Math.round(x * 100)); }, ended: function () { try { return p.getPlayerState() === 0; } catch (e) { return false; } },
                   time: function () { try { return p.getCurrentTime() || 0; } catch (e) { return -1; } }, playing: function () { try { var k = p.getPlayerState(); return k === 1 || k === 3; } catch (e) { return false; } } };
-                P.mute(!using()); c.mine = performance.now(); if (S.p) P.play(); watch(c);
+                hear(true); c.mine = performance.now(); if (S.p) P.play(); watch(c);
                 if (!S.t) try { S.t = str(p.getVideoData().title, 100); dirty = true; label(); } catch (e) {}
               },
               onStateChange: function (e) { if (cur === c && (e.data === 1 || e.data === 2)) touched(e.data === 1); },
@@ -2506,9 +2534,9 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
             if (e.origin !== O || e.source !== f.contentWindow || !e.data || cur !== c) return; var d = e.data.data || {};
             if (e.data.eventName === 'loadComplete') {
               c.ready = true; if (d.videoInfo && !S.t) { S.t = str(d.videoInfo.title, 100); dirty = true; label(); }
-              c.P = { play: function () { send('play'); }, pause: function () { send('pause'); }, seek: function (t) { send('seek', { time: Math.round(t * k) }); T = t; at = performance.now(); }, mute: function (m) { send('mute', { mute: !!m }); },
+              c.P = { play: function () { send('play'); }, pause: function () { send('pause'); }, seek: function (t) { send('seek', { time: Math.round(t * k) }); T = t; at = performance.now(); }, mute: function (m) { send('mute', { mute: !!m }); }, vol: function (x) { send('volumeChange', { volume: +x.toFixed(2) }); },
                 time: function () { return T < 0 ? -1 : T + (play ? (performance.now() - at) / 1000 : 0); }, playing: function () { return play; } };
-              c.P.mute(!using()); c.mine = performance.now(); if (S.p) c.P.play(); watch(c);
+              hear(true); c.mine = performance.now(); if (S.p) c.P.play(); watch(c);
             } else if (e.data.eventName === 'playerMetadataChange') {
               if (+d.duration > 0) k = +d.duration > 30000 ? 1000 : k === 1000 && +d.duration < 7200 && d.duration % 1 ? 1 : k;
               if (d.currentTime !== undefined) { T = +d.currentTime / k; at = performance.now(); }
@@ -2586,7 +2614,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
             pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () { return gathered(pc); }).then(function () { tx('pcr', { to: p.i, k: 'offer', d: pc.localDescription.sdp }); }).catch(function () {});
           } else if (p.k === 'offer' && cur && S.a === 'share' && p.i === S.by && typeof p.d === 'string' && p.d.length < 60000) {
             var c = cur; if (rx) rx.pc.close(); var q = new RTCPeerConnection(ICE); rx = { pc: q };
-            q.ontrack = function (e) { if (cur !== c) return; c.v.srcObject = e.streams[0]; c.v.muted = !using(); c.v.play().catch(function () { c.v.muted = true; c.v.play().catch(function () {}); }); };
+            q.ontrack = function (e) { if (cur !== c) return; c.v.srcObject = e.streams[0]; hear(true); c.v.play().catch(function () { c.block = 1; hear(true); c.v.play().catch(function () {}); }); };
             q.onconnectionstatechange = function () { if (cur !== c) return; if (q.connectionState === 'connected') { c.ok = c.ready = true; c.tries = 0; c.wait.remove(); } else if (/failed|disconnected/.test(q.connectionState)) { c.ok = false; scr.appendChild(c.wait); } };
             q.setRemoteDescription({ type: 'offer', sdp: p.d }).then(function () { return q.createAnswer(); }).then(function (a) { return q.setLocalDescription(a); }).then(function () { return gathered(q); }).then(function () { tx('pcr', { to: p.i, k: 'answer', d: q.localDescription.sdp }); }).catch(function () {});
           } else if (p.k === 'answer' && pcs[p.i] && typeof p.d === 'string') pcs[p.i].setRemoteDescription({ type: 'answer', sdp: p.d }).catch(function () {});
@@ -2722,7 +2750,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         function open() {
           if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
           opened = true; if (view === 'desk') view = ''; mouse = false; real(false); win.classList.add('show'); scr.classList.add('use'); document.body.classList.add('pcUse');
-          clock(); if (S.a && !cur) mount(); ui(); hear(); last = '';
+          clock(); if (S.a && !cur) mount(); ui(); hear(true); last = '';
           place();
         }
         function close() {
@@ -2781,7 +2809,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           mouse: function () { return mouse; }, typing: function () { var a = document.activeElement; return awake && !opened && a && a.tagName === 'INPUT' && win.contains(a); },
           // flags：1 = 画面が見える向き、2 = 自分がこの椅子に座っている（自分の目線）、4 = 照準が画面の上で、手の届く近さ
           frame: function (b, dist, flags) {
-            var vis = !!(flags & 1), now = performance.now(), was = seat; seat = !!(flags & 2); aimOn = !!(flags & 4) && dist < 2.8;
+            var vis = !!(flags & 1), now = performance.now(), was = seat; seat = !!(flags & 2); aimOn = !!(flags & 4) && dist < 2.8; dst = dist;
             if (opened) { place(); return 0; }
             if (seat && !was) wake();
             if (awake && !seat && was) hear();
@@ -2789,7 +2817,8 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
             var R = conf.lite ? 5 : 9, on = !!S.a && vis && dist < (near ? R + 1.5 : R), lit = awake && vis;
             if (!on) {
               if (scr.style.visibility !== 'hidden') scr.style.visibility = 'hidden';
-              if (near && cur) { if (!farT) farT = now; if (now - farT > 6000) { near = false; farT = 0; drop(); } } else near = false;   // 少しよそ見をしたくらいでは止めない
+              if (level() > 0) { farT = 0; if (!near || !cur) { near = true; if (!cur || cur.key !== key()) mount(); } }   // 画面を見ていなくても、音が届く間は流しておく
+              else if (near && cur) { if (!farT) farT = now; if (now - farT > 6000) { near = false; farT = 0; drop(); } } else near = false;   // 少しよそ見をしたくらいでは止めない
             } else { farT = 0; if (!near || !cur) { near = true; if (!cur || cur.key !== key()) mount(); } }
             if (awake && !vis) win.style.visibility = 'hidden';
             var rd = on && cur && (cur.ready || now - cur.t0 > 4000); if (!lit && !rd) { if (scr.style.visibility !== 'hidden') scr.style.visibility = 'hidden'; return 0; }
