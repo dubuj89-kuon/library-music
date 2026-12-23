@@ -238,7 +238,7 @@
     #pcScr iframe, #pcScr video, #pcScr .pcMap { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #0d1614; } #pcScr video { object-fit: contain; } #pcScr .pcMap { background: #ddd; }
     .pcAsk { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; background: #1f3a34; color: #f3e8cb; font: 17px/1.6 "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; } .pcAsk span { font-size: 13px; word-break: break-all; opacity: .85; } .pcAsk button { padding: 12px 20px; }
     #pcWin { position: fixed; inset: 0; z-index: 8; display: none; flex-direction: column; color: #1f2328; font: 15px/1.5 "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif; background: #1c3a66 url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20400%20800%22%20preserveAspectRatio=%22xMidYMax%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22a%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%231c3a66%22/%3E%3Cstop%20offset=%22.55%22%20stop-color=%22%235d86b4%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23e9c9a4%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22400%22%20height=%22800%22%20fill=%22url(%23a)%22/%3E%3Ccircle%20cx=%22286%22%20cy=%22470%22%20r=%2234%22%20fill=%22%23fff3d6%22%20opacity=%22.9%22/%3E%3Cpath%20d=%22M0%20610l70-60%2060%2040%2090-110%2080%2090%2040-30%2060%2060v200H0z%22%20fill=%22%236f8fb3%22/%3E%3Cpath%20d=%22M190%20508l30-28%2026%2030-14%206-12-8-14%2010z%22%20fill=%22%23f3f6fa%22/%3E%3Cpath%20d=%22M0%20660c80-50%20150-30%20220-6s120%2010%20180-24v170H0z%22%20fill=%22%233f6377%22/%3E%3Cpath%20d=%22M0%20720c90-40%20170-10%20250-6%2060%202%20110-14%20150-34v120H0z%22%20fill=%22%2327454f%22/%3E%3C/svg%3E") center bottom / cover; padding-top: env(safe-area-inset-top); }
-    html.iosApp #pcWin { padding-top: calc(env(safe-area-inset-top) + 40px); } #pcWin.show { display: flex; } body.pcUse #labels, body.pcUse #uiActs, body.pcUse #jumpBtn, body.pcUse #uiTop, body.pcUse #mpBtn, body.pcUse #chatBtn { display: none !important; }
+    @media (orientation: portrait) { html.iosApp #pcWin:not(.real) { padding-top: calc(env(safe-area-inset-top) + 40px); } } #pcWin.show { display: flex; } body.pcUse #labels, body.pcUse #uiActs, body.pcUse #jumpBtn, body.pcUse #uiTop, body.pcUse #mpBtn, body.pcUse #chatBtn { display: none !important; }
     #pcWin button, #pcStart button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; border-radius: 6px; } .pcAsk button { font: 600 15px sans-serif; min-height: 44px; border: 0; border-radius: 6px; background: #2b62ad; color: #fff; }
     .pcIc { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 46px; height: 46px; border-radius: 9px; box-shadow: 0 1px 3px rgba(0,0,0,.35); } .pcIc svg { width: 72%; height: 72%; }
     #pcDesk { position: relative; flex: 1; min-height: 0; padding: 6px max(6px, env(safe-area-inset-right)) 6px max(6px, env(safe-area-inset-left)); }
@@ -261,6 +261,14 @@
     .real #pcDesk { padding: 3px; } .real #pcIcons { grid-template-rows: repeat(auto-fill, 74px); grid-auto-columns: 84px; gap: 2px; } #pcWin.real #pcIcons button { font-size: 12px; line-height: 1.2; gap: 3px; padding: 3px 1px; } .real #pcIcons .pcIc { width: 40px; height: 40px; } .real #pcApp { inset: 3px; border-radius: 5px; } .real #pcTools { display: none !important; } .real #pcBar, #pcWin.real #pcBar button { height: 34px; } .real #pcTask { height: 40px; } #pcWin.real #pcTask button { height: 34px !important; }
     .real #pcSlot, .real #pcApp.tall #pcSlot { flex: 1; width: 100%; aspect-ratio: auto; min-height: 0; } .real .live #pcWho { display: none; } .real .pcTop.mid { padding-top: 20px; } .real .pcHd { font-size: 21px; margin-bottom: 12px; } .real .pcForm { height: 42px; } .real #pcStart { position: absolute; z-index: 5; left: 5px; bottom: 44px; width: 380px; padding: 8px 6px 4px; } .real #pcAll { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; } .real #pcAll .pcIc { width: 34px; height: 34px; } .real #pcAll button { font-size: 9.5px; padding: 5px 0; gap: 3px; } .real #pcStart #pcOff { padding: 8px; margin-top: 4px; font-size: 13px; }
     #pcWin.real button.aim, #pcWin.real .pcForm input.aim { outline: 3px solid #ffb340; outline-offset: -2px; background: rgba(255,214,130,.35); }
+    #pcWin.real { box-sizing: border-box; } .real #pcTask { box-sizing: border-box; padding: 0 6px; }   /* 3D のモニターの中では、端末の端の余白を入れない */
+    #pcWin:not(.real) #pcApp { left: max(6px, env(safe-area-inset-left)); right: max(6px, env(safe-area-inset-right)); }
+    @media (orientation: landscape) and (max-height: 520px) {   /* 横向きのスマホ：動画やページを、できるだけ大きく */
+      #pcWin.vid:not(.real) #pcTask { display: none; } #pcWin.vid:not(.real) #pcApp { bottom: max(6px, env(safe-area-inset-bottom)); }
+      #pcWin.vid:not(.real) #pcBar { height: 40px; padding-right: 0; } #pcWin.vid:not(.real) #pcTitle { padding-right: 110px; }
+      #pcWin.vid:not(.real) #pcTools { position: absolute; top: 0; right: 106px; height: 40px; padding: 0; border: 0; } #pcWin.vid:not(.real) #pcAddr { display: none; }
+      #pcWin.vid:not(.real) #pcSlot { flex: 1; width: 100%; min-height: 0; aspect-ratio: auto; } #pcWin.vid:not(.real) #pcWho, #pcWin.vid:not(.real) #pcNote { display: none; }
+    }
     #pcStart #pcOff { display: block; width: 100%; margin-top: 10px; padding: 12px; border-top: 1px solid #d5dbe3; border-radius: 0 0 8px 8px; text-align: left; font-size: 14px; }
     /* 図書目録の引き出し：木の箱・真鍮の札・紙のカード・貸出のハンコ */
     #findBox { width: min(520px, 94vw); max-height: min(82vh, 740px); display: flex; flex-direction: column; box-sizing: border-box; color: #2b2118; padding: 14px 12px 12px; border-radius: 4px;
@@ -547,7 +555,7 @@
         });
         return c;
       })(),
-      locateFile: function (p) { return p + '?v=1797995072'; },   // 更新したときに古い index.wasm が使われないように
+      locateFile: function (p) { return p + '?v=1797999622'; },   // 更新したときに古い index.wasm が使われないように
       print: function (t) { console.log(t); },
       printErr: function (t) { console.warn(t); },
       setStatus: function (t) {
@@ -1648,7 +1656,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       };
     })();
   </script>
-  <script async type="text/javascript" src="index.js?v=1797995072"></script>
+  <script async type="text/javascript" src="index.js?v=1797999622"></script>
 
   <script>
     // ---- みんなで：Supabase Realtime で同じ部屋の人と位置・スタンプを送り合う ----
@@ -2610,7 +2618,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         function ui() {
           if (!opened && !awake) return; low.innerHTML = ''; note(''); menu.classList.remove('show'); if (view === 'desk' && !S.a) view = '';
           var show = !!S.a && !view, app = show || (view && view !== 'desk'); label();
-          ap.style.display = app ? '' : 'none'; ap.classList.toggle('live', show); ap.classList.toggle('tall', show && !/^(nico|yt|share)$/.test(S.a)); slot.style.display = show ? '' : 'none';
+          ap.style.display = app ? '' : 'none'; ap.classList.toggle('live', show); win.classList.toggle('vid', !!app && show); ap.classList.toggle('tall', show && !/^(nico|yt|share)$/.test(S.a)); slot.style.display = show ? '' : 'none';
           $('pcTools').style.display = show && link() ? '' : 'none'; $('pcMin').style.display = show ? '' : 'none'; if (!show) scr.style.visibility = 'hidden';
           if (app && !show) form(view);
         }
@@ -2724,10 +2732,16 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           if (!isTouch) { var c = Module.canvas; if (c && c.requestPointerLock) try { var p = c.requestPointerLock(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
         }
         var last = '';
+        var agT = [];
+        function again() {
+          agT.forEach(clearTimeout); agT = [350, 1100].map(function (ms) { return setTimeout(function () {
+            var f = opened && scr.querySelector('iframe'); if (!f) return; f.style.width = 'calc(100% - 2px)'; setTimeout(function () { f.style.width = ''; }, 60);
+          }, ms); });
+        }
         function place() {   // 使っているとき：枠にぴったり重ねる
           if (!S.a || view) { if (scr.style.visibility !== 'hidden') scr.style.visibility = 'hidden'; return; }
           var r = slot.getBoundingClientRect(), k = [r.left, r.top, r.width, r.height].map(Math.round).join();
-          if (k !== last) { last = k; scr.style.cssText = 'visibility:visible;transform:none;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px'; if (cur && cur.size) cur.size(); }
+          if (k !== last) { last = k; scr.style.cssText = 'visibility:visible;transform:none;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px'; if (cur && cur.size) cur.size(); again(); }
           else if (scr.style.visibility !== 'visible') scr.style.visibility = 'visible';
         }
         $('pcClose').onclick = $('pcOff').onclick = function () { if (opened) close(); else open(); };   // 3D の画面では「大きく」ボタンになる
