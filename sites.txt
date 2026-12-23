@@ -4,3 +4,5 @@
 # 行の頭に # を付けると、その行は表示されない
 
 青空文庫 https://www.aozora.gr.jp/ 別タブ
+netkeiba https://sp.netkeiba.com/
+Amazon amazon.co.jp
