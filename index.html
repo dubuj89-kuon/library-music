@@ -316,6 +316,22 @@
     #plScore { font-size: 16px; color: #ffe08a; } #plScore:empty { display: none; } .plMode { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 8px; text-shadow: none; } #plWin .plMode button { flex: 1 1 150px; text-align: left; padding: 9px 13px; } .plMode small { display: block; font-size: 12px; line-height: 1.45; font-weight: 500; margin-top: 2px; opacity: .85; } #plWin .plMode .on { background: #efe0b8; color: #2a1c0e; border-color: #efe0b8; }
     body.pcUse #uiEnter, body.pcUse #keys { display: none !important; }   /* ゲーム・ビリヤード・館内パソコンなどを使っている間は、「クリックで再開」とキーの一覧を出さない */
     #plZoom { position: absolute; left: max(12px, env(safe-area-inset-left)); top: 34%; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; text-shadow: 0 1px 4px #000; } #plWin #plZoom button { width: 46px; padding: 0; font-size: 20px; }
+    /* 美術館 */
+    #muWin { position: fixed; inset: 0; z-index: 12; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.62); font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; } #muWin.show { display: flex; }
+    #muP { width: min(860px, 96vw); height: min(860px, 95vh); display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: #faf8f3; color: #26211c; } #muHd { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #ded6c8; } #muT { flex: 1; font: 600 18px "Hiragino Mincho ProN", "Noto Serif JP", serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #muHd button { min-width: 44px; min-height: 42px; padding: 0 14px; border: 0; border-radius: 10px; background: #e9e2d5; color: #26211c; font: 600 14px inherit; }
+    #muBody { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 18px 26px; } #muBody img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto 14px; box-shadow: 0 4px 18px rgba(0,0,0,.28); } #muBody h2 { font: 600 23px "Hiragino Mincho ProN", "Noto Serif JP", serif; margin: 6px 0 2px; } #muBody h3 { font-size: 15px; font-weight: 500; color: #6d5c48; margin: 0 0 10px; } #muBody p { font-size: 16px; line-height: 1.9; margin: 0 0 12px; } .muF { font-size: 13px; line-height: 2; color: #6d6152; border-top: 1px solid #ded6c8; padding-top: 10px; } .muF a { color: #1c5e8f; }
+    .muL { width: 100%; min-height: 52px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; padding: 12px 14px; margin-bottom: 8px; border: 1px solid #ddd3c2; border-radius: 12px; background: #fff; color: #26211c; text-align: left; } .muL b { font-size: 16px; } .muL span { font-size: 13px; color: #6d6152; }
+    @media (max-width: 520px) { #muP { width: 100%; height: 100%; border-radius: 0; padding-top: env(safe-area-inset-top); } #muBody { padding-bottom: calc(26px + env(safe-area-inset-bottom)); } }
+    /* 天気アプリ */
+    #wxWin { position: fixed; inset: 0; z-index: 12; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.55); font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; } #wxWin.show { display: flex; } #wxWin button, #wxWin input { font: inherit; -webkit-tap-highlight-color: transparent; }
+    #wxP { width: min(410px, 94vw); height: min(780px, 94vh); display: flex; flex-direction: column; overflow: hidden; border-radius: 34px; border: 8px solid #101216; background: #16202e; color: #fff; } #wxHd { display: flex; align-items: center; gap: 6px; padding: 12px 12px 8px; } #wxT { flex: 1; font-size: 21px; font-weight: 700; margin: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #wxHd button { min-width: 44px; min-height: 40px; border: 0; border-radius: 12px; background: rgba(255,255,255,.12); color: #fff; font-size: 14px; font-weight: 600; }
+    #wxFind { display: flex; gap: 6px; padding: 0 12px 10px; } #wxQ { flex: 1; min-width: 0; height: 42px; border: 1px solid #46566c; border-radius: 12px; background: #0f1722; color: #fff; padding: 0 12px; font-size: 16px !important; } #wxFind button { height: 42px; padding: 0 12px; border: 0; border-radius: 12px; background: #2a6f9e; color: #fff; font-weight: 600; font-size: 14px; white-space: nowrap; } #wxBody { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 12px 20px; }
+    .wxHits { background: #0f1722; border-radius: 14px; margin-bottom: 12px; overflow: hidden; } .wxHits button { width: 100%; display: flex; align-items: baseline; gap: 10px; padding: 12px; border: 0; border-bottom: 1px solid #26354a; background: none; color: #fff; text-align: left; } .wxHits b { font-size: 16px; } .wxHits span { flex: 1; font-size: 13px; color: #a9b8cb; } .wxHits i { font-style: normal; font-size: 13px; color: #6cc5ff; font-weight: 700; white-space: nowrap; } .wxHits p { margin: 0; padding: 12px; font-size: 13px; color: #c3cfde; }
+    .wxC { box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 10px; border: 0; border-radius: 18px; color: #fff; text-align: left; } .sn { background: linear-gradient(120deg, #1f6fb5, #3f9bd6); } .cl { background: linear-gradient(120deg, #4a596d, #6b7d92); } .rn { background: linear-gradient(120deg, #2a4266, #41658f); } .sw { background: linear-gradient(120deg, #48688c, #7393b3); } .nt { background: linear-gradient(120deg, #17213f, #2f3f6e); } .wxL { flex: 1; min-width: 0; } .wxL b { display: block; font-size: 19px; } .wxL span, .wxR span { font-size: 13px; opacity: .95; } .wxR { text-align: right; } .wxR b { display: block; font-size: 31px; font-weight: 600; line-height: 1.1; } .wxE { display: flex; gap: 8px; } .wxE button { min-width: 44px; height: 40px; border: 0; border-radius: 10px; background: rgba(0,0,0,.32); color: #fff; font-weight: 700; } .wxE button:disabled { opacity: .35; } .wxE .rd { background: #b3332e; padding: 0 12px; }
+    .wxNone { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 40px 18px; color: #dbe5f0; } .wxNone b { font-size: 18px; margin: 10px 0 2px; } .wxNone p { font-size: 14px; line-height: 1.8; margin: 4px 0; } .wxF { font-size: 13px; color: #b7c4d4; padding: 6px 2px; } .wxF label { display: flex; align-items: center; gap: 6px; min-height: 40px; font-size: 15px; color: #fff; } .wxF input { width: 20px; height: 20px; } .wxF button { height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: rgba(255,255,255,.14); color: #fff; font-weight: 600; } .wxF a { color: #8fd0ff; } .wxF .er { color: #ffb9a8; } .wxF p { margin: 8px 0; }
+    .wxNow { display: flex; align-items: center; justify-content: center; gap: 18px; border-radius: 20px; padding: 18px 12px; } .wxNow b { display: block; font-size: 56px; font-weight: 500; line-height: 1; } .wxNow span { display: block; font-size: 14px; margin-top: 5px; } .wxG { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; } .wxG div { background: #202d40; border-radius: 12px; padding: 8px 10px; } .wxG span { display: block; font-size: 12px; color: #a9b8cb; } .wxG b { font-size: 16px; } #wxBody h3 { font-size: 14px; margin: 16px 2px 6px; color: #c3cfde; }
+    .wxH { display: flex; gap: 4px; overflow-x: auto; background: #202d40; border-radius: 14px; padding: 10px 6px; } .wxH div { flex: none; width: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; } .wxH i, .wxD i { font-style: normal; font-size: 12px; color: #6cc5ff; } .wxD { background: #202d40; border-radius: 14px; padding: 4px 12px; } .wxD div { display: grid; grid-template-columns: 74px 32px 40px 32px 1fr 32px; align-items: center; gap: 6px; padding: 6px 0; font-size: 14px; border-top: 1px solid #2e3e55; } .wxD div:first-child { border: 0; } .wxD em { font-style: normal; font-weight: 700; text-align: right; } .wxD .su { color: #ff9c8f; } .wxD .sa { color: #8fc7ff; } .wxD u { position: relative; height: 6px; border-radius: 3px; background: #38495f; } .wxD s { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, #54b4ff, #ffb04d); }
+    @media (max-width: 520px) { #wxP { width: 100%; height: 100%; border: 0; border-radius: 0; padding-top: env(safe-area-inset-top); } #wxBody { padding-bottom: calc(20px + env(safe-area-inset-bottom)); } }
     /* 館内スマホ */
     #phBtn { position: fixed; z-index: 4; display: none; right: calc(312px + env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); padding: 8px 12px; border-radius: 18px; white-space: nowrap; border: 1px solid rgba(201,163,86,.8); background: rgba(34,24,16,.78); color: #f0e2c0; font: 600 13px "Hiragino Sans", "Noto Sans JP", sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
     #phBtn[aria-pressed="true"] { background: rgba(201,163,86,.92); color: #22160c; }
@@ -486,8 +502,10 @@
   </div>
   <div id="pcStart"><div id="pcAll"></div><button id="pcOff">パソコンから離れる</button></div>
   <div id="pcScr"></div>
+  <div id="muWin" role="dialog" aria-label="美術館"><div id="muP"><div id="muHd"><div id="muT"></div><button id="muGo">行き先</button><button id="muX" aria-label="閉じる">✕</button></div><div id="muBody"></div></div></div>
+  <div id="wxWin" role="dialog" aria-label="天気"><div id="wxP"><div id="wxHd"><button id="wxBack" aria-label="もどる">‹ 一覧</button><div id="wxT">天気</div><button id="wxEdit">編集</button><button id="wxX" aria-label="閉じる">✕</button></div><div id="wxFind"><input id="wxQ" type="text" placeholder="都市をさがす（例：岐阜、Paris）" autocomplete="off" enterkeyhint="search" aria-label="都市をさがす"><button id="wxGo">さがす</button><button id="wxHere">現在地</button></div><div id="wxBody"></div></div></div>
   <button id="phBtn" aria-label="スマホを出す・しまう" aria-pressed="false">📱 スマホ</button>
-  <div id="phBar"><button id="phB1">カメラ</button><button id="phB2">画面を映す</button><button id="phB3" class="sub">しまう</button></div>
+  <div id="phBar"><button id="phB1">カメラ</button><button id="phB2">画面を映す</button><button id="phB4">天気</button><button id="phB3" class="sub">しまう</button></div>
   <div id="phLive"><i></i>画面を映しています<button id="phStop">やめる</button></div>
   <div id="phCam"><button id="phX" aria-label="カメラを閉じる">✕</button><div id="phLow"><div id="phZoom"></div><div id="phRow"><button id="phThumb" aria-label="撮った写真を見る"></button><button id="phShut" aria-label="撮影"></button><button id="phFlip" aria-label="自撮りと外のカメラを切り替える"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.300-4.300L3.500 9M3.500 4.500V9H8M4 13a8 8 0 0 0 14.300 4.300l2.200-2.300M20.500 19.500V15H16"/></svg></button></div></div></div>
   <div id="phSheet" role="dialog" aria-label="撮った写真"><img id="phImg" alt="撮った写真"><div id="phNav"><button id="phPrev" aria-label="前の写真">‹</button><span id="phNum"></span><button id="phNext" aria-label="次の写真">›</button></div><div id="phDo"><button id="phSave">端末に保存</button><button id="phClose" class="sub">とじる</button></div></div>
@@ -631,7 +649,7 @@
         });
         return c;
       })(),
-      locateFile: function (p) { return p + '?v=1798081567'; },   // 更新したときに古い index.wasm が使われないように
+      locateFile: function (p) { return p + '?v=1798096267'; },   // 更新したときに古い index.wasm が使われないように
       print: function (t) { console.log(t); },
       printErr: function (t) { console.warn(t); },
       setStatus: function (t) {
@@ -1735,7 +1753,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       };
     })();
   </script>
-  <script async type="text/javascript" src="index.js?v=1798081567"></script>
+  <script async type="text/javascript" src="index.js?v=1798096267"></script>
 
   <script>
     // ---- みんなで：Supabase Realtime で同じ部屋の人と位置・スタンプを送り合う ----
@@ -2507,7 +2525,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           play: 'M3 5h18v14H3zM10 8.500v7l6-3.500z', note: 'M9 4l11-2v13.500a3 3 0 1 1-2.200-2.900V6.600L11.200 8v9.500A3 3 0 1 1 9 14.600z', radio: 'M4 8L17 3l.6 1.500L9 8h11v12H4zM8.500 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM14 11v2h4v-2zM14 15v2h4v-2z', mic: 'M9 3h6v10H9zM5.500 11h2v3.500h9V11h2v5.500H13V19h3.500v2h-9v-2H11v-2.500H5.500z', fire: 'M12.500 2c.5 4 5.500 6 5.500 12a6 6 0 0 1-12 0c0-3 1.500-4.500 2.500-6 .5 1.500 1 2 2 2.500C10.500 7 11 4.500 12.500 2zM12 13c-1.500 1.500-2.200 2.300-2.200 3.700a2.200 2.200 0 0 0 4.400 0c0-1.400-.7-2.200-2.200-3.700z', disc: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 6.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z', chair: 'M6 3h3v8h9v10h-2.5v-5H8.5v5H6z', dice: 'M4 4h16v16H4zM8 6.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM16 14.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM12 10.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3z', cue: 'M8 9a5.500 5.500 0 1 0 0 11A5.500 5.500 0 0 0 8 9zM19.500 2.500l2 2-8 8-1.500-1.500z' };
         // [絵, 色, 名前（\n で改行）, x, z, …]：同じものが何か所かあるときは続けて書く
         var FL = [
-          { n: 'B1', c: '#4a6fb0', y: [-20, -5], v: [0, -28, 31], i: [['lamp', 'b', '自習席', 0, -28, -19.5, -14.5, -20, -32, 20, -31], ['sofa', 'p', '丸いソファ', 19.5, -14], ['table', 'o', '丸い机', 23, -45.5], ['fire', 'r', '暖炉のソファ', -6, -9.3], ['dice', 'v', 'ゲーム机', -9.5, -44], ['cue', 'g', 'ビリヤード', 9.5, -44], ['stair', 'k', '1F への階段', 0, -13.6]] },
+          { n: 'B1', c: '#4a6fb0', y: [-20, -5], v: [0, -28, 31], i: [['lamp', 'b', '自習席', 0, -28, -19.5, -14.5, -20, -32, 20, -31], ['sofa', 'p', '丸いソファ', 19.5, -14], ['table', 'o', '丸い机', 23, -45.5], ['fire', 'r', '暖炉のソファ', -6, -9.3], ['dice', 'v', 'ゲーム机', -9.5, -44], ['cue', 'g', 'ビリヤード', 9.5, -44], ['stair', 'k', '1F への階段', 0, -13.6], ['star', 'y', '美術館の入口', 0, -5.2]] },
           { n: '1F', c: '#4f9c5d', y: [-0.5, 4], v: [0, 6.6, 9.6], i: [['star', 'p', 'おすすめの本', 2.7, 2.6, -2.7, 2.6], ['table', 'o', '閲覧机', 6.95, 2.8, -6.95, 2.8], ['book', 'g', '青空文庫', 'az'], ['door', 'b', '地下への入口', 0, -0.4], ['stair', 'k', '大階段', 0, 8]] },
           { n: '2F', c: '#d98a2b', y: [4, 9.2], v: [0, 0, 26], i: [['pc', 'b', 'パソコン', -3.2, -3.2], ['piano', 'v', 'グランドピアノ', 3.4, -3.2], ['disc', 'p', '音楽の詩集', -15, 13, 15, 13, -15, -12.5, 15, -12.5], ['stair', 'k', '上の段への階段', 0, 18, 0, -16]] },
           { n: '3F', c: '#d9527f', y: [9.2, 13], v: [0, 0, 41.5], i: [['find', 'o', '本さがし機', 0, -30.2], ['shelf', 'g', '自分の本棚', 7, -29.8], ['play', 'r', 'YouTube Music', 0, -37.5], ['note', 't', 'Spotify', -37.5, 0], ['radio', 'y', 'ラジオ', 0, 37.5], ['disc', 'b', 'Jamendo', 37.5, 0], ['mic', 'v', 'ポッドキャスト', -30.6, 13], ['lamp', 'p', '自習机', 0, 27, -7, -26], ['stair', 'k', '4F への階段', 31.5, 10.8, -31.5, -10.8]], here: [0, 0] },
@@ -4106,7 +4124,217 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       $('duckBtn').addEventListener('mousedown', function (e) { e.preventDefault(); uiQ.push(95); });
       $('jumpBtn').addEventListener('mousedown', function (e) { e.preventDefault(); uiQ.push(99); });
 
-      // ---- 館内スマホ：できるのは「カメラ」と「本物のスマホの画面を映す」だけ ----
+      // ---- 美術館 ----  絵と日本語の解説：ウィキペディア日本語版と Wikimedia Commons。日本美術の追加：クリーブランド美術館（CC0）
+      Module.museum = (function () {
+        var PER = [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 5], S0 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 86];
+        // 区画：名前、時代、最初に並べる代表作、画家（ウィキペディアの分類の名前）
+        var SEC = [
+          ['ルネサンス', '14〜16世紀', 'モナ・リザ|ヴィーナスの誕生|最後の晩餐 (レオナルド・ダ・ヴィンチ)|アテナイの学堂|プリマヴェーラ|白貂を抱く貴婦人|アダムの創造|システィーナの聖母|受胎告知 (レオナルド・ダ・ヴィンチ)|ウルビーノのヴィーナス', 'レオナルド・ダ・ヴィンチの絵画|サンドロ・ボッティチェリ|ラファエロ・サンティ|ミケランジェロ・ブオナローティの絵画|ティツィアーノ・ヴェチェッリオ|ジョルジョーネ|フラ・アンジェリコ|ジョット・ディ・ボンドーネ|マサッチオ|ピエロ・デッラ・フランチェスカ|アンドレア・マンテーニャ|ジョヴァンニ・ベッリーニ|フィリッポ・リッピ|フィリッピーノ・リッピ|ドメニコ・ギルランダイオ|ピエトロ・ペルジーノ|アンドレア・デル・サルト|コレッジョ|パルミジャニーノ|アーニョロ・ブロンズィーノ|ヤコポ・ダ・ポントルモ|ティントレット|パオロ・ヴェロネーゼ|パオロ・ウッチェロ|アントネロ・ダ・メッシーナ|カルロ・クリヴェッリ|ヴィットーレ・カルパッチョ|ピエロ・ディ・コジモ|ロレンツォ・ロット|ベルナルディーノ・ルイーニ|シモーネ・マルティーニ|チマブーエ|ドゥッチョ・ディ・ブオニンセーニャ|ジュゼッペ・アルチンボルド|ソフォニスバ・アングイッソラ|ピサネッロ|ルカ・シニョレッリ|ジェンティーレ・ダ・ファブリアーノ|セバスティアーノ・デル・ピオンボ|フラ・バルトロメオ'],
+          ['北方ルネサンス', '15〜16世紀　フランドル・ドイツ', 'バベルの塔 (ブリューゲル)|雪中の狩人|快楽の園|アルノルフィーニ夫妻像|農民の婚宴|ヘントの祭壇画|四人の使徒|メランコリア I|死の勝利 (ブリューゲル)', 'ピーテル・ブリューゲル|ヤン・ファン・エイク|ヒエロニムス・ボス|アルブレヒト・デューラー|ロヒール・ファン・デル・ウェイデン|ハンス・ホルバイン|ルーカス・クラナッハ|ハンス・メムリンク|ロベルト・カンピン|フーゴー・ファン・デル・グース|ディルク・ボウツ|ペトルス・クリストゥス|ヘラルト・ダヴィト|クエンティン・マサイス|ヨアヒム・パティニール|アルブレヒト・アルトドルファー|マティアス・グリューネヴァルト|ハンス・バルドゥング|マルティン・ショーンガウアー|シュテファン・ロッホナー|ヤン・ホッサールト|ヘールトヘン・トット・シント・ヤンス|ジャン・フーケ|バルトロメ・ベルメホ|アントニス・モル'],
+          ['バロック', '17世紀　イタリア・スペイン・フランドルなど', 'ラス・メニーナス|聖マタイの召命|キリスト昇架|鏡のヴィーナス|大工の聖ヨセフ|ブレダの開城', 'ミケランジェロ・メリージ・ダ・カラヴァッジオ|ディエゴ・ベラスケス|ピーテル・パウル・ルーベンス|ジョルジュ・ド・ラ・トゥール|エル・グレコ|アルテミジア・ジェンティレスキ|アンソニー・ヴァン・ダイク|ニコラ・プッサン|クロード・ロラン|フランシスコ・デ・スルバラン|バルトロメ・エステバン・ムリーリョ|ホセ・デ・リベーラ|グイド・レーニ|アンニーバレ・カラッチ|グエルチーノ|ドメニキーノ|オラツィオ・ジェンティレスキ|ヤーコプ・ヨルダーンス|ヤン・ブリューゲル|フアン・サンチェス・コターン|サルヴァトール・ローザ|ルカ・ジョルダーノ|ル・ナン兄弟|フィリップ・ド・シャンパーニュ|シャルル・ルブラン|シモン・ヴーエ|フランス・スナイデルス|カルロ・ドルチ|ベルナルド・ストロッツィ|マッティア・プレーティ'],
+          ['オランダ黄金時代', '17世紀　オランダ', '真珠の耳飾りの少女|夜警 (絵画)|牛乳を注ぐ女|デルフト眺望|放蕩息子の帰還 (レンブラント)|テュルプ博士の解剖学講義|ミッデルハルニスの並木道', 'ヨハネス・フェルメール|レンブラント・ファン・レイン|フランス・ハルス|ピーテル・デ・ホーホ|ヤン・ステーン|ヤーコプ・ファン・ロイスダール|メインデルト・ホッベマ|カレル・ファブリティウス|ユディト・レイステル|ヘラルト・ドウ|ヘラルト・テル・ボルフ|ハブリエル・メツー|アルベルト・カイプ|ヤン・ファン・ホイエン|ウィレム・クラースゾーン・ヘーダ|ピーテル・クラースゾーン|ウィレム・カルフ|ヘンドリック・アーフェルカンプ|ラッヘル・ライス|ピーテル・ヤンスゾーン・サーンレダム|エマヌエル・デ・ウィッテ|ニコラース・マース|フランス・ファン・ミーリス|ウィレム・ファン・デ・フェルデ (子)|サロモン・ファン・ロイスダール|ヘラルト・ファン・ホントホルスト|ヘンドリック・テル・ブルッヘン|アドリアーン・ファン・オスターデ|ヤン・ファン・デル・ヘイデン|ヤン・リーフェンス'],
+          ['ロココ・新古典主義', '18〜19世紀はじめ', 'サン＝ベルナール峠を越えるボナパルト|読書する娘|マラーの死|グランド・オダリスク|ナポレオン一世の戴冠式と皇妃ジョゼフィーヌの戴冠|ホラティウス兄弟の誓い|泉 (絵画)', 'ジャン・オノレ・フラゴナール|アントワーヌ・ヴァトー|フランソワ・ブーシェ|ジャック＝ルイ・ダヴィッド|ドミニク・アングルの絵画|ジャン・シメオン・シャルダン|エリザベート＝ルイーズ・ヴィジェ＝ルブラン|トマス・ゲインズバラ|ジョシュア・レノルズ|ウィリアム・ホガース|カナレット|ジョヴァンニ・バッティスタ・ティエポロ|ユベール・ロベール|ジャン＝バティスト・グルーズ|アンゲリカ・カウフマン|フランチェスコ・グアルディ|ベルナルド・ベッロット|ピエトロ・ロンギ|ジャン＝エティエンヌ・リオタール|ジョセフ・ライト|ジョージ・スタッブス|ルイス・メレンデス|ポンペオ・バトーニ|アントン・ラファエル・メングス|ジャン＝マルク・ナティエ|ニコラ・ランクレ|アンヌ＝ルイ・ジロデ＝トリオゾン|ヘンリー・レイバーン|トーマス・ローレンス|ベンジャミン・ウェスト|クロード・ジョゼフ・ヴェルネ'],
+          ['ロマン主義', '18世紀末〜19世紀半ば', '民衆を導く自由の女神|雲海の上の旅人|メデューズ号の筏|戦艦テメレール号|1808年5月3日、マドリード|氷海|アルジェの女たち|サルダナパールの死|海辺の修道士|着衣のマハ|我が子を食らうサトゥルヌス', 'ウジェーヌ・ドラクロワ|ジョゼフ・マロード・ウィリアム・ターナー|カスパー・ダーヴィト・フリードリヒ|フランシスコ・デ・ゴヤ|テオドール・ジェリコー|ジョン・コンスタブル|テオドール・シャセリオー|イヴァン・アイヴァゾフスキー|トマス・コール|フレデリック・エドウィン・チャーチの絵画|フランツ・ヴィンターハルター|ヤン・マテイコ'],
+          ['写実主義・バルビゾン派・ラファエル前派', '19世紀半ば〜後半', '落穂拾い (絵画)|オフィーリア (絵画)|晩鐘 (絵画)|オルナンの埋葬|ヴォルガの船曳き|画家のアトリエ|こんにちは、クールベさん', 'ジャン＝フランソワ・ミレー|ギュスターヴ・クールベ|ジョン・エヴァレット・ミレー|ダンテ・ゲイブリエル・ロセッティ|ジョン・ウィリアム・ウォーターハウス|イリヤ・レーピン|ジュール・ブルトンの絵画|ウィリアム・アドルフ・ブグロー|ジャン＝レオン・ジェローム|アレクサンドル・カバネル|ジュール・バスティアン＝ルパージュ|ジュール・ジョゼフ・ルフェーブル|イーヴリン・ド・モーガン|マリアノ・フォルトゥーニ|クリスチャン・クローグ|ジョン・シンガー・サージェント|ハンス・マカルト'],
+          ['印象派', '1870〜80年代', '印象・日の出|ムーラン・ド・ラ・ギャレットの舞踏会|散歩、日傘をさす女性|睡蓮 (モネ)|パリの通り、雨|フォリー・ベルジェールのバー|笛を吹く少年|積みわら|ピアノに寄る少女たち|草上の昼食|床削り|オランピア (絵画)', 'クロード・モネ|ピエール＝オーギュスト・ルノワール|エドガー・ドガ|エドゥアール・マネ|ギュスターヴ・カイユボット|アルフレッド・シスレー|メアリー・カサット|フレデリック・バジール|イサーク・イスラエルス'],
+          ['ポスト印象派', '1880年代〜1900年ごろ', '星月夜|グランド・ジャット島の日曜日の午後|夜のカフェテラス|カード遊びをする人々|ひまわり (絵画)|ローヌ川の星月夜|我々はどこから来たのか 我々は何者か 我々はどこへ行くのか|眠るジプシー女|カラスのいる麦畑|黄色いキリスト|タンギー爺さん|蛇使いの女', 'フィンセント・ファン・ゴッホ|ポール・セザンヌ|ポール・ゴーギャン|ジョルジュ・スーラ|アンリ・ルソー'],
+          ['世紀末から抽象へ', '1890〜1940年代', '接吻 (クリムト)|叫び (エドヴァルド・ムンク)|アデーレ・ブロッホ＝バウアーの肖像 I|黒の正方形|ブロードウェイ・ブギウギ', 'グスタフ・クリムト|エドヴァルド・ムンク|ワシリー・カンディンスキー|ギュスターヴ・モロー|フランツ・マルクの絵画|ピート・モンドリアン|カジミール・マレーヴィチ|アウグスト・マッケ'],
+          ['日本美術　絵巻・屏風・水墨画', '平安〜江戸時代', '源氏物語絵巻|風神雷神図屏風 (俵屋宗達)|松林図屏風|秋冬山水図|動植綵絵|燕子花図|紅白梅図|鳥獣人物戯画|紫式部日記絵巻|信貴山縁起|瓢鮎図|彦根屏風|平治物語絵巻|伴大納言絵詞|蒙古襲来絵詞', '伊藤若冲|雪舟の絵画'],
+          ['日本美術　浮世絵・近代', '江戸〜明治時代', '神奈川沖浪裏|見返り美人図|大はしあたけの夕立|三代目大谷鬼次の江戸兵衛|湖畔 (絵画)|凱風快晴|寛政三美人|相馬の古内裏|吉原格子先之図|山下白雨|月百姿', '葛飾北斎|歌川広重|歌川国芳|歌川国貞|落合芳幾|黒田清輝']
+        ];
+        var CMA = { 10: 'type=Painting', 11: 'type=Print' };
+        var NG = /一覧|作品番号|カタログ|年表|美術館$|画風|^サント・ヴィクトワール山$|春画|蛸と海女|喜能会|袖の巻|世界の起源/, NGI = /\.(svg|gif|tiff?|ogv|webm)$|logo|map_|signature|stamp/i, names = {};
+        var S = SEC.map(function (s, i) { var q = s[3].split('|').map(function (n) { var full = /の(絵画|作品)$/.test(n) ? n : n + 'の作品', nm = full.replace(/の(絵画|作品)$/, ''); names[nm] = 1; return { c: full, n: nm }; }); var o = { q: [], it: [], page: 0, busy: false, err: 0, ids: {}, first: s[2].split('|') }; o.q = q; if (CMA[i]) o.q.push({ m: CMA[i], k: 0 }); return o; });
+        var uid = 0, want = [], big = -1, flying = 0, goTo = -1, cmaBad = 0, small = isTouch, cv = document.createElement('canvas'), fbad = 0;
+        function secOf(k) { return k < 80 ? k >> 3 : k < 86 ? 10 : 11; }
+        var W = 'https://ja.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages|extracts|categories&piprop=thumbnail|name|original&pithumbsize=960&pilicense=free&pilimit=20&exintro=1&explaintext=1&exlimit=20&clshow=!hidden&cllimit=500';
+        function get(u) { var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 15000); return fetch(u, { signal: c.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).finally(function () { clearTimeout(t); }); }
+        function pages(j, by, order) {
+          var L = ((j.query || {}).pages || []).map(function (p) {
+            var t = p.thumbnail, x = (p.extract || '').trim(); if (!t || !p.pageimage || !x || NG.test(p.title) || NGI.test(p.pageimage) || Math.max(t.width, t.height) < 260) return null; var who = by || ''; if (!who) (p.categories || []).forEach(function (c) { var m = /^Category:(.+)の(作品|絵画)$/.exec(c.title); if (m && names[m[1]]) who = m[1]; });
+            return { key: p.pageid, t: p.title.replace(/ \((絵画|.*の絵画)\)$/, ''), by: who, x: x, u: t.source, w: t.width, h: t.height, page: 'https://ja.wikipedia.org/?curid=' + p.pageid, file: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.pageimage), src: 'w', at: p.title };
+          }).filter(Boolean);
+          if (order) { var red = {}; ((j.query || {}).redirects || []).forEach(function (r) { red[r.from] = r.to; }); L.sort(function (a, b) { var f = function (z) { for (var i = 0; i < order.length; i++) if (order[i] === z.at || red[order[i]] === z.at) return i; return 99; }; return f(a) - f(b); }); }
+          return L;
+        }
+        function strip(h) { var d = new DOMParser().parseFromString(String(h || ''), 'text/html'); return (d.body.textContent || '').trim(); }
+        function cma(q) {
+          return get('https://openaccess-api.clevelandart.org/api/artworks/?department=Japanese%20Art&has_image=1&cc0&limit=20&skip=' + q.k + '&' + q.m + '&fields=id,title,creators,creation_date,description,technique,url,images').then(function (j) {
+            var L = (j.data || []).map(function (a) { var im = a.images && a.images.web; if (!im || !/^https:\/\/openaccess-cdn\.clevelandart\.org\//.test(im.url)) return null; return { key: 'c' + a.id, t: String(a.title || ''), by: ((a.creators || [])[0] || {}).description || '', x: [a.creation_date, a.technique].filter(Boolean).join('\n') + '\n\n' + strip(a.description), u: im.url, w: +im.width || 900, h: +im.height || 700, page: /^https:\/\/(www\.)?clevelandart\.org\//.test(a.url) ? a.url : 'https://www.clevelandart.org/', file: '', src: 'c' }; }).filter(Boolean);
+            q.k += 20; if ((j.data || []).length === 20) return [L, q]; return [L, null];
+          });
+        }
+        function more(i) {   // その区画の作品を、次の画家 3 人ぶん（1 人 20 点まで）読みこむ
+          var s = S[i]; if (s.busy || (!s.first && !s.q.length)) return; if (s.err && Date.now() - s.err < 8000) return; s.busy = true; var jobs, take = [];
+          if (s.first) { var f = s.first; jobs = [get(W + '&titles=' + encodeURIComponent(f.slice(0, 20).join('|'))).then(function (j) { s.first = null; return [pages(j, '', f), null]; })]; }
+          else { take = s.q.splice(0, 3); jobs = take.map(function (q) { if (q.m) return cmaBad > 2 ? Promise.resolve([[], null]) : cma(q); return get(W + '&generator=categorymembers&gcmtype=page&gcmlimit=20&gcmtitle=' + encodeURIComponent('Category:' + q.c) + (q.k ? '&gcmcontinue=' + encodeURIComponent(q.k) : '')).then(function (j) { var c = j.continue && j.continue.gcmcontinue; return [pages(j, q.n), c ? { c: q.c, n: q.n, k: c } : null]; }); }); }
+          Promise.all(jobs.map(function (p, k) { return p.catch(function () { return [[], take[k] || null, 1]; }); })).then(function (R) {
+            var bad = 0, L = R.map(function (r) { if (r[2]) bad++; if (r[1]) s.q.push(r[1]); return r[0]; }), n = Math.max.apply(null, L.map(function (l) { return l.length; }));
+            for (var a = 0; a < n; a++) L.forEach(function (l) { var x = l[a]; if (x && !s.ids[x.key]) { s.ids[x.key] = 1; x.id = ++uid; s.it.push(x); } });
+            s.busy = false; s.err = bad ? Date.now() : 0; if (!bad) tick(); refresh();
+          });
+        }
+        function full(i) { var s = S[i]; return !s.first && !s.q.length; }
+        function item(k) { var i = secOf(k), s = S[i], n = s.page * PER[i] + k - S0[i]; return s.it[n] || null; }
+        function thumb(x, z) { return x.src === 'w' ? x.u.replace(/\/960px-/, '/' + z + 'px-') : x.u; }
+        function load(x, b) {   // b = 大きい絵
+          x.ld = b ? 2 : 1; flying++; var u = b ? x.u : thumb(x, 500), alt = u.replace('//thumb.wikimedia.org/', '//upload.wikimedia.org/'), t2 = alt !== u, im = new Image(); im.crossOrigin = 'anonymous'; im.decoding = 'async';
+          im.onload = function () { flying--; x.ld = 0; x.im = im; x.sz = b ? 2 : 1; if (x.src === 'c') cmaBad = 0; tick(); };
+          im.onerror = function () { if (t2) { t2 = false; im.src = alt; return; } flying--; x.ld = 0; x.no = (x.no || 0) + 1; x.nt = Date.now(); if (x.src === 'c') cmaBad++; if (x.no > 1 || x.src === 'c') S.forEach(function (s) { var n = s.it.indexOf(x); if (n >= 0) s.it.splice(n, 1); }); tick(); };
+          im.src = u;
+        }
+        function tick() {
+          var secs = {}; want.forEach(function (k) { secs[secOf(k)] = 1; });
+          Object.keys(secs).forEach(function (i) { var s = S[i]; if (s.it.length < (s.page + 1) * PER[i]) { if (!full(i)) more(i); else if (s.it.length && s.page * PER[i] >= s.it.length) s.page = 0; } });
+          for (var a = 0; a < want.length && flying < 4; a++) { var x = item(want[a]); if (!x || x.ld || (x.nt && Date.now() - x.nt < 5000)) continue; var b = !small || want[a] === big; if (!x.im || (b && x.sz < 2)) load(x, b); }
+        }
+        function wants(p, n, near) { var H = Module.HEAP32, L = []; for (var i = 0; i < n; i++) L.push(H[(p >> 2) + i]); want.forEach(function (k) { if (L.indexOf(k) < 0) { var x = item(k); if (x && !shown) x.im = null; } }); want = L; big = near; small = isTouch || !!Module.lite; tick(); }
+        function rev(k) { var x = item(k); return x && x.im ? x.id * 4 + x.sz : 0; }
+        function pic(k, ptr, pa) {   // 正方形に引きのばして渡す（3D の側で元の比にもどす）
+          var x = item(k); if (!x || !x.im) return 0; var z = x.sz === 2 ? 1024 : 512, d; cv.width = cv.height = z; var g = cv.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#ddd'; g.fillRect(0, 0, z, z); try { g.imageSmoothingQuality = 'high'; g.drawImage(x.im, 0, 0, z, z); d = g.getImageData(0, 0, z, z).data; } catch (e) { return 0; } Module.HEAPU8.set(d, ptr); Module.HEAPF32[pa >> 2] = x.im.naturalWidth / Math.max(1, x.im.naturalHeight); return z;
+        }
+        var F = '"Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif', FS = '"Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif';
+        function lines(g, t, w, max) { var L = [], c = ''; t = String(t); for (var i = 0; i < t.length; i++) { var h = t[i]; if (h === '\n') { L.push(c); c = ''; } else if (g.measureText(c + h).width > w && !(/[、。，．）」』】〉》・ーっゃゅょ.,)]/.test(h) && c.length > 2 && g.measureText(c).width < w + 4)) { var m = /[A-Za-z0-9'’-]{1,14}$/.exec(c); if (m && /[A-Za-z0-9]/.test(h) && m[0].length < c.length) { L.push(c.slice(0, -m[0].length)); c = m[0] + h; } else { L.push(c); c = h; } } else c += h; if (L.length > max) break; } if (c) L.push(c); return L; }
+        function cap(k, ptr) {   // 解説の札 512 x 1024
+          var x = item(k); if (!x) return 0; var c = cap.c || (cap.c = document.createElement('canvas')); c.width = 512; c.height = 1024; var g = c.getContext('2d', { willReadFrequently: true }), jp = k >= 80; g.fillStyle = jp ? '#f3e9d2' : '#fbfaf7'; g.fillRect(0, 0, 512, 1024); g.fillStyle = '#1d1a17'; g.textBaseline = 'top'; var y = 34;
+          g.font = '600 38px ' + F; lines(g, x.t, 444, 4).slice(0, 4).forEach(function (l) { g.fillText(l, 34, y); y += 50; }); if (x.by) { y += 4; g.font = '26px ' + FS; g.fillStyle = '#5d4d3c'; lines(g, x.by, 444, 2).slice(0, 2).forEach(function (l) { g.fillText(l, 34, y); y += 36; }); } y += 12; g.fillStyle = '#b8a88e'; g.fillRect(34, y, 444, 2); y += 22;
+          g.fillStyle = '#26211c'; g.font = '26px ' + FS; var n = Math.floor((950 - y) / 39), L = lines(g, x.x.replace(/\n{2,}/g, '\n'), 444, n + 1); if (L.length > n) { L = L.slice(0, n); L[n - 1] = L[n - 1].slice(0, -2) + '…'; } L.forEach(function (l) { g.fillText(l, 34, y); y += 39; });
+          g.fillStyle = '#7a6d5d'; g.font = '18px ' + FS; g.fillText(x.src === 'w' ? '解説：ウィキペディア日本語版（CC BY-SA 4.0）' : '所蔵・解説：クリーブランド美術館（CC0）', 34, 982); Module.HEAPU8.set(g.getImageData(0, 0, 512, 1024).data, ptr); return 1;
+        }
+        function signs(ptr) {   // 看板：16 段
+          var c = document.createElement('canvas'); c.width = c.height = 1024; var g = c.getContext('2d', { willReadFrequently: true }); g.textBaseline = 'middle';
+          for (var i = 0; i < 16; i++) { var y = i * 64, dark = i === 12 || i === 13; g.fillStyle = dark ? '#2b2a29' : i === 10 || i === 11 || i === 14 ? '#f0e6d2' : '#f6f4ee'; g.fillRect(0, y, 1024, 64); g.fillStyle = dark ? '#f6f2e8' : '#26211c'; if (i < 12) { g.textAlign = 'left'; g.font = '600 36px ' + F; g.fillText(SEC[i][0], 18, y + 34, 560); var w = Math.min(560, g.measureText(SEC[i][0]).width); g.font = '20px ' + FS; g.fillStyle = '#6d6152'; g.fillText(SEC[i][1], 40 + w, y + 37, 768 - 50 - w); } else { g.textAlign = 'center'; g.font = '600 40px ' + F; g.fillText(['美　術　館', 'エレベーター', '日 本 美 術', '順路　ゆっくり下りながら見る'][i - 12], 256, y + 34, 490); } }
+          Module.HEAPU8.set(g.getImageData(0, 0, 1024, 1024).data, ptr);
+        }
+        // ---- くわしく見る・行き先 ----
+        var shown = false, box = $('muWin'), body = $('muBody'), cur = null;
+        function mk(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+        function lk(t, u) { var a = mk('a', '', t); a.href = u; a.target = '_blank'; a.rel = 'noopener'; return a; }
+        function enter() { if (!shown) { shown = true; box.classList.add('show'); if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); document.body.classList.add('pcUse'); } body.textContent = ''; body.scrollTop = 0; }
+        function close() { if (!shown) return; shown = false; cur = null; box.classList.remove('show'); body.textContent = ''; document.body.classList.remove('pcUse'); if (!isTouch) { var c = Module.canvas; if (c && c.requestPointerLock) try { var p = c.requestPointerLock(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } }
+        function art(x) {
+          if (!x) { toast('まだ読みこんでいます'); return; } enter(); cur = x; $('muT').textContent = x.t; var im = mk('img'); im.alt = x.t; im.src = x.u; body.appendChild(im); body.appendChild(mk('h2', '', x.t)); if (x.by) body.appendChild(mk('h3', '', x.by)); x.x.split(/\n+/).forEach(function (l) { if (l.trim()) body.appendChild(mk('p', '', l)); });
+          var f = mk('div', 'muF'); if (x.src === 'w') { f.appendChild(lk('ウィキペディアで続きを読む', x.page)); f.appendChild(mk('span', '', '　解説：ウィキペディア日本語版（CC BY-SA 4.0）　')); f.appendChild(lk('画像の出どころ（Wikimedia Commons）', x.file)); } else { f.appendChild(lk('クリーブランド美術館のページ', x.page)); f.appendChild(mk('span', '', '　所蔵・解説：The Cleveland Museum of Art（CC0）')); } body.appendChild(f);
+        }
+        function lift() {
+          enter(); cur = 'lift'; $('muT').textContent = '行き先'; var add = function (n, s, v) { var b = mk('button', 'muL'); b.type = 'button'; b.appendChild(mk('b', '', n)); b.appendChild(mk('span', '', s)); b.onclick = function () { goTo = v; close(); }; body.appendChild(b); };
+          add('入口', '地下の閲覧室へもどる所', 100); [10, 11].forEach(function (i) { add(SEC[i][0], SEC[i][1], i); }); for (var i = 0; i < 10; i++) add(SEC[i][0], SEC[i][1], i); add('いちばん下の広場', '池と丸い腰かけ', 101);
+        }
+        function refresh() {}
+        function next(i) {
+          var s = S[i], n = (s.page + 1) * PER[i]; if (s.busy && s.it.length <= n) { toast('次の作品を読みこんでいます'); return; } if (s.it.length <= n && full(i)) { s.page = 0; toast(SEC[i][0] + '：最初の作品にもどりました'); } else { s.page++; toast(SEC[i][0] + '：' + (s.page + 1) + '組目に入れ替えます'); } tick();
+        }
+        $('muX').onclick = close; $('muGo').onclick = lift; box.addEventListener('pointerdown', function (e) { if (e.target === box) close(); });
+        ['keydown', 'keyup', 'keypress'].forEach(function (t) { window.addEventListener(t, function (e) { if (!shown) return; if (t === 'keydown' && e.key === 'Escape') close(); if (/^(Tab|Enter| |ArrowUp|ArrowDown|PageUp|PageDown)$/.test(e.key) === false) e.preventDefault(); e.stopImmediatePropagation(); }, true); });
+        setInterval(function () { if (want.length && !document.hidden) tick(); }, 2000);
+        return { wants: wants, rev: rev, pic: pic, cap: cap, signs: signs, open: function (k) { art(item(k)); }, lift: lift, next: next, go: function () { var g = goTo; goTo = -1; return g; }, isOpen: function () { return shown; }, idle: function () { want.forEach(function (k) { var x = item(k); if (x && !shown) x.im = null; }); want = []; }, _t: function () { return S.map(function (s) { return [s.it.length, s.q.length, s.page]; }); }, _i: item };
+      })();
+      // ---- 天気：館内スマホの「天気」アプリと、天窓の輪の電光掲示 ----  データは Open-Meteo（キー不要・非商用・CC BY 4.0）
+      Module.weather = (function () {
+        var rev = 0, MAX = 12, EVERY = 30 * 60000, FONT = '"Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif';
+        function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null || v === undefined ? d : v; } catch (e) { return d; } }
+        function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+        function okCity(c) { return c && typeof c.n === 'string' && isFinite(c.la) && isFinite(c.lo) && Math.abs(c.la) <= 90 && Math.abs(c.lo) <= 180; }
+        var cities = get('wxCities', []), data = get('wxData', {}), sky = get('wxSky', true) !== false, last = 0, busy = false, err = '', shown = false, sel = null, hits = [], note = '', seq = 0, edit = false;
+        cities = (Array.isArray(cities) ? cities : []).filter(okCity).slice(0, MAX); if (!data || typeof data !== 'object') data = {};
+        function key(c) { return (+c.la).toFixed(2) + ',' + (+c.lo).toFixed(2); }
+        // 天気の番号（WMO）→ 絵と言葉
+        function kind(c, day) {
+          if (c === 0) return [day ? 'sun' : 'moon', '快晴']; if (c === 1) return [day ? 'sun' : 'moon', '晴れ']; if (c === 2) return [day ? 'part' : 'npart', '晴れ時々くもり']; if (c === 3) return ['cloud', 'くもり']; if (c === 45 || c === 48) return ['fog', '霧'];
+          if (c >= 51 && c <= 55) return ['rain', '霧雨']; if (c === 56 || c === 57 || c === 66 || c === 67) return ['sleet', '凍える雨']; if (c === 61) return ['rain', '弱い雨']; if (c === 63) return ['rain', '雨']; if (c === 65) return ['heavy', '強い雨'];
+          if (c === 71) return ['snow', '弱い雪']; if (c === 73 || c === 77) return ['snow', '雪']; if (c === 75) return ['snow', '大雪']; if (c === 80 || c === 81) return ['rain', 'にわか雨']; if (c === 82) return ['heavy', '激しいにわか雨']; if (c === 85 || c === 86) return ['snow', 'にわか雪']; if (c >= 95) return ['bolt', '雷雨']; return ['cloud', '—'];
+        }
+        function icon(g, k, x, y, z) {   // z = 大きさ。電光掲示と同じ絵
+          g.save(); g.translate(x, y); g.scale(z / 28, z / 28); g.lineCap = 'round';
+          var sun = function (a, b, r) { g.fillStyle = g.strokeStyle = '#ffb52e'; g.beginPath(); g.arc(a, b, r, 0, 7); g.fill(); g.lineWidth = r * 0.36; for (var i = 0; i < 8; i++) { var t = i * Math.PI / 4; g.beginPath(); g.moveTo(a + Math.cos(t) * r * 1.42, b + Math.sin(t) * r * 1.42); g.lineTo(a + Math.cos(t) * r * 1.95, b + Math.sin(t) * r * 1.95); g.stroke(); } };
+          var moon = function (a, b, r) { g.fillStyle = '#ffe08a'; g.beginPath(); g.arc(a, b, r, 0.6, 4.6); g.arc(a + r * 0.55, b - r * 0.35, r * 0.82, 4.15, 1.05, true); g.fill(); };
+          var cloud = function (a, b, s, c) { g.fillStyle = c || '#dfe8f2'; g.beginPath(); g.arc(a - 6 * s, b + 1 * s, 5 * s, 0, 7); g.arc(a + 1 * s, b - 3 * s, 7 * s, 0, 7); g.arc(a + 7.5 * s, b + 1.5 * s, 4.6 * s, 0, 7); g.fill(); g.fillRect(a - 6 * s, b, 13.5 * s, 6 * s); };
+          var drops = function (n, c, l) { g.strokeStyle = c; g.lineWidth = 2.1; for (var i = 0; i < n; i++) { var a = 14 + (i - (n - 1) / 2) * 5.6; g.beginPath(); g.moveTo(a + 1, 20.5); g.lineTo(a - 1, 20.5 + l); g.stroke(); } }, flakes = function (n) { g.fillStyle = '#a9dcff'; for (var i = 0; i < n; i++) { g.beginPath(); g.arc(14 + (i - (n - 1) / 2) * 6, 22 + (i & 1) * 3.4, 1.7, 0, 7); g.fill(); } };
+          if (k === 'sun') sun(14, 14, 6.4); else if (k === 'moon') moon(14, 14, 10); else if (k === 'part') { sun(10.5, 10, 4.8); cloud(16, 18, 0.95); } else if (k === 'npart') { moon(10, 9.5, 6.5); cloud(16, 18, 0.95); } else if (k === 'cloud') { cloud(11, 11, 0.8, '#9fb0c4'); cloud(15.5, 16.5, 1.05); }
+          else if (k === 'fog') { cloud(14, 10, 0.95); g.strokeStyle = '#b9c6d6'; g.lineWidth = 2.2; [20.5, 25].forEach(function (b, i) { g.beginPath(); g.moveTo(5 + i * 3, b); g.lineTo(23 - i * 2, b); g.stroke(); }); }
+          else { cloud(14, 11, 1.05, k === 'bolt' || k === 'heavy' ? '#a9b8cb' : ''); if (k === 'rain') drops(3, '#59b6ff', 5); else if (k === 'heavy') drops(4, '#3d9dff', 6.5); else if (k === 'snow') flakes(4); else if (k === 'sleet') { drops(2, '#59b6ff', 5); flakes(1); } else { g.fillStyle = '#ffd23c'; g.beginPath(); g.moveTo(15.5, 16); g.lineTo(9.5, 23); g.lineTo(13.5, 23); g.lineTo(11.5, 28); g.lineTo(18.5, 20.5); g.lineTo(14.5, 20.5); g.closePath(); g.fill(); } }
+          g.restore();
+        }
+        // ---- データを取る ----
+        function load(force) {
+          if (!cities.length || busy) return; var now = Date.now(), need = cities.filter(function (c) { var d = data[key(c)]; return !d || now - d.at > EVERY; }); if (!need.length && !force) return; if (force) need = cities.slice(); if (!force && now - last < 60000 && !need.some(function (c) { return !data[key(c)]; })) return;
+          busy = true; last = now; draw(); var la = need.map(function (c) { return (+c.la).toFixed(2); }).join(), lo = need.map(function (c) { return (+c.lo).toFixed(2); }).join(), ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 12000);
+          fetch('https://api.open-meteo.com/v1/forecast?latitude=' + la + '&longitude=' + lo + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&forecast_days=7&wind_speed_unit=ms&timezone=' + need.map(function () { return 'auto'; }).join(), { signal: ctl.signal })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+              var L = Array.isArray(j) ? j : [j]; need.forEach(function (c, i) { var q = slim(L[i]); if (q) data[key(c)] = q; }); L.length && Object.keys(data).forEach(function (k) { if (!cities.some(function (c) { return key(c) === k; })) delete data[k]; }); put('wxData', data); err = ''; rev++; if (cities.some(function (c) { return !data[key(c)]; })) setTimeout(load, 300);
+            }).catch(function (e) { err = String(e.message) === '429' ? '取りすぎのため、少し休んでいます' : '天気を取れませんでした。電波を確かめてください'; }).then(function () { clearTimeout(to); busy = false; dirty = true; draw(); });
+        }
+        function slim(j) {   // 使う分だけを残す
+          if (!j || !j.current || !j.hourly || !j.daily) return null; var c = j.current, h = j.hourly, d = j.daily, t = String(c.time).slice(0, 13), i = 0; while (i < h.time.length - 1 && h.time[i].slice(0, 13) < t) i++;
+          return { at: Date.now(), t: c.temperature_2m, f: c.apparent_temperature, u: c.relative_humidity_2m, c: c.weather_code, y: c.is_day, w: c.wind_speed_10m, off: j.utc_offset_seconds || 0, h: h.time.slice(i, i + 24).map(function (x, k) { return [+x.slice(11, 13), Math.round(h.temperature_2m[i + k]), h.weather_code[i + k], h.precipitation_probability[i + k], h.is_day[i + k]]; }), d: d.time.map(function (x, k) { return [x, d.weather_code[k], Math.round(d.temperature_2m_max[k]), Math.round(d.temperature_2m_min[k]), d.precipitation_probability_max[k], String(d.sunrise[k]).slice(11, 16), String(d.sunset[k]).slice(11, 16)]; }) };
+        }
+        // ---- 都市をさがす ----  よく使う日本の都市は、手もとの表からすぐに出す（名前,よみ,緯度,経度,県）
+        var JP = '札幌,さっぽろ,43.06,141.35,北海道|旭川,あさひかわ,43.77,142.36,北海道|函館,はこだて,41.77,140.73,北海道|釧路,くしろ,42.98,144.38,北海道|青森,あおもり,40.82,140.74,青森県|盛岡,もりおか,39.70,141.15,岩手県|仙台,せんだい,38.27,140.87,宮城県|秋田,あきた,39.72,140.10,秋田県|山形,やまがた,38.24,140.36,山形県|福島,ふくしま,37.76,140.47,福島県|水戸,みと,36.37,140.47,茨城県|つくば,つくば,36.08,140.08,茨城県|宇都宮,うつのみや,36.56,139.88,栃木県|前橋,まえばし,36.39,139.06,群馬県|さいたま,さいたま,35.86,139.65,埼玉県|千葉,ちば,35.61,140.12,千葉県|東京,とうきょう,35.69,139.69,東京都|八王子,はちおうじ,35.66,139.32,東京都|横浜,よこはま,35.44,139.64,神奈川県|川崎,かわさき,35.53,139.70,神奈川県|鎌倉,かまくら,35.32,139.55,神奈川県|箱根,はこね,35.23,139.11,神奈川県|新潟,にいがた,37.92,139.04,新潟県|富山,とやま,36.70,137.21,富山県|金沢,かなざわ,36.56,136.65,石川県|福井,ふくい,36.06,136.22,福井県|甲府,こうふ,35.66,138.57,山梨県|長野,ながの,36.65,138.19,長野県|松本,まつもと,36.24,137.97,長野県|軽井沢,かるいざわ,36.35,138.60,長野県|白馬,はくば,36.70,137.86,長野県|岐阜,ぎふ,35.42,136.76,岐阜県|羽島,はしま,35.32,136.70,岐阜県|大垣,おおがき,35.36,136.61,岐阜県|各務原,かかみがはら,35.40,136.85,岐阜県|多治見,たじみ,35.33,137.13,岐阜県|関,せき,35.50,136.92,岐阜県|郡上,ぐじょう,35.75,136.96,岐阜県|高山,たかやま,36.15,137.25,岐阜県|白川郷,しらかわごう,36.26,136.91,岐阜県|下呂,げろ,35.81,137.24,岐阜県|静岡,しずおか,34.98,138.38,静岡県|浜松,はままつ,34.71,137.73,静岡県|名古屋,なごや,35.18,136.91,愛知県|一宮,いちのみや,35.30,136.80,愛知県|豊橋,とよはし,34.77,137.39,愛知県|豊田,とよた,35.08,137.16,愛知県|岡崎,おかざき,34.95,137.17,愛知県|津,つ,34.73,136.51,三重県|四日市,よっかいち,34.97,136.62,三重県|伊勢,いせ,34.49,136.71,三重県|大津,おおつ,35.02,135.85,滋賀県|京都,きょうと,35.01,135.77,京都府|大阪,おおさか,34.69,135.50,大阪府|神戸,こうべ,34.69,135.20,兵庫県|姫路,ひめじ,34.82,134.69,兵庫県|奈良,なら,34.69,135.80,奈良県|和歌山,わかやま,34.23,135.17,和歌山県|鳥取,とっとり,35.50,134.24,鳥取県|松江,まつえ,35.47,133.05,島根県|岡山,おかやま,34.66,133.93,岡山県|広島,ひろしま,34.39,132.46,広島県|山口,やまぐち,34.19,131.47,山口県|徳島,とくしま,34.07,134.55,徳島県|高松,たかまつ,34.34,134.05,香川県|松山,まつやま,33.84,132.77,愛媛県|高知,こうち,33.56,133.53,高知県|福岡,ふくおか,33.59,130.40,福岡県|北九州,きたきゅうしゅう,33.88,130.88,福岡県|佐賀,さが,33.26,130.30,佐賀県|長崎,ながさき,32.75,129.88,長崎県|熊本,くまもと,32.80,130.71,熊本県|大分,おおいた,33.24,131.61,大分県|別府,べっぷ,33.28,131.49,大分県|宮崎,みやざき,31.91,131.42,宮崎県|鹿児島,かごしま,31.60,130.56,鹿児島県|那覇,なは,26.21,127.68,沖縄県|石垣,いしがき,24.34,124.16,沖縄県'.split('|').map(function (x) { var a = x.split(','); return { n: a[0], y: a[1], la: +a[2], lo: +a[3], a: a[4] }; });
+        function find(q) {
+          q = q.trim(); var my = ++seq; note = ''; if (!q) { hits = []; draw(); return; } var b = q.length > 1 ? q.replace(/(市|区|町|村|県|府|都)$/, '') : q, hira = b.replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 96); }); hits = JP.filter(function (c) { return c.n.indexOf(b) === 0 || c.y.indexOf(hira) === 0 || c.a.indexOf(q) === 0; }).slice(0, 8); draw(); if (q.length < 2) return; note = 'さがしています…'; draw();
+          setTimeout(function () {
+            if (my !== seq) return; var ask = function (t) { return fetch('https://geocoding-api.open-meteo.com/v1/search?count=8&language=ja&format=json&name=' + encodeURIComponent(t)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { return j.results || []; }); };
+            ask(q).then(function (r) { return r.length || b === q ? r : ask(b); }).then(function (r) { if (my !== seq) return; var n0 = hits.length; r.forEach(function (x) { var c = { n: String(x.name).slice(0, 24), a: [x.admin1, x.country_code === 'JP' ? '' : x.country].filter(Boolean).join('・').slice(0, 40), la: x.latitude, lo: x.longitude }; if (okCity(c) && !hits.some(function (h) { return Math.abs(h.la - c.la) + Math.abs(h.lo - c.lo) < 0.12 && h.n.replace(/市$/, '') === c.n.replace(/市$/, ''); })) hits.push(c); }); note = hits.length ? '' : '見つかりませんでした。漢字かローマ字でも試してください'; more(n0); }).catch(function () { if (my !== seq) return; note = hits.length ? '' : '検索できませんでした。電波を確かめてください'; more(hits.length); });
+          }, 380);
+        }
+        function add(c) { if (cities.some(function (x) { return key(x) === key(c); })) { toast(c.n + ' は登録ずみです'); return; } if (cities.length >= MAX) { toast('登録できるのは ' + MAX + ' か所までです'); return; } cities.push({ n: c.n, a: c.a || '', la: c.la, lo: c.lo }); put('wxCities', cities); hits = []; note = ''; seq++; $('wxQ').value = ''; $('wxQ').blur(); dirty = true; toast(c.n + ' を登録しました'); load(); draw(); }
+        function here() { if (!navigator.geolocation) { toast('この端末では、現在地を使えません'); return; } note = '現在地を調べています…'; draw(); navigator.geolocation.getCurrentPosition(function (p) { note = ''; cities = cities.filter(function (c) { return c.n !== '現在地'; }); add({ n: '現在地', a: '登録したときの場所', la: +p.coords.latitude.toFixed(2), lo: +p.coords.longitude.toFixed(2) }); }, function () { note = '現在地を使えませんでした。都市の名前でさがしてください'; draw(); }, { timeout: 10000, maximumAge: 600000 }); }
+        function del(i) { var c = cities[i]; cities.splice(i, 1); put('wxCities', cities); dirty = true; if (!cities.length) edit = false; draw(); toast(c.n + ' を消しました'); }
+        function move(i) { if (i < 1) return; var c = cities.splice(i, 1)[0]; cities.splice(i - 1, 0, c); put('wxCities', cities); dirty = true; draw(); }
+        // ---- アプリの画面 ----
+        var box = $('wxWin'), body = $('wxBody');
+        function mk(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+        function bt(x, c, f) { var b = mk('button', c, x); b.type = 'button'; b.onclick = f; return b; }
+        function pic(k, z) { var c = mk('canvas', 'wxI'), d = 2; c.width = c.height = z * d; c.style.width = c.style.height = z + 'px'; icon(c.getContext('2d'), k, 0, 0, z * d); return c; }
+        function deg(v) { return v === null || v === undefined || !isFinite(v) ? '—' : Math.round(v) + '°'; } function wet(d) { var m = null; (d.h || []).slice(0, 12).forEach(function (x) { if (x[3] !== null && x[3] !== undefined && (m === null || x[3] > m)) m = x[3]; }); return m; }   // これから 12 時間の、いちばん高い降水確率
+        function pct(v) { return v === null || v === undefined ? '—' : v + '%'; }
+        function ago(t) { var m = Math.floor((Date.now() - t) / 60000); return m < 1 ? 'たった今' : m < 60 ? m + '分前' : Math.floor(m / 60) + '時間前'; }
+        function tone(d) { var k = d ? kind(d.c, d.y)[0] : ''; return !d ? 'cl' : !d.y ? 'nt' : k === 'sun' || k === 'part' ? 'sn' : k === 'snow' ? 'sw' : k === 'cloud' || k === 'fog' ? 'cl' : 'rn'; }
+        function draw() {
+          if (!shown) return; var y = body.scrollTop, c = sel !== null ? cities[sel] : null; if (!c) sel = null; body.textContent = ''; $('wxBack').style.display = c ? '' : 'none'; $('wxT').textContent = c ? c.n : '天気'; $('wxEdit').style.display = c || !cities.length ? 'none' : ''; $('wxEdit').textContent = edit ? '完了' : '編集'; $('wxFind').style.display = c ? 'none' : '';
+          if (c) { detail(c); body.scrollTop = 0; return; }
+          if (hits.length || note) { var h = mk('div', 'wxHits'); hits.forEach(function (x) { h.appendChild(hitB(x)); }); if (note) h.appendChild(mk('p', '', note)); body.appendChild(h); }
+          if (!cities.length && !hits.length) { var e = mk('div', 'wxNone'); e.appendChild(pic('part', 84)); e.appendChild(mk('b', '', '都市を登録しましょう')); e.appendChild(mk('p', '', '上の欄で名前をさがして登録すると、ここと、天窓の輪に天気が出ます。')); body.appendChild(e); }
+          cities.forEach(function (x, i) {
+            var d = data[key(x)], r = mk(edit ? 'div' : 'button', 'wxC ' + tone(d)); if (!edit) { r.type = 'button'; r.onclick = function () { sel = i; draw(); }; } var l = mk('div', 'wxL'); l.appendChild(mk('b', '', x.n)); l.appendChild(mk('span', '', d ? kind(d.c, d.y)[1] : err ? '取れませんでした' : '読みこみ中…')); r.appendChild(l);
+            if (edit) { var g = mk('div', 'wxE'), up = bt('↑', '', function () { move(i); }); up.disabled = !i; up.setAttribute('aria-label', x.n + 'を上へ'); g.appendChild(up); g.appendChild(bt('消す', 'rd', function () { del(i); })); r.appendChild(g); }
+            else if (d) { r.appendChild(pic(kind(d.c, d.y)[0], 44)); var t = mk('div', 'wxR'); t.appendChild(mk('b', '', deg(d.t))); t.appendChild(mk('span', '', deg(d.d[0][2]) + ' / ' + deg(d.d[0][3]) + '　☂' + pct(wet(d)))); r.appendChild(t); } body.appendChild(r);
+          });
+          var f = mk('div', 'wxF'), k = mk('label'), n = mk('input'); n.type = 'checkbox'; n.checked = sky; n.onchange = function () { sky = n.checked; put('wxSky', sky); dirty = true; }; k.appendChild(n); k.appendChild(document.createTextNode(' 天窓の輪に表示する')); f.appendChild(k); if (cities.length) f.appendChild(bt(busy ? '更新中…' : '今すぐ更新', '', function () { load(true); })); if (err) f.appendChild(mk('p', 'er', err)); credit(f); body.appendChild(f); body.scrollTop = y;
+        }
+        function hitB(x) { var b = bt('', '', function () { add(x); }); b.appendChild(mk('b', '', x.n)); b.appendChild(mk('span', '', x.a)); b.appendChild(mk('i', '', '＋ 登録')); return b; }
+        // あとから届いた候補は、押している最中のボタンを作り直さず、下に足す
+        function more(n) { var h = shown && sel === null && body.querySelector('.wxHits'); if (!h) { draw(); return; } var p = h.querySelector('p'); if (p) p.remove(); hits.slice(n).forEach(function (x) { h.appendChild(hitB(x)); }); if (note) h.appendChild(mk('p', '', note)); }
+        function credit(f) { var p = mk('p'), a = mk('a', '', 'Weather data by Open-Meteo.com'); a.href = 'https://open-meteo.com/'; a.target = '_blank'; a.rel = 'noopener'; p.appendChild(a); p.appendChild(document.createTextNode('（CC BY 4.0）')); f.appendChild(p); }
+        function detail(c) {
+          var d = data[key(c)]; if (!d) { body.appendChild(mk('p', 'wxNone', err || '読みこみ中…')); return; } var k = kind(d.c, d.y), h = mk('div', 'wxNow ' + tone(d)); h.appendChild(pic(k[0], 92)); var q = mk('div'); q.appendChild(mk('b', '', deg(d.t))); q.appendChild(mk('span', '', k[1])); q.appendChild(mk('span', '', '最高 ' + deg(d.d[0][2]) + '　最低 ' + deg(d.d[0][3]))); h.appendChild(q); body.appendChild(h);
+          var g = mk('div', 'wxG'); [['体感', deg(d.f)], ['湿度', pct(d.u)], ['風', d.w === null ? '—' : (+d.w).toFixed(1) + ' m/s'], ['日の出', d.d[0][5]], ['日の入り', d.d[0][6]], ['12時間の雨', pct(wet(d))]].forEach(function (x) { var e = mk('div'); e.appendChild(mk('span', '', x[0])); e.appendChild(mk('b', '', x[1])); g.appendChild(e); }); body.appendChild(g);
+          body.appendChild(mk('h3', '', '1時間ごと')); var o = mk('div', 'wxH'); d.h.forEach(function (x, i) { var e = mk('div'); e.appendChild(mk('span', '', i ? x[0] + '時' : '今')); e.appendChild(pic(kind(x[2], x[4])[0], 30)); e.appendChild(mk('b', '', deg(x[1]))); e.appendChild(mk('i', '', pct(x[3]))); o.appendChild(e); }); body.appendChild(o);
+          body.appendChild(mk('h3', '', '7日間')); var lo = Math.min.apply(null, d.d.map(function (x) { return x[3]; })), hi = Math.max.apply(null, d.d.map(function (x) { return x[2]; })), w = mk('div', 'wxD'); d.d.forEach(function (x, i) { var e = mk('div'), dt = new Date(x[0] + 'T00:00'), dy = dt.getDay(); e.appendChild(mk('span', dy === 0 ? 'su' : dy === 6 ? 'sa' : '', i ? dt.getDate() + '日(' + '日月火水木金土'[dy] + ')' : '今日')); e.appendChild(pic(kind(x[1], 1)[0], 30)); e.appendChild(mk('i', '', pct(x[4]))); e.appendChild(mk('em', '', deg(x[3]))); var b = mk('u'), s = mk('s'), r = Math.max(1, hi - lo); s.style.left = (x[3] - lo) / r * 100 + '%'; s.style.right = (hi - x[2]) / r * 100 + '%'; b.appendChild(s); e.appendChild(b); e.appendChild(mk('em', '', deg(x[2]))); w.appendChild(e); }); body.appendChild(w);
+          var f = mk('div', 'wxF'); f.appendChild(mk('p', '', '更新：' + ago(d.at) + (err ? '　' + err : ''))); credit(f); body.appendChild(f);
+        }
+        function open() { if (shown) return; shown = true; sel = null; edit = false; hits = []; note = ''; box.classList.add('show'); if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); document.body.classList.add('pcUse'); load(); draw(); }
+        function close() { if (!shown) return; shown = false; $('wxQ').blur(); box.classList.remove('show'); document.body.classList.remove('pcUse'); if (!isTouch) { var c = Module.canvas; if (c && c.requestPointerLock) try { var p = c.requestPointerLock(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } }
+        $('wxX').onclick = close; $('wxBack').onclick = function () { sel = null; draw(); }; $('wxEdit').onclick = function () { edit = !edit; draw(); }; $('wxHere').onclick = here; $('wxQ').addEventListener('input', function () { find(this.value); }); $('wxGo').onclick = function () { find($('wxQ').value); }; box.addEventListener('pointerdown', function (e) { if (e.target === box) close(); });
+        ['keydown', 'keyup', 'keypress'].forEach(function (t) { window.addEventListener(t, function (e) { if (!shown) return; if (t === 'keydown' && !e.isComposing) { if (e.key === 'Escape') { if (sel !== null) { sel = null; draw(); } else close(); } else if (e.key === 'Enter' && e.target === $('wxQ')) { if (hits.length) add(hits[0]); else find($('wxQ').value); e.preventDefault(); } } e.stopImmediatePropagation(); }, true); });
+        setInterval(function () { if (!document.hidden) load(); }, 60000); setTimeout(load, 3000); document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+        // ---- 天窓の電光掲示 ----  768 x 32 の点を、丸い粒にして 4096 x 128 の絵にする
+        var CW = 768, CH = 32, dirty = true, page = 0, pages = 1, turned = 0, drawn = 0, lo = null, buf = null;
+        function blocks(g) {   // 1 都市ぶん：絵、上の段に名前、下の段に気温と降水確率
+          return cities.map(function (c) { var d = data[key(c)]; if (!d) return null; var a = c.n, t = deg(d.t), m = deg(d.d[0][2]), n = deg(d.d[0][3]), r = pct(wet(d)); g.font = '700 16px ' + FONT; var w1 = g.measureText(a).width; g.font = '700 14px ' + FONT; var p = [[t, '#ffffff'], [m, '#ff6a4d'], [n, '#54b4ff'], [r, '#5ff0c0']].map(function (x) { return [x[0], x[1], g.measureText(x[0]).width]; }), w2 = p.reduce(function (s, x) { return s + x[2] + 6; }, -6), w = Math.ceil(34 + Math.max(w1, w2)); return { w: w, f: function (x) { icon(g, kind(d.c, d.y)[0], x, 2, 28); g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = '700 16px ' + FONT; g.fillStyle = '#ffa53a'; g.fillText(a, x + 34, 8.5); g.font = '700 14px ' + FONT; var q = x + 34; p.forEach(function (y) { g.fillStyle = y[1]; g.fillText(y[0], q, 24.5); q += y[2] + 6; }); } }; }).filter(Boolean);
+        }
+        function led(ptr) {   // C++ から毎フレーム：0 そのまま、1 新しい絵、2 表示しない
+          if (!sky) return 2; var now = performance.now(); if (pages > 1 && now - turned > 40000) { page = (page + 1) % pages; turned = now; dirty = true; } if (now - drawn > 600000) dirty = true; if (!dirty) return 0; if (drawn && now - drawn < 400) return 0; dirty = false; drawn = now;
+          if (!lo) { lo = document.createElement('canvas'); lo.width = CW; lo.height = CH; } var g = lo.getContext('2d', { willReadFrequently: true }); g.clearRect(0, 0, CW, CH); var B = blocks(g), GAP = 30;
+          if (!B.length) { var s = cities.length ? '天気を読みこんでいます' : 'スマホの「天気」で都市を登録すると、ここに表示されます'; g.font = '700 20px ' + FONT; g.textBaseline = 'middle'; g.textAlign = 'left'; var w = Math.ceil(g.measureText(s).width), k = Math.max(1, Math.floor(CW / (w + 60))); g.fillStyle = '#ffa53a'; for (var i = 0; i < k; i++) g.fillText(s, i * CW / k + 10, 17); }
+          else { var P = [[]], sum = 0; B.forEach(function (b) { if (sum + b.w + GAP > CW && sum) { P.push([]); sum = 0; } P[P.length - 1].push(b); sum += b.w + GAP; }); pages = P.length; page %= pages; var L = P[page], tot = L.reduce(function (a, b) { return a + b.w + GAP; }, 0), rep = Math.max(1, Math.floor(CW / tot)), ex = (CW - tot * rep) / (rep * L.length), x = (GAP + ex) / 2; for (var r = 0; r < rep; r++) L.forEach(function (b) { b.f(Math.round(x)); x += b.w + GAP + ex; }); }
+          var a = g.getImageData(0, 0, CW, CH).data, O = new Uint32Array(Module.HEAPU8.buffer, ptr, 4096 * 128), X = led.x; if (!X) { X = led.x = []; for (var z = 0; z < 4096; z++) { var f = (z + 0.5) * CW / 4096; X.push([Math.floor(f), Math.abs(f - Math.floor(f) - 0.5) * 4]); } }   // 幅は 2 の累乗でないと、古い WebGL で真っ黒になる
+          for (var v = 0; v < CH; v++) for (var q = 0; q < 4; q++) { var ey = Math.abs(q - 1.5), row = (v * 4 + q) * 4096; for (var h = 0; h < 4096; h++) { var o = (v * CW + X[h][0]) * 4, A = a[o + 3], e = ey * ey + X[h][1] * X[h][1], m = e < 1 ? 1 : e < 2.6 ? 0.95 : 0.35; O[row + h] = A < 40 ? ((20 * m | 0) << 24 | 0x685446) >>> 0 : ((Math.min(255, 90 + A) * m | 0) << 24 | a[o + 2] << 16 | a[o + 1] << 8 | a[o]) >>> 0; } }
+          return 1;
+        }
+        return { open: open, close: close, isOpen: function () { return shown; }, led: led, rev: function () { return rev + ':' + (cities[0] ? key(cities[0]) : ''); }, brief: function () { var c = cities[0], d = c && data[key(c)]; return d ? { k: kind(d.c, d.y)[0], t: deg(d.t), n: c.n } : null; }, icon: icon, _t: function () { return { cities: cities, data: data, err: err, hits: hits, pages: pages, page: page }; }, _add: add };
+      })();
+      // ---- 館内スマホ：カメラ・本物のスマホの画面を映す・天気 ----
       Module.phone = (function () {
         var W = 384, H = 768, NEAR = 5, FAR = 7, MAXV = 5;
         var s = 0;                       // 0 しまっている、1 ホーム画面、2 自撮り、3 外のカメラ、4 画面を映している
@@ -4121,9 +4349,10 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           var g = home.getContext('2d'), q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#20344d'); q.addColorStop(.6, '#4d6f86'); q.addColorStop(1, '#c99a63'); g.fillStyle = q; g.fillRect(0, 0, W, H); bar(g);
           var d = new Date(); g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '300 92px "Hiragino Sans", "Noto Sans JP", sans-serif'; g.fillText(d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2), W / 2, 186);
           g.font = '500 24px "Hiragino Sans", "Noto Sans JP", sans-serif'; g.fillText((d.getMonth() + 1) + '月' + d.getDate() + '日 ' + '日月火水木金土'[d.getDay()] + '曜日', W / 2, 228);
-          [['#30343c', 'カメラ', '1'], ['#1f7a6a', '画面を映す', '2']].forEach(function (a, i) {
-            var x = i ? 200 : 32, y = 300; g.fillStyle = a[0]; rr(g, x, y, 128, 128, 30); g.fill(); g.strokeStyle = g.fillStyle = '#fff'; g.lineWidth = 7; g.lineJoin = g.lineCap = 'round';
+          [['#30343c', 'カメラ', '1'], ['#1f7a6a', '画面を映す', '2'], ['#2b7fc4', '天気', '3']].forEach(function (a, i) {
+            var x = i === 1 ? 200 : 32, y = i === 2 ? 522 : 292, wb = i === 2 && Module.weather.brief(); g.fillStyle = a[0]; rr(g, x, y, 128, 128, 30); g.fill(); g.strokeStyle = g.fillStyle = '#fff'; g.lineWidth = 7; g.lineJoin = g.lineCap = 'round';
             if (!i) { rr(g, x + 25, y + 43, 78, 54, 10); g.stroke(); g.beginPath(); g.moveTo(x + 48, y + 42); g.lineTo(x + 54, y + 32); g.lineTo(x + 74, y + 32); g.lineTo(x + 80, y + 42); g.stroke(); g.beginPath(); g.arc(x + 64, y + 69, 15, 0, 7); g.stroke(); }
+            else if (i === 2) { if (wb) { Module.weather.icon(g, wb.k, x + 26, y + 8, 76); g.fillStyle = '#fff'; g.font = '700 32px "Hiragino Sans", "Noto Sans JP", sans-serif'; g.fillText(wb.t, x + 68, y + 113); } else Module.weather.icon(g, 'part', x + 14, y + 14, 100); g.fillStyle = '#fff'; }
             else { rr(g, x + 22, y + 28, 40, 72, 8); g.stroke(); g.beginPath(); g.moveTo(x + 74, y + 64); g.lineTo(x + 106, y + 64); g.moveTo(x + 93, y + 50); g.lineTo(x + 107, y + 64); g.lineTo(x + 93, y + 78); g.stroke(); }
             g.font = '600 25px "Hiragino Sans", "Noto Sans JP", sans-serif'; g.fillText(a[1], x + 64, y + 164);
             if (!isTouch) { g.font = '600 20px sans-serif'; g.globalAlpha = .8; g.fillText('［' + a[2] + '］キー', x + 64, y + 194); g.globalAlpha = 1; }
@@ -4143,7 +4372,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         function tex(k, ptr) {
           var c = null, now = performance.now();
           if (k < 3) { var o = slots[k]; if (now - o.t < (isTouch ? 125 : 80)) return 0; o.t = now; if (!paint(o)) { if (o.r) return 0; o.r = 1; c = black; } else { o.r = 1; c = o.c; } }
-          else if (k === 3) { var m = Math.floor(Date.now() / 60000); if (ver.min !== m) { ver.min = m; drawHome(); } else return 0; c = home; }
+          else if (k === 3) { var m = Math.floor(Date.now() / 60000) + '/' + Module.weather.rev(); if (ver.min !== m) { ver.min = m; drawHome(); } else return 0; c = home; }
           else { if (seen[k]) return 0; seen[k] = 1; c = k === 4 ? camPic : black; }
           var d = (c === (slots[k] && slots[k].c) ? slots[k].g : c.getContext('2d')).getImageData(0, 0, W, H).data; Module.HEAPU8.set(d, ptr); return 1;
         }
@@ -4235,20 +4464,20 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         function away() { if (!s) return; if (stream) stop(); set(0); ui(); }
         function cmd(c) {
           if (c === 0) { if (s === 2 || s === 3) set(stream ? 4 : 1); else if (s === 4) { stop(); toast('画面を映すのをやめました'); } else set(s ? 0 : 1); }
-          else if (c === 1) camera(); else if (c === 2) { if (s === 4) stop(); else mirror(); } else if (c === 3) shoot(); else if (c === 4) flip(); else if (c === 5) zoomBy(1); else if (c === 7) zoomBy(-1); else if (c === 6) away();
+          else if (c === 1) camera(); else if (c === 2) { if (s === 4) stop(); else mirror(); } else if (c === 3) shoot(); else if (c === 4) flip(); else if (c === 5) zoomBy(1); else if (c === 7) zoomBy(-1); else if (c === 6) away(); else if (c === 8) Module.weather.open();
           else if (c === 10) toast('本を持っているときは、スマホを出せません'); else if (c === 11) toast('スマホをしまうと、本を持てます'); else if (c === 12) toast('今はスマホを出せません');
         }
-        function pick(u, v) { if (s === 4) { big = !big; return; } if (s !== 1) return; if (v > .36 && v < .66) { if (u < .5) camera(); else mirror(); } }
+        function pick(u, v) { if (s === 4) { big = !big; return; } if (s !== 1) return; if (v > .35 && v < .64) { if (u < .5) camera(); else mirror(); } else if (v > .65 && v < .94 && u < .55) Module.weather.open(); }
         // 触れた瞬間に反応するボタン（歩く指を置いたままでも押せる）
         function tap(e, f) { e.addEventListener('touchstart', function (x) { x.preventDefault(); x.stopPropagation(); f(); }, { passive: false }); e.addEventListener('mousedown', function (x) { x.preventDefault(); x.stopPropagation(); f(); }); }
         tap($('phBtn'), function () { uiQ.push(94); }); tap($('phShut'), shoot); tap($('phFlip'), flip); tap($('phX'), function () { cmd(0); }); $('phThumb').onclick = function () { look(shots.length - 1); };
-        $('phB1').onclick = camera; $('phB2').onclick = mirror; $('phB3').onclick = away; $('phStop').onclick = function () { stop(); toast('画面を映すのをやめました'); };
+        $('phB1').onclick = camera; $('phB2').onclick = mirror; $('phB4').onclick = function () { Module.weather.open(); }; $('phB3').onclick = away; $('phStop').onclick = function () { stop(); toast('画面を映すのをやめました'); };
         $('phPrev').onclick = function () { look(cur - 1); }; $('phNext').onclick = function () { look(cur + 1); }; $('phSave').onclick = save; $('phClose').onclick = function () { sheet.classList.remove('show'); back(); };
         $('phGo').onclick = begin; $('phNo').onclick = function () { ask.classList.remove('show'); back(); };
         ['keydown', 'keyup', 'keypress'].forEach(function (t) { window.addEventListener(t, function (e) { var a = sheet.classList.contains('show'), b = ask.classList.contains('show'); if (!a && !b) return; if (t === 'keydown') { if (e.key === 'Escape') (a ? $('phClose') : $('phNo')).click(); if (a && e.key === 'ArrowLeft') look(cur - 1); if (a && e.key === 'ArrowRight') look(cur + 1); } if (e.key !== 'Tab' && e.key !== 'Enter' && e.key !== ' ') e.preventDefault(); e.stopImmediatePropagation(); }, true); });
         return {
           cmd: cmd, tex: tex, pick: pick, photo: photo, recv: recv, shot: function () { var x = shot; shot = false; return x ? 1 : 0; },
-          state: function (p, tp) { var F = Module.HEAPF32, b = p >> 2; if (!!tp !== tpv) { tpv = !!tp; ui(); } F[b] = s; F[b + 1] = zoom; F[b + 2] = land; F[b + 3] = big ? 1 : 0; F[b + 4] = sheet.classList.contains('show') || ask.classList.contains('show') ? 1 : 0; },
+          state: function (p, tp) { var F = Module.HEAPF32, b = p >> 2; if (!!tp !== tpv) { tpv = !!tp; ui(); } F[b] = s; F[b + 1] = zoom; F[b + 2] = land; F[b + 3] = big ? 1 : 0; F[b + 4] = sheet.classList.contains('show') || ask.classList.contains('show') || Module.weather.isOpen() ? 1 : 0; },
           slot: function (i) { var r = rx[order[i]]; return r && slots[r.k].v ? r.k : 0; }, alive: function (id) { return !!(rx[id] && rx[id].ok); },
           _t: function () { return { s: s, zoom: zoom, land: land, big: big, shots: shots.length, out: Object.keys(out).length, rx: Object.keys(rx).map(function (k) { return [k, rx[k].k, rx[k].ok]; }), v: slots.map(function (o) { return o.v ? o.v.videoWidth + 'x' + o.v.videoHeight : ''; }) }; }, _shots: shots
         };
