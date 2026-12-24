@@ -651,7 +651,7 @@
         });
         return c;
       })(),
-      locateFile: function (p) { return p + '?v=1798116070'; },   // 更新したときに古い index.wasm が使われないように
+      locateFile: function (p) { return p + '?v=1798125119'; },   // 更新したときに古い index.wasm が使われないように
       print: function (t) { console.log(t); },
       printErr: function (t) { console.warn(t); },
       setStatus: function (t) {
@@ -1755,7 +1755,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       };
     })();
   </script>
-  <script async type="text/javascript" src="index.js?v=1798116070"></script>
+  <script async type="text/javascript" src="index.js?v=1798125119"></script>
 
   <script>
     // ---- みんなで：Supabase Realtime で同じ部屋の人と位置・スタンプを送り合う ----
@@ -4283,6 +4283,44 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           g.fillStyle = '#6d6152'; g.font = '28px ' + FS; g.fillText('1〜10 はスロープを上る順。外側の番号は、内側の番号の部屋の2周上にあります。　エレベーター：入口の広間と、いちばん上', 60, 1512, 1930);
           var o = document.createElement('canvas'); o.width = o.height = z; var h = o.getContext('2d', { willReadFrequently: true }); h.imageSmoothingQuality = 'high'; h.drawImage(c, 0, 0, z, z); var d = h.getImageData(0, 0, z, z).data, H = new Uint16Array(Module.HEAPU8.buffer, ptr, z * z); for (var k = 0, n = 0; n < z * z; n++, k += 4) H[n] = (d[k] >> 3) << 11 | (d[k + 1] >> 2) << 5 | d[k + 2] >> 3;
         }
+        // ---- テーマの説明 ----  扉の横のパネル。[説明, 見どころ]
+        var TH = [
+          ['「再生」を意味する言葉です。14世紀のイタリアで始まり、古代ギリシャ・ローマの文化を手本に、人間と自然をありのままに描こうとしました。遠近法や解剖学を取り入れたことで、絵の中に本物のような奥行きと、重みのある体が生まれました。', '建物の線が1点に集まる遠近法と、三角形にまとめた安定した構図。'],
+          ['アルプスより北、いまのベルギーやオランダ、ドイツで花開いた美術です。油絵の具を何層も薄く重ねる技法が発達し、布の手ざわりや金属の光まで細かく描けるようになりました。農民の暮らしや、空想の怪物を描いた画家もいます。', '近くで見るほど発見がある、すみずみまでの細かさ。'],
+          ['17世紀のヨーロッパに広がった、ドラマチックな美術です。強い光と深い影、斜めに流れる構図で、物語のいちばん激しい瞬間を切り取ります。カトリック教会や王の宮廷が、見る人の心を動かす絵を求めたことが背景にあります。', '暗闇から人物が浮かび上がる光と、動きのとちゅうのような姿勢。'],
+          ['17世紀のオランダは、海外との貿易で豊かになりました。絵を買ったのは教会や王だけでなく、町の市民です。そのため、家の中の日常、集団の肖像、風景、静物など、身近なものを描いた比較的小さな絵がたくさん作られました。', '窓から入る静かな光と、何気ない暮らしの一場面。'],
+          ['18世紀のフランス宮廷を中心に流行した、軽やかで優美な様式です。淡い色づかいと曲線を好み、貴族の恋や庭園での遊びを楽しげに描きました。重々しいバロックのあと、くつろいだ室内を飾る絵が求められるようになりました。', 'パステルのような色と、ふわりと軽い筆づかい。'],
+          ['理性や決まりごとを重んじた新古典主義に対し、感情と想像力を大切にした動きです。18世紀末から19世紀半ばに広がりました。革命や難破のような事件、異国の風景、人の力をこえた大自然などが、激しい色で描かれています。', '人間の小ささを感じさせる、大きな自然と空。'],
+          ['19世紀半ばのフランスで、神話や英雄ではなく、目の前の現実を描こうとした画家たちです。農民や労働者を堂々と主役にしました。パリ近くのバルビゾン村に集まった画家たちは、森や畑の風景を実際に見て描きました。', '働く人の姿に込められた、重みと敬意。'],
+          ['1870年代のパリで始まりました。画家たちは外へ出て、時間や天気で変わる光を、その場ですばやく写し取ろうとしました。混ぜる前の明るい色を細かく並べるため、近くではただの筆あとが、離れると光る景色に見えます。', '一歩下がって見ること。色のついた影にも注目です。'],
+          ['印象派の明るい色を受けつぎながら、その先へ進んだ画家たちをまとめた呼び名です。ゴッホは感情を、セザンヌは形の組み立てを、スーラは点で置く色を追求しました。目指したものは、1人ずつ大きく違います。', '同じ時代なのに、画家ごとにまったく違う筆づかい。'],
+          ['19世紀の終わり、夢や不安、死など、目に見えないものを描く画家が現れました。20世紀に入ると、形や色そのものを主役にして、何かの姿を写さない「抽象画」が生まれます。その移り変わりをたどる部屋です。', '描かれたものの形が、だんだん消えていく流れ。'],
+          ['巻物を少しずつ開いて読む絵巻、部屋を仕切り飾る屏風、墨の濃淡で描く水墨画を集めました。西洋の遠近法とは違い、何も描かない余白が、霧や水や空間の広がりを感じさせます。右から左へ見るのが基本です。', '何も描かれていない余白と、金箔の使い方。'],
+          ['江戸時代の町の人に親しまれた絵です。絵師、彫師、摺師が分担して作る多色の木版画は「錦絵」と呼ばれ、同じ絵をたくさん刷って手ごろな値段で売られました。役者や美人、名所が人気で、のちに西洋の画家にも影響を与えました。', '大胆な切り取り方と、くっきりした輪郭線。'],
+          ['ルネサンスの前、キリスト教の教えを伝えるために描かれた美術です。金色の背景は、神のいる天の世界を表します。大切な人物ほど大きく描かれ、13世紀末ごろからは、ジョットのように人の感情や重みを描く画家も現れました。', '金の背景の輝きと、人物の大きさの違い。'],
+          ['盛期ルネサンスのあと、16世紀のイタリアを中心に広がりました。完成された美しさをそのままくり返さず、体を長くのばしたり、ねじれた姿勢や不思議な色を使ったりして、わざと不自然で洗練された絵を作りました。', '長い首や指と、落ち着かない空間。'],
+          ['水の都ヴェネツィアで育った流派です。線の正確さを重んじたフィレンツェに対し、色と光で形を作ることを得意としました。湿気の多い町では壁画がいたみやすく、画布に描く油絵が早くから広まりました。', '深い赤や金色と、やわらかくとけ合う輪郭。'],
+          ['花や果物、食器など、動かないものを主役にした絵です。17世紀のオランダやスペインで大きく発展しました。どくろ、消えそうなろうそく、しおれた花は、命や富のはかなさを表す「ヴァニタス」という考えにつながります。', 'ガラスや金属に映りこんだ、小さな窓の光。'],
+          ['もともと風景は、物語の背景として描かれるものでした。17世紀になると、オランダなどで自然そのものを主役にした絵が広まります。荒れる海、港の夕日、流れる雲など、画家たちは天気と光の表情を描き分けました。', '画面の何割が空か、見比べてみてください。'],
+          ['18世紀半ば、ポンペイなど古代遺跡の発掘をきっかけに、古代ギリシャ・ローマへの関心が高まりました。華やかなロココに代わり、はっきりした輪郭と整った構図で、英雄の行いや道徳を描きます。ナポレオンの時代に栄えました。', '彫刻のような体と、筆あとの見えないなめらかな表面。'],
+          ['1848年、ロンドンの若い画家たちが作ったグループから始まりました。ラファエロを手本とする当時の美術教育に反発し、それより前の素直な表現を目指しました。文学や伝説の場面を、鮮やかな色と細かな自然の描写で描いています。', '背景の草花まで、1つずつ描き分けた細かさ。'],
+          ['19世紀、国の美術学校や公式の展覧会「サロン」で高く評価された絵です。正確なデッサンとなめらかな仕上げで、神話や歴史、異国の情景を理想的に描きました。印象派の画家たちは、この主流に対する挑戦者でした。', '写真のように整った肌と、計算された構図。'],
+          ['ロシアでは19世紀後半、民衆の暮らしや歴史を描いて各地を巡回する「移動派」が活躍しました。ポーランドでは、国を失った時代に自国の歴史が描かれます。北欧の画家は、長い冬や白夜の独特な光を絵にしました。', '人物の目の表情と、北の国の淡い光。'],
+          ['開拓の進むアメリカでは、広大な自然を描く「ハドソン・リバー派」が生まれました。19世紀後半にはヨーロッパで学んだ画家が活躍し、20世紀になると、自分たちの町や農村の暮らしを見つめる絵が描かれるようになりました。', '見わたすかぎり続く、大きな風景。'],
+          ['20世紀初めのドイツを中心に、見た目の正しさより心の動きを優先した美術です。形をゆがめ、現実とは違う強い色を使いました。ミュンヘンの「青騎士」は、色や形そのものに精神的な意味があると考え、抽象画への道を開きました。', '馬が青いのはなぜか。色を気持ちとして見てください。'],
+          ['明治になり、西洋の油絵が本格的に学ばれました。黒田清輝らはフランスの明るい光を伝え、一方で狩野芳崖らは、伝統の画材に新しい表現を取り入れて「日本画」を作り上げます。2つの流れが競い合い、影響し合った時代です。', '油絵と日本画で、線と余白がどう違うか。']
+        ];
+        function theme(i, ptr) {   // 1024 x 2048、16 ビットの色
+          var c = theme.c || (theme.c = document.createElement('canvas')); c.width = 1024; c.height = 2048; var g = c.getContext('2d', { willReadFrequently: true }), s = SEC[i], y, k, n;
+          for (var q = 1.5; q > .8; q -= .04) {   // 紙に収まる、いちばん大きい字にする
+            var bot = 78, ok = true; [0, 1].forEach(function (dry) { dry = !dry; if (!dry && !ok) return; y = 84; if (!dry) { g.fillStyle = i === 10 || i === 11 ? '#f3e9d2' : '#fbfaf5'; g.fillRect(0, 0, 1024, 2048); g.fillStyle = MC[i]; g.fillRect(0, 0, 1024, 34); } g.textBaseline = 'top'; g.textAlign = 'left';
+              var P = function (t, font, z, lh, col) { g.font = font.replace('#', Math.round(z)); g.fillStyle = col; lines(g, t, 868, 40).forEach(function (l) { if (!dry) g.fillText(l, 78, y); y += lh * z; }); };
+              P(nm(i), '600 #px ' + F, 88 * Math.min(q, 1.25), 1.24, '#1d1a17'); y += 8; P(s[1], '#px ' + FS, 42 * q, 1.35, '#6d5c48'); y += 20; if (!dry) { g.fillStyle = MC[i]; g.fillRect(78, y, 868, 5); } y += 44;
+              P(TH[i][0], '#px ' + FS, 54 * q, 1.56, '#26211c'); y += 34; P('見どころ', '700 #px ' + FS, 42 * q, 1.5, '#6d5c48'); P(TH[i][1], '#px ' + FS, 50 * q, 1.5, '#26211c'); if (dry) ok = y < 2048 - bot; }); if (ok) break;
+          }
+          theme.y = y; var d = g.getImageData(0, 0, 1024, 2048).data, H = new Uint16Array(Module.HEAPU8.buffer, ptr, 1024 * 2048); for (k = 0, n = 0; n < H.length; n++, k += 4) H[n] = (d[k] >> 3) << 11 | (d[k + 1] >> 2) << 5 | d[k + 2] >> 3;
+        }
+        function about(i) { enter(); cur = 'lift'; $('muT').textContent = nm(i); body.appendChild(mk('p', 'muN', SEC[i][1])); var p = mk('p', '', TH[i][0]); p.style.cssText = 'font-size:17px;line-height:1.95;margin:0 0 18px'; body.appendChild(p); body.appendChild(mk('h4', 'muS', '見どころ')); p = mk('p', '', TH[i][1]); p.style.cssText = 'font-size:16px;line-height:1.9;margin:0'; body.appendChild(p); }
         function lum(c) { var n = parseInt(c.slice(1), 16); return (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11; }
         var tab = 0, flr = 1, spot = null;
         function inMu() { return here && here[1] < -20; }
@@ -4314,7 +4352,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         $('muX').onclick = close; $('muGo').onclick = function () { tab = inMu() ? 0 : 1; openGuide(); }; box.addEventListener('pointerdown', function (e) { if (e.target === box) close(); });
         ['keydown', 'keyup', 'keypress'].forEach(function (t) { window.addEventListener(t, function (e) { if (!shown) return; if (t === 'keydown' && e.key === 'Escape') close(); if (/^(Tab|Enter| |ArrowUp|ArrowDown|PageUp|PageDown)$/.test(e.key) === false) e.preventDefault(); e.stopImmediatePropagation(); }, true); });
         setInterval(function () { if (want.length && !document.hidden) tick(); }, 2000);
-        return { wants: wants, rev: rev, pic: pic, cap: cap, signs: signs, letters: letters, open: function (k) { art(item(k)); }, lift: lift, guide: openGuide, board: board, here: function (x, y, z) { here = [x, y, z]; }, _h: function () { return here; }, pos: function (p) { if (spot) Module.HEAPF32.set(spot, p >> 2); }, next: next, go: function () { var g = goTo; goTo = -1; return g; }, isOpen: function () { return shown; }, idle: function () { want.forEach(function (k) { var x = item(k); if (x && !shown) x.im = null; }); want = []; }, _t: function () { return S.map(function (s) { return [s.it.length, s.q.length, s.page]; }); }, _i: item };
+        return { wants: wants, rev: rev, pic: pic, cap: cap, signs: signs, letters: letters, open: function (k) { art(item(k)); }, theme: theme, about: about, lift: lift, guide: openGuide, board: board, here: function (x, y, z) { here = [x, y, z]; }, _h: function () { return here; }, pos: function (p) { if (spot) Module.HEAPF32.set(spot, p >> 2); }, next: next, go: function () { var g = goTo; goTo = -1; return g; }, isOpen: function () { return shown; }, idle: function () { want.forEach(function (k) { var x = item(k); if (x && !shown) x.im = null; }); want = []; }, _t: function () { return S.map(function (s) { return [s.it.length, s.q.length, s.page]; }); }, _i: item };
       })();
       // ---- 天気：館内スマホの「天気」アプリと、天窓の輪の電光掲示 ----  データは Open-Meteo（キー不要・非商用・CC BY 4.0）
       Module.weather = (function () {
