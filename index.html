@@ -364,8 +364,8 @@
     #budHd { display: flex; align-items: center; gap: 6px; } #budNm { flex: 1; font-weight: 700; } #budLog { max-height: 112px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; margin: 6px 0; } #budLog div { align-self: flex-start; max-width: 82%; padding: 5px 10px; border-radius: 12px; background: rgba(255,250,240,.95); color: #2b1d12; } #budLog .me { align-self: flex-end; background: #5d7f4c; color: #fff; }
     #budChips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; } #budChips button { flex: none; } #budForm { display: flex; gap: 6px; } #budIn { flex: 1; min-width: 0; font: 16px "Hiragino Sans", sans-serif; padding: 0 14px; min-height: 44px; border-radius: 12px; border: 1px solid #c9a356; background: #fffaf0; color: #2b1d12; box-sizing: border-box; }
     @media (orientation: landscape) and (max-height: 520px) { #budLog { max-height: 56px; } }
-    #budSet { position: fixed; inset: 0; z-index: 12; display: none; align-items: center; justify-content: center; background: rgba(12,8,5,.6); padding: 12px; } #budSet.show { display: flex; } #budSet > div { width: min(420px, 100%); max-height: 88vh; overflow-y: auto; box-sizing: border-box; padding: 18px; border-radius: 18px; background: #2a1e14; border: 1px solid rgba(201,163,86,.6); color: #f4e8cc; font: 500 14px/1.6 "Hiragino Sans", "Noto Sans JP", sans-serif; } #budSet h3 { margin: 0 0 8px; font-size: 18px; } #budSet label { display: block; margin: 10px 0 4px; font-weight: 700; } #budName { width: 100%; box-sizing: border-box; font: 16px sans-serif; padding: 0 12px; min-height: 44px; border-radius: 12px; border: 1px solid #c9a356; background: #fffaf0; color: #2b1d12; }
-    #budList button { display: block; width: 100%; text-align: left; margin: 5px 0; padding: 8px 14px; } #budList .on { background: rgba(201,163,86,.35); } #budSet .rw { display: flex; gap: 8px; margin-top: 14px; } #budSet .rw button { flex: 1; } #budSet small { display: block; color: #cdbb95; font-size: 12px; margin-top: 8px; } #budSt, #budNote { font-size: 13px; color: #ffd98a; }
+    #budSet { position: fixed; inset: 0; z-index: 12; display: none; align-items: center; justify-content: center; background: rgba(12,8,5,.6); padding: 12px; } #budSet.show { display: flex; } #budSet > div { width: min(420px, 100%); max-height: 88vh; overflow-y: auto; box-sizing: border-box; padding: 18px; border-radius: 18px; background: #2a1e14; border: 1px solid rgba(201,163,86,.6); color: #f4e8cc; font: 500 14px/1.6 "Hiragino Sans", "Noto Sans JP", sans-serif; } #budSet h3 { margin: 0 0 8px; font-size: 18px; } #budSet label { display: block; margin: 10px 0 4px; font-weight: 700; } #budName, #budPer, #budPass { width: 100%; box-sizing: border-box; font: 16px sans-serif; padding: 0 12px; min-height: 44px; border-radius: 12px; border: 1px solid #c9a356; background: #fffaf0; color: #2b1d12; }
+    #budList button { display: block; width: 100%; text-align: left; margin: 5px 0; padding: 8px 14px; } #budList .on { background: rgba(201,163,86,.35); } #budSet .rw { display: flex; gap: 8px; margin-top: 14px; } #budSet .rw button { flex: 1; } #budSet small { display: block; color: #cdbb95; font-size: 12px; margin-top: 8px; } #budPer { padding: 8px 12px; resize: vertical; } #budPass { flex: 1; min-width: 0; } #budSt, #budNote, #budAi { font-size: 13px; color: #ffd98a; }
     /* 表情 */
     #faceBtn { position: fixed; z-index: 4; display: none; right: calc(424px + env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); padding: 8px 12px; border-radius: 18px; white-space: nowrap; border: 1px solid rgba(201,163,86,.8); background: rgba(34,24,16,.78); color: #f0e2c0; font: 600 13px "Hiragino Sans", "Noto Sans JP", sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; } #faceBtn.show { display: block; } #faceBtn[aria-pressed="true"] { background: rgba(201,163,86,.92); color: #22160c; }
     @media (max-width: 1000px) { #faceBtn { right: calc(312px + env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 44px); } }
@@ -550,7 +550,7 @@
   <div id="wxWin" role="dialog" aria-label="天気"><div id="wxP"><div id="wxHd"><button id="wxBack" aria-label="もどる">‹ 一覧</button><div id="wxT">天気</div><button id="wxEdit">編集</button><button id="wxX" aria-label="閉じる">✕</button></div><div id="wxFind"><input id="wxQ" type="text" placeholder="都市をさがす（例：岐阜、Paris）" autocomplete="off" enterkeyhint="search" aria-label="都市をさがす"><button id="wxGo">さがす</button><button id="wxHere">現在地</button></div><div id="wxBody"></div></div></div>
   <button id="budBtn" aria-label="キャラに話しかける" aria-pressed="false">🗨️ キャラ</button>
   <div id="budBar" role="dialog" aria-label="キャラと話す"><div id="budHd"><span id="budNm"></span><button class="q" id="budCog">設定</button><button class="q" id="budX">閉じる</button></div><div id="budLog" aria-live="polite"></div><div id="budChips"><button class="q">ついてきて</button><button class="q">ここで待ってて</button><button class="q" data-s="隣に座って">座って</button><button class="q">本読んで</button><button class="q">こっち来て</button><button class="q">自由にしてて</button><button class="q">美術館に案内して</button></div><form id="budForm"><input id="budIn" maxlength="120" placeholder="話しかける" enterkeyhint="send" autocomplete="off"><button>送る</button></form></div>
-  <div id="budSet" role="dialog" aria-label="キャラの設定"><div><h3>いっしょに過ごすキャラ</h3><label for="budName">名前</label><input id="budName" maxlength="12" placeholder="キャラ"><label>姿</label><div id="budList"></div><div id="budPk"></div><div id="budNote"></div><button class="sub" id="budAdd" style="width:100%">モデル（zip）を追加</button><div id="budSt"></div><div class="rw"><button id="budGo">ここに呼ぶ</button><button class="sub" id="budBye">帰ってもらう</button><button class="sub" id="budSx">閉じる</button></div><small>キャラは自分の画面にだけ出ます。モデルはこの端末の中だけで使い、どこにも送りません。</small></div></div>
+  <div id="budSet" role="dialog" aria-label="キャラの設定"><div><h3>いっしょに過ごすキャラ</h3><label for="budName">名前</label><input id="budName" maxlength="12" placeholder="キャラ"><label>姿</label><div id="budList"></div><div id="budPk"></div><div id="budNote"></div><button class="sub" id="budAdd" style="width:100%">モデル（zip）を追加</button><div id="budSt"></div><label for="budPer">性格・話し方（AIのとき）</label><textarea id="budPer" maxlength="400" rows="2" placeholder="例：元気でちょっと天然。語尾は「〜だよ」"></textarea><label for="budPass">AIの合言葉</label><div class="rw" style="margin-top:0"><input id="budPass" type="text" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="自分で決めた合言葉"><button class="sub" id="budTry" style="flex:none">つなぐ</button></div><div id="budAi" aria-live="polite"></div><small>AIにつなぐと、話した内容と性格の文が Google（Gemini）に送られます。無料枠では、サービスの改善に使われたり、人が読んだりすることがあります。本名や住所など、大事なことは書かないでください。</small><div class="rw"><button id="budGo">ここに呼ぶ</button><button class="sub" id="budBye">帰ってもらう</button><button class="sub" id="budSx">閉じる</button></div><small>キャラは自分の画面にだけ出ます。モデルのファイルはこの端末の中だけで使い、どこにも送りません。</small></div></div>
   <button id="faceBtn" aria-label="表情をえらぶ" aria-pressed="false">😊 表情</button>
   <div id="facePan" role="dialog" aria-label="表情"></div>
   <button id="phBtn" aria-label="スマホを出す・しまう" aria-pressed="false">📱 スマホ</button>
@@ -698,7 +698,7 @@
         });
         return c;
       })(),
-      locateFile: function (p) { return p + '?v=1798302189'; },   // 更新したときに古い index.wasm が使われないように
+      locateFile: function (p) { return p + '?v=1798305347'; },   // 更新したときに古い index.wasm が使われないように
       print: function (t) { console.log(t); },
       printErr: function (t) { console.warn(t); },
       setStatus: function (t) {
@@ -1802,7 +1802,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       };
     })();
   </script>
-  <script async type="text/javascript" src="index.js?v=1798302189"></script>
+  <script async type="text/javascript" src="index.js?v=1798305347"></script>
 
   <script>
     // ---- みんなで：Supabase Realtime で同じ部屋の人と位置・スタンプを送り合う ----
@@ -1870,7 +1870,9 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           var c = r[0];
           st.client = st.client || r[1].createClient(c.url, c.key, { realtime: { params: { eventsPerSecond: 20 } } });
           var ch = st.ch = st.client.channel('library-' + code, { config: { broadcast: { self: false }, presence: { key: myId } } });
-          st.room = code;
+          st.room = code; st.t0 = 0; st.sent = 0;
+          // 受け取る人がいないときは、何も送らない（入ってすぐの数秒は、名簿がまだ届いていないので送る）
+          var raw = ch.send.bind(ch); ch.send = function (m) { if (m && m.type === 'broadcast' && !crowd() && (m.event === 'p' || (st.t0 && performance.now() - st.t0 > 6000))) return Promise.resolve('ok'); st.sent++; return raw(m); };
           ch.on('broadcast', { event: 'p' }, function (m) { recv(m.payload); })
             .on('broadcast', { event: 'c' }, function (m) { chatIn(m.payload); })
             .on('broadcast', { event: 'pn' }, function (m) { piano.recv(m.payload); })
@@ -1899,6 +1901,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
               });
               Object.keys(st.members).forEach(function (k) { if (!mem[k] && k !== myId) toast(st.members[k] + ' が退出しました'); });
               Object.keys(mem).forEach(function (k) { if (!st.members[k] && k !== myId && st.joined) toast(mem[k] + ' が入ってきました'); });
+              if (Object.keys(mem).some(function (k) { return k !== myId && !st.members[k]; })) st.lastP = null;   // 新しい人には、すぐ場所を知らせる
               st.members = mem;
               Object.keys(st.peers).forEach(function (k) { if (!mem[k]) delete st.peers[k]; });
               Object.keys(share.ears).forEach(function (k) { if (!mem[k]) delete share.ears[k]; });
@@ -1910,7 +1913,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
             })
             .subscribe(function (status) {
               if (status === 'SUBSCRIBED') {
-                st.joined = true; msg(''); if (Module.pc) Module.pc.join(); if (Module.lec) Module.lec.join(); setTimeout(function () { if (Module.games) { Module.games.ask(); Module.pool.ask(); } }, 900);
+                st.joined = true; st.t0 = performance.now(); msg(''); if (Module.pc) Module.pc.join(); if (Module.lec) Module.lec.join(); setTimeout(function () { if (Module.games) { Module.games.ask(); Module.pool.ask(); } }, 900);
                 ch.track(mePres());
                 st.members[myId] = name;
                 showRoom();
@@ -1936,16 +1939,25 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         var q = st.peers[p.i];
         var now = performance.now();
         if (!q) q = st.peers[p.i] = { stamp: -1, stampT: 0 };
+        var gap = q.t ? now - q.t : 200; q.dur = Math.max(90, Math.min(gap > 900 ? 260 : gap * 1.15, 620)); q.sx = q.x; q.sy = q.y; q.sz = q.z; q.sr = q.r;   // 次の知らせが来るまでの間を、同じ速さで歩かせる
         if (q.x === undefined) { q.x = p.x; q.y = p.y; q.z = p.z; q.r = p.r; }
         q.tx = p.x; q.ty = p.y; q.tz = p.z; q.tr = p.r; q.f = p.f | 0; q.h = p.h; q.n = p.n; q.t = now;
-        if (Math.abs(q.tx - q.x) > 6 || Math.abs(q.tz - q.z) > 6) { q.x = q.tx; q.z = q.tz; q.y = q.ty; }   // ホールのつなぎ目を越えたときは飛ばす
+        if (Math.abs(q.tx - q.x) > 6 || Math.abs(q.tz - q.z) > 6) { q.x = q.sx = q.tx; q.z = q.sz = q.tz; q.y = q.sy = q.ty; }   // ホールのつなぎ目を越えたときは飛ばす
         if (!st.members[p.i] && p.n) st.members[p.i] = p.n;
       }
+      function crowd() { var n = 0; for (var k in st.members) if (k !== myId) n++; return n; }
       function send(x, y, z, r, f) {
         st.me = { x: x, y: y, z: z };
         if (!st.joined || !st.ch) return;
         var now = performance.now();
-        if (now - st.lastSend < (f & 4 ? 250 : 100)) return;   // 演奏中は音の送信を優先して、位置はゆっくり送る
+        var n = crowd(); if (!n) return;                         // だれもいないときは送らない
+        // 動いているときは毎秒 5 回（遠い・人が多いときは 2〜3 回）、向きだけなら 2 回、止まっているときは数秒に 1 回だけ
+        var L = st.lastP, el = now - st.lastSend, near = false; for (var k in st.peers) { var q = st.peers[k]; if (q.tx !== undefined && Math.abs(q.ty - y) < 7 && Math.abs(q.tx - x) + Math.abs(q.tz - z) < 34) { near = true; break; } }
+        if (L) {
+          var mv = Math.abs(L.x - x) + Math.abs(L.y - y) + Math.abs(L.z - z) > 0.04, tn = Math.abs(Math.atan2(Math.sin(L.r - r), Math.cos(L.r - r))) > 0.14;
+          if (mv || L.f !== f) st.still = now; var wait = L.f !== f ? 100 : mv ? (f & 4 ? 400 : !near ? 480 : n > 2 ? 300 : 200) : tn ? (near ? 450 : 1500) : now - (st.still || 0) > 30000 ? 5000 : 2500;
+          if (el < wait) return;
+        }
         st.lastSend = now;
         st.lastP = { i: myId, n: name, h: myHue, x: +x.toFixed(2), y: +y.toFixed(2), z: +z.toFixed(2), r: +r.toFixed(3), f: f };
         st.ch.send({ type: 'broadcast', event: 'p', payload: st.lastP });
@@ -1975,9 +1987,9 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         });
         Object.keys(st.peers).forEach(function (id) {
           var q = st.peers[id];
-          if (now - q.t > 8000 && !(Module.phone && Module.phone.alive(id))) { delete st.peers[id]; return; }
+          if (now - q.t > 14000 && !(Module.phone && Module.phone.alive(id))) { delete st.peers[id]; return; }
           if (n >= max || q.tx === undefined) return;
-          q.x += (q.tx - q.x) * k; q.y += (q.ty - q.y) * k; q.z += (q.tz - q.z) * k;
+          var u = q.sx === undefined ? 1 : Math.min(1, (now - q.t) / q.dur); if (q.sx === undefined) { q.x = q.tx; q.y = q.ty; q.z = q.tz; } else { q.x = q.sx + (q.tx - q.sx) * u; q.y = q.sy + (q.ty - q.sy) * u; q.z = q.sz + (q.tz - q.sz) * u; }
           var d = q.tr - q.r; d = Math.atan2(Math.sin(d), Math.cos(d)); q.r += d * k;
           H[b] = q.x; H[b + 1] = q.y; H[b + 2] = q.z; H[b + 3] = q.r; H[b + 4] = q.f; H[b + 5] = q.h || 0; H[b + 6] = q.pid || (q.pid = ++pidN); H[b + 7] = (q.detail ? 1 : 0) + (q.detail && q.mh ? q.mh * 10 : 0);
           b += 8; n++; order.push(id);
@@ -3669,7 +3681,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         function seat() { for (var i = 0; i < P.seats.length; i++) if (P.seats[i].id === myId) return i; return -1; }
         function mine() { return P.st === 'play' && P.win < 0 && !sim && P.seats[P.turn] && P.seats[P.turn].id === myId; }
         function lead() { for (var i = 0; i < P.seats.length; i++) if (P.seats[i].id) return P.seats[i].id; return ''; }   // コンピューターの代わりに打つ・知らせる係
-        function push() { P.n++; lastS = performance.now(); tx({ k: 't', P: P }); ui(); }
+        var P9 = '', T9 = 0; function push() { P.n++; lastS = performance.now(); tx({ k: 't', P: P }); ui(); }
         function snd(kind, v) { var c = Module._ac; if (!c || c.state !== 'running') return; var m = st.me || { x: 0, y: 0, z: 0 }, d = Math.hypot(m.x - CX, m.y - BED, m.z - CZ), k = opened ? 1 : Math.max(0, 1 - d / 14); if (!k) return; k *= Math.min(1, v / 3.2); if (k < 0.01) return; var n = Math.floor(c.sampleRate * (kind === 'p' ? 0.28 : 0.05)), b = c.createBuffer(1, n, c.sampleRate), D = b.getChannelData(0), f0 = kind === 'b' ? 2300 : kind === 'c' ? 260 : kind === 'q' ? 1300 : 180; for (var i = 0; i < n; i++) { var t = i / c.sampleRate; D[i] = (Math.sin(2 * Math.PI * f0 * t) * 0.7 + (Math.random() * 2 - 1) * (kind === 'b' ? 0.25 : 0.5)) * Math.exp(-t * (kind === 'p' ? 16 : kind === 'c' ? 70 : 130)); } var s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = 0.5 * k; s.connect(g); g.connect(c.destination); s.start(); }
         // ---- 打つ ----
         function shoot(m, send) { var b = full(P.b); if (P.hand) { b[0].x = m.x; b[0].z = m.z; P.b[0].x = m.x; P.b[0].z = m.z; } var lo = PL.low(b); PL.hit(b, m.a, m.sp, m.ex, m.ey); sim = { b: b, lo: lo, f: -1, p: [], t: 0, a: m.a, x: b[0].x, z: b[0].z }; strike = performance.now(); acc = 0; his = null; snd('q', m.sp); if (send) tx({ k: 's', n: P.n, b: P.b, m: m, turn: P.turn, hand: P.hand }); ui(); }
@@ -3697,7 +3709,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
               var far = Math.max(1, 1 / zs), up = Math.min(1, Math.max(0, zs - 1) / 1.2), bk = (port ? 1.30 : 1.12) * far, hh = (port ? 0.84 : 0.66) * far, ah = 0.42 + (Math.max(0.42, Math.min(2.6, PL.first(b, a).t)) - 0.42) * up; C = [c.x - Math.cos(a) * bk, hh, c.z - Math.sin(a) * bk]; T = [c.x + Math.cos(a) * ah, 0.02 * up, c.z + Math.sin(a) * ah]; } var t6 = C.concat(T), k6 = cam ? 1 - Math.exp(-dt * 7) : 1; cam = cam || t6.slice(); for (i = 0; i < 6; i++) cam[i] += (t6[i] - cam[i]) * k6; W(1, cam[0], cam[1], cam[2]); W(4, cam[3], cam[4], cam[5]); } else cam = null;
           if ((P.seats[P.turn] && P.seats[P.turn].b) || (me && !side)) fl |= 128;   // 体のない打ち手（コンピューター）と、自分の目線のときだけ、キューだけを描く
           H[o] = fl; for (i = 0; i < 10; i++) { var q = o + 20 + i * 8, p = b[i]; H[q] = CX + p.x; H[q + 1] = BED + PL.R; H[q + 2] = CZ + p.z; for (var k = 0; k < 4; k++) H[q + 3 + k] = rot[i][k]; H[q + 7] = p.on ? 1 : 0; }
-          if (me && opened && now - lastA > 260 && !(P.hand && top)) { lastA = now; var m9 = { k: 'a', a: +a.toFixed(4), s: +sp.toFixed(2) }; if (P.hand) { m9.x = +c.x.toFixed(4); m9.z = +c.z.toFixed(4); } tx(m9); } return fl;
+          if (me && opened && now - lastA > 260 && !(P.hand && top)) { lastA = now; var m9 = { k: 'a', a: +a.toFixed(4), s: +sp.toFixed(2) }; if (P.hand) { m9.x = +c.x.toFixed(4); m9.z = +c.z.toFixed(4); } var j9 = JSON.stringify(m9); if (j9 !== P9 || now - T9 > 2500) { P9 = j9; T9 = now; tx(m9); } } return fl;
         }
         function canZoom() { return P.st === 'play' && (side || (!top && mine())); }
         function zoom(z) { zm = Math.max(0.6, Math.min(5, z)); if (Math.abs(zm - 1) < 0.06) zm = 1; $('plZt').textContent = zm.toFixed(1) + '倍'; }
@@ -4988,7 +5000,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         setInterval(function () {
           lean(); scan(); Object.keys(out).forEach(function (k) { if (!st.members[k]) { out[k].close(); delete out[k]; } });
           // ほかのアプリを使っている間は 3D が止まるので、ここから「まだいる」と知らせる
-          if ((stream || (Module.pc && Module.pc.sharing())) && st.ch && st.joined && st.lastP && performance.now() - st.lastSend > 1500) { st.lastSend = performance.now(); st.ch.send({ type: 'broadcast', event: 'p', payload: st.lastP }); }
+          if ((stream || (Module.pc && Module.pc.sharing())) && st.ch && st.joined && st.lastP && performance.now() - st.lastSend > 4000) { st.lastSend = performance.now(); st.ch.send({ type: 'broadcast', event: 'p', payload: st.lastP }); }
         }, 700);
         document.addEventListener('visibilitychange', function () { if (!document.hidden) slots.forEach(function (o) { if (o.v) o.v.play().catch(function () {}); }); });
         function away() { if (!s) return; if (stream) stop(); set(0); ui(); }
@@ -5119,7 +5131,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           });
         }
         function player() {   // いまピアノの前に座っている、ほかの人
-          var r = null; Object.keys(st.peers).forEach(function (id) { var q = st.peers[id]; if ((q.f & 4) && performance.now() - q.t < 3000) r = { i: id, n: q.n || 'ゲスト' }; }); return r;
+          var r = null; Object.keys(st.peers).forEach(function (id) { var q = st.peers[id]; if ((q.f & 4) && performance.now() - q.t < 7000) r = { i: id, n: q.n || 'ゲスト' }; }); return r;
         }
         function nowUi() {
           var pl = player(), live = pl || (performance.now() - whoT < 2500 ? who : null);
@@ -5656,8 +5668,8 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
 
       // ---- いっしょに過ごすキャラ：話しかけると返事をして、その通りに動く。頭脳（brain）はあとで AI に差し替えられる ----
       Module.buddy = (function () {
-        var Q = [], S = { on: false, x: 0, y: 0, z: 0, mode: 0, d: 0, sit: 0, read: 0, walk: 0, mask: 0 }, C = { name: 'キャラ', id: '', on: false }, bub = '', bubT = 0, faceK = 0, faceT = 0, talkT = 0, open = false, el = null, todo = null, log = [], lead = '', busy = 0, wantT = 0;
-        try { var c0 = JSON.parse(localStorage.getItem('buddy') || 'null'); if (c0) { C.name = String(c0.name || 'キャラ').slice(0, 12); C.id = String(c0.id || ''); C.on = !!c0.on; } } catch (e) {}
+        var Q = [], S = { on: false, x: 0, y: 0, z: 0, mode: 0, d: 0, sit: 0, read: 0, walk: 0, mask: 0 }, C = { name: 'キャラ', id: '', on: false, pass: '', per: '' }, bub = '', bubT = 0, faceK = 0, faceT = 0, talkT = 0, open = false, el = null, todo = null, log = [], lead = '', busy = 0, wantT = 0, after = '', aiOk = 0, aiBad = '', aiWait = 0;
+        try { var c0 = JSON.parse(localStorage.getItem('buddy') || 'null'); if (c0) { C.name = String(c0.name || 'キャラ').slice(0, 12); C.id = String(c0.id || ''); C.on = !!c0.on; C.pass = String(c0.pass || '').slice(0, 100); C.per = String(c0.per || '').slice(0, 400); } } catch (e) {}
         function save() { try { localStorage.setItem('buddy', JSON.stringify(C)); } catch (e) {} }
         var YB = -9.5, MB = -45.5, PL = [   // [名前, 言い方, x, y, z]
           ['美術館', '美術館|びじゅつかん|ミュージアム', 0, MB, 7.2], ['新館', '新館', 32.6, MB, -0.2], ['名画の回廊', '回廊|睡蓮|カフェ', -10.6, MB, -54.9], ['講義室', '講義室|教室|こうぎ', -15, YB, -62.2], ['渡り廊下', '渡り廊下|廊下|湖', -6, YB, -72],
@@ -5693,25 +5705,39 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           if (/(かわいい|可愛い|好き|すき|きれい|綺麗|えらい)/.test(t)) return { say: pick(['えっ…ありがとう。', 'て、照れるなあ。']), face: 5 };
           if (/(ごめん|すまん)/.test(t)) return { say: '気にしないで。', face: 1, do: 'nod' };
           if (p) return { say: p[0] + 'がどうしたの？ 「' + p[0] + 'に案内して」って言ってくれたら、連れていくよ。', face: 6 };
-          return { say: 'ごめんね、まだむずかしい話はできないんだ。「ついてきて」「座って」「本読んで」「美術館に案内して」みたいに言ってくれると動けるよ。', face: 7, do: 'shake' };
+          return { say: 'ごめんね、まだむずかしい話はできないんだ。「ついてきて」「座って」「本読んで」「美術館に案内して」みたいに言ってくれると動けるよ。', face: 7, do: 'shake', lost: 1 };
+        }
+        // ---- AI の頭脳（Supabase の中継 buddy → Gemini）。つながらないときは、上の決まった返事で動く ----
+        var WHY = { pass: '合言葉がちがいます', nokey: 'Supabase に GEMINI_API_KEY がありません', nopass: 'Supabase の BUDDY_PASS がないか、8文字より短いです', key: 'Gemini のキーが使えません。Supabase に入れた値を確かめてください', quota: '今日か、この1分の無料枠を使い切ったようです', fast: '少し速すぎるみたい。1分ほど待ってね', ai: 'Gemini から返事がありませんでした', none: 'Supabase に buddy が見つかりません', jwt: 'buddy の「Verify JWT」をオフにしてください', net: '通信できませんでした。電波か、buddy の設定を確かめてください' };
+        function call(o) {
+          var stop = new AbortController(), tm = setTimeout(function () { stop.abort(); }, 30000); o.pass = C.pass;
+          return cfg().then(function (c) { return fetch(c.url + '/functions/v1/buddy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o), signal: stop.signal }); }).then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (j) { if (r.ok && !j.error) return j; throw { why: WHY[j.error] ? j.error : r.status === 404 ? 'none' : r.status === 401 ? 'jwt' : 'ai' }; });
+          }).then(function (j) { clearTimeout(tm); return j; }, function (e) { clearTimeout(tm); throw e && e.why ? e : { why: 'net' }; });
+        }
+        function ai(t, ctx) {
+          if (!C.pass || performance.now() < aiWait) return Promise.resolve(rules(t)); ctx.persona = C.per; ctx.log = ctx.log.slice(0, -1);
+          return call({ text: t, ctx: ctx }).then(function (a) { aiOk = 1; aiBad = ''; return a; }, function (e) {
+            aiOk = 0; aiBad = e.why; if (e.why === 'quota' || e.why === 'fast') aiWait = performance.now() + 60000; toast('AIにつながらないので、決まった返事で動きます：' + WHY[e.why]); var a = rules(t); if (a.lost) a.say = 'ごめんね、いまうまく考えられないみたい。「ついてきて」「座って」みたいな言葉なら動けるよ。'; return a;
+          });
         }
         // ---- 動く ----
         function speak(t, f) { if (t) { bub = String(t).slice(0, 160); bubT = performance.now() + 2600 + bub.length * 110; talkT = performance.now() + Math.min(7000, 400 + bub.length * 120); say(C.name, bub, false); } if (f !== undefined) { faceK = f | 0; faceT = performance.now() + 4500 + (t ? t.length * 60 : 0); } }
         function act(a) {   // a = { say, face, do, to }
-          if (!a) return; speak(a.say, a.face); var p = a.to && (PL.filter(function (x) { return x[0] === a.to; })[0] || findPlace(a.to)); lead = '';
+          if (!a) return; speak(a.say, a.face); var p = a.to && (PL.filter(function (x) { return x[0] === a.to; })[0] || findPlace(a.to)); lead = ''; after = '';
           switch (a.do) {
             case 'follow': Q.push([3]); break; case 'wait': Q.push([4]); break; case 'come': Q.push([5]); break; case 'sit': Q.push([8]); break; case 'read': Q.push([9, 0]); break; case 'readsit': Q.push([9, 1]); break; case 'free': Q.push([10]); break; case 'stand': Q.push([12]); break; case 'crouch': Q.push([13]); break;
-            case 'goto': case 'lead': if (p) { lead = p[0]; Q.push([a.do === 'lead' ? 7 : 6, p[2], p[3], p[4]]); } break;
+            case 'goto': case 'lead': if (p) { lead = p[0]; after = a.then && a.then !== 'none' ? a.then : ''; Q.push([a.do === 'lead' ? 7 : 6, p[2], p[3], p[4]]); } break;
             case 'wave': Q.push([11, 1, 2.4]); break; case 'nod': Q.push([11, 2, 1.2]); break; case 'shake': Q.push([11, 3, 1.3]); break; case 'jump': Q.push([11, 4, .75]); break;
           }
         }
         var api = {
-          brain: function (t, ctx) { return Promise.resolve(rules(t)); }, rules: rules, act: act, places: PL.map(function (p) { return p[0]; }),
+          brain: ai, rules: rules, act: act, places: PL.map(function (p) { return p[0]; }),
           take: function (p) { var c = Q.shift(); if (!c) return 0; var F = Module.HEAPF32, b = p >> 2; for (var i = 1; i < 8; i++) F[b + i - 1] = c[i] || 0; return c[0]; },
           face: function () { var n = performance.now(), k = n < faceT ? faceK : S.sit || S.read ? 0 : S.d < 3 ? 1 : 0; return ((S.mask >> k) & 1 ? k : 0) + (n < talkT ? 16 : 0); },
           state: function (p) { var F = Module.HEAPF32, b = p >> 2; S.x = F[b + 1]; S.y = F[b + 2]; S.z = F[b + 3]; S.mode = F[b + 4]; S.d = F[b + 5]; S.sit = F[b + 6]; S.read = F[b + 7]; S.walk = F[b + 8]; S.mask = F[b + 9] | 0; },
           event: function (e) {
-            if (e === 1 && lead) { speak(pick([lead + 'に着いたよ。', '着いた、ここが' + lead + '。']), 2); lead = ''; } else if (e === 2) { speak('ごめん、そこへは行けないみたい。', 7); lead = ''; } else if (e === 4) speak('空いてる席が見つからないな。', 7); else if (e === 5 && S.mode === 6) speak(pick(['これにしようかな。', 'おもしろそうなの、見つけた。']), 1); else if (e === 6) speak('このへんに本棚がないみたい。', 7); else if (e === 7) speak(pick(['こっちだよー。', 'ゆっくりでいいよ、待ってるね。']), 1); else if (e === 8) speak(pick(['おまたせ！', '追いついた。']), 2);
+            if (e === 1 && lead) { speak(pick([lead + 'に着いたよ。', '着いた、ここが' + lead + '。']), 2); lead = ''; if (after) { var af = after; after = ''; setTimeout(function () { if (S.on && !lead) act({ do: af }); }, 900); } } else if (e === 2) { speak('ごめん、そこへは行けないみたい。', 7); lead = after = ''; } else if (e === 4) speak('空いてる席が見つからないな。', 7); else if (e === 5 && S.mode === 6) speak(pick(['これにしようかな。', 'おもしろそうなの、見つけた。']), 1); else if (e === 6) speak('このへんに本棚がないみたい。', 7); else if (e === 7) speak(pick(['こっちだよー。', 'ゆっくりでいいよ、待ってるね。']), 1); else if (e === 8) speak(pick(['おまたせ！', '追いついた。']), 2);
           },
           label: function (x, y, v) {
             if (!el) { el = document.createElement('div'); el.className = 'plabel'; $('labels').appendChild(el); } if (!v || !S.on) { el.style.display = 'none'; return; } var c = Module.canvas.getBoundingClientRect(), n = performance.now(), h = (n < bubT ? '<i class="budB">' + esc(bub) + '</i>' : '') + esc(C.name);
@@ -5720,16 +5746,19 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           tell: tell, _t: function () { return { S: S, C: C, q: Q.length, bub: bub }; }
         };
         function say(n, t, mine) { log.push([n, t, mine]); if (log.length > 30) log.shift(); draw(); }
-        function tell(t) {
+        function tell(t, quick) {
           t = String(t || '').trim().slice(0, 120); if (!t || !S.on || busy) return; say('あなた', t, true); if (Module.face) Module.face.talk(t); busy = 1; draw();
           var ctx = { name: C.name, place: where(S.x, S.y, S.z), distance: +S.d.toFixed(1), sitting: !!S.sit, reading: !!S.read, log: log.slice(-12), places: api.places };
-          Promise.resolve(api.brain(t, ctx)).catch(function () { return rules(t); }).then(function (a) { setTimeout(function () { busy = 0; act(a); draw(); }, 350); });
+          Promise.resolve(quick ? rules(t) : api.brain(t, ctx)).catch(function () { return rules(t); }).then(function (a) { setTimeout(function () { busy = 0; act(a); draw(); }, 350); });
         }
         // ---- 画面 ----
         var bar = $('budBar'), set = $('budSet'), inp = $('budIn');
         function draw() { var L = $('budLog'); L.textContent = ''; log.slice(-4).forEach(function (x) { var d = document.createElement('div'); d.className = x[2] ? 'me' : ''; d.textContent = x[1]; L.appendChild(d); }); if (busy) { var w = document.createElement('div'); w.textContent = '…'; L.appendChild(w); } $('budNm').textContent = C.name; }
         function show(v) { open = v; bar.classList.toggle('show', v); document.body.classList.toggle('budOn', v); $('budBtn').setAttribute('aria-pressed', v); if (v) { draw(); if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); if (!isTouch) setTimeout(function () { inp.focus(); }, 50); } else { inp.blur(); if (!isTouch && Module.canvas.requestPointerLock) try { var p = Module.canvas.requestPointerLock(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } }
-        function setup(v) { set.classList.toggle('show', v); if (v) { show0(); $('budName').value = C.name === 'キャラ' ? '' : C.name; list(); } else home(); }
+        function setup(v) { set.classList.toggle('show', v); if (v) { show0(); $('budName').value = C.name === 'キャラ' ? '' : C.name; $('budPass').value = C.pass; $('budPer').value = C.per; aiNote(); list(); } else home(); }
+        function aiNote(t) { $('budAi').textContent = t || (aiBad ? 'つながっていません：' + WHY[aiBad] : aiOk ? '✓ AIとつながっています' : C.pass ? '合言葉を保存しています' : 'つないでいません（決まった言葉にだけ反応します）'); }
+        function keep() { C.pass = $('budPass').value.trim().slice(0, 100); C.per = $('budPer').value.trim().slice(0, 400); save(); }
+        $('budTry').onclick = function () { keep(); aiWait = 0; if (!C.pass) { aiOk = 0; aiBad = ''; aiNote(); return; } aiNote('たしかめています…'); $('budTry').disabled = true; call({ test: 1 }).then(function () { aiOk = 1; aiBad = ''; }, function (e) { aiOk = 0; aiBad = e.why; }).then(function () { $('budTry').disabled = false; aiNote(); }); };
         function show0() { open = false; bar.classList.remove('show'); document.body.classList.remove('budOn'); $('budBtn').setAttribute('aria-pressed', false); if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); }
         var pk = $('mmdPick'), pkHome = pk.parentNode, pkNext = pk.nextSibling; function home() { if (pk.parentNode !== pkHome) pkHome.insertBefore(pk, pkNext); }
         function list() {
@@ -5742,11 +5771,11 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           if (!id) { go(0); return; } $('budSt').textContent = 'モデルを読み込んでいます…（数秒かかります）'; M.load(id, function (h, msg) { if (C.id !== id) return; if (!h) { $('budSt').textContent = '読み込めませんでした：' + (msg || ''); toast('キャラのモデルを読み込めませんでした'); if (!S.on) go(0); return; } go(h); });
         }
         $('budBtn').onclick = function (e) { e.stopPropagation(); if (S.on) show(!open); else setup(true); };
-        $('budGo').onclick = function () { C.name = ($('budName').value || '').trim().slice(0, 12) || 'キャラ'; save(); if (S.on) { setup(false); show(true); } else { summon(); setup(false); setTimeout(function () { show(true); }, 300); } };
+        $('budGo').onclick = function () { keep(); C.name = ($('budName').value || '').trim().slice(0, 12) || 'キャラ'; save(); if (S.on) { setup(false); show(true); } else { summon(); setup(false); setTimeout(function () { show(true); }, 300); } };
         $('budBye').onclick = function () { S.on = false; C.on = false; save(); Q.push([2]); setup(false); toast(C.name + ' は帰りました'); };
-        $('budAdd').onclick = function () { $('mmdAdd').click(); }; $('budSx').onclick = function () { if (S.on) { C.name = ($('budName').value || '').trim().slice(0, 12) || C.name; save(); } setup(false); }; $('budCog').onclick = function () { setup(true); }; $('budX').onclick = function () { show(false); };
-        $('budForm').onsubmit = function (e) { e.preventDefault(); var t = inp.value; inp.value = ''; tell(t); };
-        [].forEach.call(document.querySelectorAll('#budChips button'), function (b) { b.onclick = function () { tell(b.dataset.s || b.textContent); }; });
+        $('budAdd').onclick = function () { $('mmdAdd').click(); }; $('budSx').onclick = function () { keep(); if (S.on) { C.name = ($('budName').value || '').trim().slice(0, 12) || C.name; save(); } setup(false); }; $('budCog').onclick = function () { setup(true); }; $('budX').onclick = function () { show(false); };
+        $('budForm').onsubmit = function (e) { e.preventDefault(); var t = inp.value; if (busy) return; inp.value = ''; tell(t); };
+        [].forEach.call(document.querySelectorAll('#budChips button'), function (b) { b.onclick = function () { tell(b.dataset.s || b.textContent, true); }; });
         ['touchstart', 'mousedown', 'pointerdown', 'wheel'].forEach(function (t) { [bar, set, $('budBtn')].forEach(function (q) { q.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); }); });
         window.addEventListener('keydown', function (e) { var a = document.activeElement, ty = a && /INPUT|TEXTAREA|IFRAME/.test(a.tagName); if (e.key === 'Escape' && (open || set.classList.contains('show')) && !e.isComposing) { if (open) show(false); else setup(false); return; } if (e.key !== 'n' && e.key !== 'N' || ty || e.ctrlKey || e.metaKey || document.body.classList.contains('pcUse') || document.body.classList.contains('reading') || document.body.classList.contains('piano')) return; e.preventDefault(); $('budBtn').click(); }, true);
         api.refresh = function () { if (set.classList.contains('show')) list(); };
