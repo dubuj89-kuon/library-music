@@ -123,6 +123,7 @@
     #mpBtn { position: fixed; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 4; padding: 8px 14px; border-radius: 18px;
              border: 1px solid rgba(201,163,86,.8); background: rgba(34,24,16,.78); color: #f0e2c0; font: 600 14px/1 sans-serif; }
     #mpBtn.on { background: rgba(60,92,64,.88); }
+    #kkList div { display: flex; align-items: center; gap: 8px; margin: 6px 0; } #kkList span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; } #kkList button { min-height: 40px; padding: 0 14px; flex: none; }
     #mp { position: fixed; inset: 0; z-index: 6; display: none; align-items: center; justify-content: center; background: rgba(10,7,4,.55); }
     #mp.show { display: flex; }
     #mpBox { width: min(360px, 88vw); background: #f3e9d4; color: #2b1d12; border-radius: 14px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.5);
@@ -527,6 +528,7 @@
     @media (pointer: coarse) { #uiActs button .k { display: none; } }
     @media (max-width: 520px) { #uiActs { bottom: max(68px, calc(env(safe-area-inset-bottom) + 56px)); } #uiActs button { min-width: 130px; padding: 11px 14px; font-size: 17px; } }
     body.reading #uiActs, body.reading #uiHover, body.reading #uiTop { display: none !important; }
+    #idle { position: fixed; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center; background: rgba(12,8,5,.62); padding: 16px; cursor: pointer; } #idle.show { display: flex; } #idle > div { width: min(340px, 100%); box-sizing: border-box; padding: 20px; border-radius: 18px; text-align: center; background: #2a1e14; border: 1px solid rgba(201,163,86,.6); color: #f4e8cc; font: 500 14px/1.7 "Hiragino Sans", "Noto Sans JP", sans-serif; } #idle b { font-size: 18px; } #idle p { margin: 8px 0 14px; } #idle button { font: 600 16px "Hiragino Sans", "Noto Sans JP", sans-serif; min-height: 46px; width: 100%; border: 0; border-radius: 12px; background: #c9a356; color: #22160c; cursor: pointer; }
     #toast { position: fixed; top: calc(54px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 6; background: rgba(34,24,16,.85); color: #f0e2c0;
              padding: 7px 14px; border-radius: 16px; font: 14px sans-serif; display: none; }
   </style>
@@ -639,11 +641,12 @@
     <div><kbd>Esc</kbd> マウスを出す　<kbd>H</kbd> この表示を隠す</div>
   </div>
   <div id="labels"></div>
+  <div id="idle" role="dialog" aria-label="通信を切りました"><div><b>通信を切りました</b><p id="idleT"></p><button id="idleGo">もどる</button></div></div>
   <div id="toast"></div>
   <div id="mp" role="dialog" aria-label="みんなで">
     <div id="mpBox">
       <h3>みんなの図書館</h3>
-      <div id="mpWho"></div>
+      <div id="mpWho"></div><div id="kkList"></div>
       <div style="margin:6px 0 4px">あなたの名前</div>
       <div class="row"><input id="mpName" maxlength="12" placeholder="なまえ"><button id="mpRename">決定</button></div>
       <button id="mpToggle" class="sub" style="margin-top:6px">ひとりで遊ぶ（ほかの人を消す）</button>
@@ -656,6 +659,8 @@
       <input type="range" id="avR" min="0" max="30" step="1" style="padding:0">
       <button id="fsBtn" class="sub" style="margin-top:10px;width:100%">⛶ 全画面にする</button>
       <button id="skinOpen" style="margin-top:10px;width:100%">👕 スキンを選ぶ</button>
+      <button id="kkOpen" class="sub" style="margin-top:10px;width:100%">🔑 管理者の設定</button>
+      <div id="kkSet" style="display:none;font-size:13px;margin-top:6px"><div id="kkSt"></div><div style="margin:4px 0">この端末の番号（GitHub の admin.txt に1行で貼ると、この端末から人を出せます）</div><div class="row"><input id="kkCode" readonly aria-label="この端末の番号"><button id="kkCopy">コピー</button></div></div>
       <div id="mpMsg"></div>
       <button id="mpClose" class="sub">とじる</button>
     </div>
@@ -698,7 +703,7 @@
         });
         return c;
       })(),
-      locateFile: function (p) { return p + '?v=1798305347'; },   // 更新したときに古い index.wasm が使われないように
+      locateFile: function (p) { return p + '?v=1798307917'; },   // 更新したときに古い index.wasm が使われないように
       print: function (t) { console.log(t); },
       printErr: function (t) { console.warn(t); },
       setStatus: function (t) {
@@ -1802,7 +1807,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       };
     })();
   </script>
-  <script async type="text/javascript" src="index.js?v=1798305347"></script>
+  <script async type="text/javascript" src="index.js?v=1798307917"></script>
 
   <script>
     // ---- みんなで：Supabase Realtime で同じ部屋の人と位置・スタンプを送り合う ----
@@ -1854,7 +1859,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           $('mpWho').textContent = 'いま図書館にいる人（' + names.length + '）：' + names.join('、');
           $('mpBtn').textContent = '👥 ' + names.length + '人';
         } else {
-          $('mpWho').textContent = solo ? 'ひとりで遊んでいます' : 'つないでいます…';
+          $('mpWho').textContent = solo ? 'ひとりで遊んでいます' : Module.idle && Module.idle.out ? '通信を切っています' : 'つないでいます…';
           $('mpBtn').textContent = solo ? '👤 ひとり' : '👥 …';
         }
       }
@@ -1862,6 +1867,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       // 名簿に載せる自分の情報。使っているモデルは「名前と照合用の番号」だけ（ファイルは送らない）
       function mePres() { var o = Module.mmd && Module.mmd.own; return { name: name, hue: myHue, mi: o ? o.id : '', mt: o ? o.title : '', mf: o ? Module.mmd.boxFile(o.id) : '' }; }
       function join(code) {
+        if (Module.kick && Module.kick.left()) { Module.kick.show(); return; }
         code = 'WORLD';   // 全員が同じ図書館に入る
         if (st.ch) leave();
         name = myName();
@@ -1876,6 +1882,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           ch.on('broadcast', { event: 'p' }, function (m) { recv(m.payload); })
             .on('broadcast', { event: 'c' }, function (m) { chatIn(m.payload); })
             .on('broadcast', { event: 'pn' }, function (m) { piano.recv(m.payload); })
+            .on('broadcast', { event: 'kick' }, function (m) { if (Module.kick) Module.kick.recv(m.payload); })
             .on('broadcast', { event: 'rec' }, function () { recLoad(); })
             .on('broadcast', { event: 'vd' }, function (m) { mine.peerVend(m.payload); })
             .on('broadcast', { event: 'shq' }, function (m) { mine.asked(m.payload); })
@@ -1910,6 +1917,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
               shareUi();
               showRoom();
               if (Module.mmd) Module.mmd.peers();
+              if (Module.kick) Module.kick.list();
             })
             .subscribe(function (status) {
               if (status === 'SUBSCRIBED') {
@@ -1935,7 +1943,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         showRoom(); clearLabels();
       }
       function recv(p) {
-        if (!p || p.i === myId) return;
+        if (!p || p.i === myId || (Module.kick && Module.kick.gone(p.i))) return;
         var q = st.peers[p.i];
         var now = performance.now();
         if (!q) q = st.peers[p.i] = { stamp: -1, stampT: 0 };
@@ -2028,7 +2036,63 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       };
       // 開いたら自動でみんなの図書館につなぐ（「ひとりで遊ぶ」にしていなければ）
       showRoom();
+      // ---- 管理者：ほかの人の通信を切る ----
+      // 端末ごとに鍵を作り、公開してよいほう（番号）だけを admin.txt に書く。命令には署名をつけ、受け取った側が確かめるので、ほかの人はまねできない
+      Module.kick = (function () {
+        var KEEP = 10, C = window.crypto && window.crypto.subtle, AL = { name: 'ECDSA', namedCurve: 'P-256' }, SG = { name: 'ECDSA', hash: 'SHA-256' }, me = null, admin = false, seen = {}, banned = {}, arm = '';
+        function b64(b) { return btoa(String.fromCharCode.apply(null, new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+        function un(t) { return Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); }); }
+        function mine() {
+          if (me) return me; if (!C) return Promise.reject(new Error('このブラウザでは使えません')); var k = null; try { k = JSON.parse(localStorage.getItem('admin_key') || 'null'); } catch (e) {}
+          me = (k ? Promise.resolve(k) : C.generateKey(AL, true, ['sign', 'verify']).then(function (p) { return Promise.all([C.exportKey('jwk', p.privateKey), C.exportKey('raw', p.publicKey)]); }).then(function (a) { var o = { k: a[0], c: b64(a[1]) }; localStorage.setItem('admin_key', JSON.stringify(o)); return o; })).then(function (o) { return C.importKey('jwk', o.k, AL, false, ['sign']).then(function (key) { return { key: key, code: o.c }; }); });
+          me.catch(function () { me = null; }); return me;
+        }
+        function codes() { return fetch('admin.txt?' + Date.now(), { cache: 'no-store' }).then(function (x) { return x.ok ? x.text() : ''; }).catch(function () { return ''; }).then(function (t) { return (t.match(/[A-Za-z0-9_-]{87}/g) || []).slice(0, 10); }); }
+        function str(p) { return new TextEncoder().encode(['kick', st.room, p.to, p.t, p.x].join('|')); }
+        function check() { return Promise.all([mine(), codes()]).then(function (a) { admin = a[1].indexOf(a[0].code) >= 0; list(); return a[0].code; }); }
+        function send(to) {
+          if (!st.ch || !st.joined) return; var p = { to: to, t: Date.now(), x: Math.random().toString(36).slice(2, 12) };
+          mine().then(function (m) { return C.sign(SG, m.key, str(p)); }).then(function (g) { p.g = b64(g); st.ch.send({ type: 'broadcast', event: 'kick', payload: p }); hide(p); toast(to === '*' ? '全員の通信を切りました' : (st.members[to] || 'ゲスト') + ' の通信を切りました'); }).catch(function (e) { toast('できませんでした：' + e.message); });
+        }
+        function hide(p) { if (p.to === '*') return; banned[p.to] = Date.now() + KEEP * 60000; delete st.peers[p.to]; }
+        function recv(p) {
+          if (!p || typeof p.g !== 'string' || typeof p.to !== 'string' || typeof p.x !== 'string' || !(Math.abs(Date.now() - p.t) < 6e5) || seen[p.x] || !C) return; if (p.to !== '*' && p.to !== myId && !st.members[p.to]) return;
+          seen[p.x] = 1; var ok = false; codes().then(function (L) { return Promise.all(L.map(function (c) { return Promise.resolve().then(function () { return C.importKey('raw', un(c), AL, false, ['verify']); }).then(function (k) { return C.verify(SG, k, un(p.g), str(p)); }).then(function (v) { ok = ok || v; }).catch(function () {}); })); }).then(function () {
+            if (!ok) return; if (p.to !== '*' && p.to !== myId) { hide(p); return; } if (admin) return;
+            try { localStorage.setItem('kick_till', String(Date.now() + (p.to === '*' ? 0 : KEEP * 60000))); } catch (e) {} idle.out = true; if (st.ch) leave(); st.lastP = null; if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); show();
+          });
+        }
+        function left() { var t = 0; try { t = +localStorage.getItem('kick_till') || 0; } catch (e) {} t -= Date.now(); return t > 0 && t <= KEEP * 60000 ? Math.ceil(t / 60000) : 0; }
+        function show() { var m = left(); idle.out = true; $('idleT').textContent = '管理者が通信を切りました。' + (m ? 'あと' + m + '分ほどたつと、戻れるようになります。' : '画面をさわると戻れます。'); $('idle').classList.add('show'); }
+        function list() {
+          var L = $('kkList'); L.textContent = ''; if (!admin || !st.joined) return; var ids = Object.keys(st.members).filter(function (k) { return k !== myId; });
+          ids.map(function (k) { return [k, st.members[k]]; }).concat(ids.length > 1 ? [['*', '全員']] : []).forEach(function (x) {
+            var d = document.createElement('div'), n = document.createElement('span'), b = document.createElement('button'); n.textContent = x[1]; b.className = 'sub'; b.textContent = arm === x[0] ? '本当に出す' : '出す'; b.setAttribute('aria-label', x[1] + ' を出す');
+            b.onclick = function () { if (arm !== x[0]) { arm = x[0]; list(); setTimeout(function () { if (arm === x[0]) { arm = ''; list(); } }, 4000); return; } arm = ''; send(x[0]); list(); }; d.appendChild(n); d.appendChild(b); L.appendChild(d);
+          });
+        }
+        $('kkOpen').onclick = function () { var v = $('kkSet').style.display === 'none'; $('kkSet').style.display = v ? '' : 'none'; if (!v) return; $('kkSt').textContent = 'たしかめています…'; check().then(function (c) { $('kkCode').value = c; $('kkSt').textContent = admin ? '✓ この端末は管理者です' : 'この端末は、まだ管理者ではありません'; }).catch(function (e) { $('kkSt').textContent = e.message; }); };
+        $('kkCopy').onclick = function () { var i = $('kkCode'); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).catch(function () { document.execCommand('copy'); }).then(function () { toast('コピーしました'); }); };
+        $('mpBtn').addEventListener('click', function () { var h = false; try { h = !!localStorage.getItem('admin_key'); } catch (e) {} if (h) check().catch(function () {}); });
+        return { recv: recv, left: left, show: show, list: list, gone: function (id) { return banned[id] > Date.now(); } };
+      })();
       if (!solo) setTimeout(function () { join(); }, 1200);
+      // ---- 長くさわっていない人は、通信だけを自動で切る（図書館はそのまま。さわると戻る） ----
+      var idle = Module.idle = { min: 10, long: 120, at: Date.now(), out: false, warned: false };   // 分。long は、音楽・動画・画面をほかの人と共有しているとき
+      function idleTouch() { idle.at = Date.now(); idle.warned = false; }
+      function idleBusy() { var P = Module.pc, H = Module.phone, a = document.activeElement; return sharing() || !!guest.from || !!(P && (P.sharing() || P.watch())) || !!(H && H.live()) || !!(a && a.tagName === 'IFRAME'); }
+      ['pointerdown', 'touchstart', 'touchmove', 'mousemove', 'keydown', 'wheel', 'input'].forEach(function (t) { window.addEventListener(t, function () { if (!idle.out) idleCheck(true); }, { passive: true, capture: true }); });
+      function idleCheck(touched) {   // スリープから戻ったときは、さわった扱いにする前に時間を見る
+        if (idle.out || solo) { if (touched) idleTouch(); return; }
+        var lim = (idleBusy() ? idle.long : idle.min) * 60000, el = Date.now() - idle.at;
+        if (el < lim) { if (touched) idleTouch(); else if (el > lim - 60000 && !idle.warned) { idle.warned = true; toast('しばらく操作がないので、あと1分で通信を切ります（さわると続きます）'); } return; }
+        idle.out = true; if (st.ch) leave(); st.lastP = null; if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
+        $('idleT').textContent = (idleBusy() ? idle.long : idle.min) + '分以上さわっていなかったので、ほかの人との通信を切りました。画面をさわるか、キーを押すと戻れます。'; $('idle').classList.add('show');
+      }
+      function idleBack(e) { if (!idle.out) return; if (e) { e.preventDefault(); e.stopPropagation(); } if (Module.kick.left()) { Module.kick.show(); return; } idle.out = false; idleTouch(); $('idle').classList.remove('show'); if (!solo) join(); }
+      $('idle').addEventListener('click', idleBack); window.addEventListener('keydown', function (e) { if (idle.out && !e.metaKey && !e.ctrlKey && !e.altKey) idleBack(e); }, true);
+      ['touchstart', 'touchend', 'mousedown', 'pointerdown'].forEach(function (t) { $('idle').addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+      setInterval(function () { idleCheck(false); }, 10000);
 
       function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
       function wrapD(d) { return d - 80 * Math.round(d / 80); }   // ホールは 80m ごとにくり返す
@@ -4248,7 +4312,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           lec: { start: function () { startShare(5); }, stop: function () { if (share && shareM === 5) stopShare(); }, by: function () { return St[5].a === 'share' ? St[5].by : ''; },
             el: function () { if (share && shareM === 5) return own && own.videoWidth ? own : null; var R = rxOf(5); return !R ? null : R.ok && R.v.videoWidth ? R.v : performance.now() - R.imT < 15000 ? R.im : null; },
             sound: function (on) { var R = RX[5]; if (!R || !R.ok || R.mu === on) return; R.mu = on; R.v.muted = !on; if (on) R.v.play().catch(function () { R.v.muted = true; R.v.play().catch(function () {}); }); } },
-          sharing: function () { return !!share; }, mouse: function () { return mouse; }, typing: function () { var a = document.activeElement; return awake && !opened && a && a.tagName === 'INPUT' && win.contains(a); },
+          sharing: function () { return !!share; }, watch: function () { return !!(cur && cur.on && S.a && (S.p || S.a === 'share')); }, mouse: function () { return mouse; }, typing: function () { var a = document.activeElement; return awake && !opened && a && a.tagName === 'INPUT' && win.contains(a); },
           // flags：1 = 画面が見える向き、2 = 自分がこの椅子に座っている（自分の目線）、4 = 照準が画面の上で、手の届く近さ
           frame: function (b, dist, flags, m) {
             goM(m);
@@ -5020,7 +5084,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         return {
           cmd: cmd, tex: tex, pick: pick, photo: photo, recv: recv, shot: function () { var x = shot; shot = false; return x ? 1 : 0; },
           state: function (p, tp) { var F = Module.HEAPF32, b = p >> 2; if (!!tp !== tpv) { tpv = !!tp; ui(); } F[b] = s; F[b + 1] = zoom; F[b + 2] = land; F[b + 3] = big ? 1 : 0; F[b + 4] = sheet.classList.contains('show') || ask.classList.contains('show') || Module.weather.isOpen() || Module.museum.isOpen() ? 1 : 0; },
-          slot: function (i) { var r = rx[order[i]]; return r && slots[r.k].v ? r.k : 0; }, alive: function (id) { return !!(rx[id] && rx[id].ok); },
+          slot: function (i) { var r = rx[order[i]]; return r && slots[r.k].v ? r.k : 0; }, alive: function (id) { return !!(rx[id] && rx[id].ok); }, live: function () { return !!stream; },
           _t: function () { return { s: s, zoom: zoom, land: land, big: big, shots: shots.length, out: Object.keys(out).length, rx: Object.keys(rx).map(function (k) { return [k, rx[k].k, rx[k].ok]; }), v: slots.map(function (o) { return o.v ? o.v.videoWidth + 'x' + o.v.videoHeight : ''; }) }; }, _shots: shots
         };
       })();
@@ -5708,7 +5772,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           return { say: 'ごめんね、まだむずかしい話はできないんだ。「ついてきて」「座って」「本読んで」「美術館に案内して」みたいに言ってくれると動けるよ。', face: 7, do: 'shake', lost: 1 };
         }
         // ---- AI の頭脳（Supabase の中継 buddy → Gemini）。つながらないときは、上の決まった返事で動く ----
-        var WHY = { pass: '合言葉がちがいます', nokey: 'Supabase に GEMINI_API_KEY がありません', nopass: 'Supabase の BUDDY_PASS がないか、8文字より短いです', key: 'Gemini のキーが使えません。Supabase に入れた値を確かめてください', quota: '今日か、この1分の無料枠を使い切ったようです', fast: '少し速すぎるみたい。1分ほど待ってね', ai: 'Gemini から返事がありませんでした', none: 'Supabase に buddy が見つかりません', jwt: 'buddy の「Verify JWT」をオフにしてください', net: '通信できませんでした。電波か、buddy の設定を確かめてください' };
+        var WHY = { pass: '合言葉がちがいます', nokey: 'Supabase に GEMINI_API_KEY がありません', nopass: 'Supabase の BUDDY_PASS がないか、8文字より短いです', key: 'Gemini のキーが使えません。Supabase に入れた値を確かめてください', quota: '今日か、この1分の無料枠を使い切ったようです', fast: '少し速すぎるみたい。1分ほど待ってね', ai: 'Gemini から返事がありませんでした', none: 'Supabase に buddy が見つかりません', jwt: 'Supabase の buddy で止められました。中身が buddy.ts になっているか、「Verify JWT」がオフかを確かめてください', net: '通信できませんでした。電波か、buddy の設定を確かめてください' };
         function call(o) {
           var stop = new AbortController(), tm = setTimeout(function () { stop.abort(); }, 30000); o.pass = C.pass;
           return cfg().then(function (c) { return fetch(c.url + '/functions/v1/buddy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o), signal: stop.signal }); }).then(function (r) {
