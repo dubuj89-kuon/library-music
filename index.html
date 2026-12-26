@@ -353,6 +353,19 @@
     @media (max-width: 520px) { #phBtn { top: auto; right: 212px; bottom: calc(max(32px, calc(env(safe-area-inset-bottom) + 16px)) + 46px); } }
     @media (pointer: coarse) { #phBtn.show { display: block; } }
     body.reading #phBtn, body.piano #phBtn, body.pcUse #phBtn, body.phCam #phBtn { display: none !important; }
+    /* いっしょに過ごすキャラ */
+    #budBtn { position: fixed; z-index: 4; display: none; right: calc(520px + env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); padding: 8px 12px; border-radius: 18px; white-space: nowrap; border: 1px solid rgba(201,163,86,.8); background: rgba(34,24,16,.78); color: #f0e2c0; font: 600 13px "Hiragino Sans", "Noto Sans JP", sans-serif; user-select: none; -webkit-user-select: none; cursor: pointer; } #budBtn.show { display: block; } #budBtn[aria-pressed="true"] { background: rgba(201,163,86,.92); color: #22160c; }
+    @media (max-width: 1100px) { #budBtn { right: calc(226px + env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 44px); } }
+    @media (max-width: 640px) { #budBtn { top: auto; right: 212px; bottom: calc(max(32px, calc(env(safe-area-inset-bottom) + 16px)) + 138px); } }
+    body.reading #budBtn, body.piano #budBtn, body.pcUse #budBtn, body.phCam #budBtn, body.faceOn #budBtn { display: none !important; } body.budOn #uiActs, body.budOn #jumpBtn, body.budOn #duckBtn, body.budOn #chatLog, body.budOn #phBar { display: none !important; }
+    .budB { display: block; font-style: normal; background: rgba(255,250,240,.95); color: #2b1d12; text-shadow: none; border-radius: 12px; padding: 5px 10px; margin: 0 auto 4px; width: max-content; max-width: min(240px, 60vw); white-space: normal; font-weight: 500; font-size: 14px; line-height: 1.45; text-align: left; }
+    #budBar { position: fixed; z-index: 7; left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom)); width: min(560px, calc(100vw - 16px)); box-sizing: border-box; display: none; padding: 10px; border-radius: 18px; background: rgba(28,20,13,.93); border: 1px solid rgba(201,163,86,.6); color: #f4e8cc; font: 500 14px/1.45 "Hiragino Sans", "Noto Sans JP", sans-serif; } #budBar.show { display: block; }
+    #budBar button, #budSet button { font: 600 14px "Hiragino Sans", "Noto Sans JP", sans-serif; min-height: 44px; border: 0; border-radius: 12px; padding: 0 14px; background: #c9a356; color: #22160c; cursor: pointer; touch-action: manipulation; } #budBar .q, #budSet .sub { background: rgba(255,255,255,.12); color: #f4e8cc; }
+    #budHd { display: flex; align-items: center; gap: 6px; } #budNm { flex: 1; font-weight: 700; } #budLog { max-height: 112px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; margin: 6px 0; } #budLog div { align-self: flex-start; max-width: 82%; padding: 5px 10px; border-radius: 12px; background: rgba(255,250,240,.95); color: #2b1d12; } #budLog .me { align-self: flex-end; background: #5d7f4c; color: #fff; }
+    #budChips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; } #budChips button { flex: none; } #budForm { display: flex; gap: 6px; } #budIn { flex: 1; min-width: 0; font: 16px "Hiragino Sans", sans-serif; padding: 0 14px; min-height: 44px; border-radius: 12px; border: 1px solid #c9a356; background: #fffaf0; color: #2b1d12; box-sizing: border-box; }
+    @media (orientation: landscape) and (max-height: 520px) { #budLog { max-height: 56px; } }
+    #budSet { position: fixed; inset: 0; z-index: 12; display: none; align-items: center; justify-content: center; background: rgba(12,8,5,.6); padding: 12px; } #budSet.show { display: flex; } #budSet > div { width: min(420px, 100%); max-height: 88vh; overflow-y: auto; box-sizing: border-box; padding: 18px; border-radius: 18px; background: #2a1e14; border: 1px solid rgba(201,163,86,.6); color: #f4e8cc; font: 500 14px/1.6 "Hiragino Sans", "Noto Sans JP", sans-serif; } #budSet h3 { margin: 0 0 8px; font-size: 18px; } #budSet label { display: block; margin: 10px 0 4px; font-weight: 700; } #budName { width: 100%; box-sizing: border-box; font: 16px sans-serif; padding: 0 12px; min-height: 44px; border-radius: 12px; border: 1px solid #c9a356; background: #fffaf0; color: #2b1d12; }
+    #budList button { display: block; width: 100%; text-align: left; margin: 5px 0; padding: 8px 14px; } #budList .on { background: rgba(201,163,86,.35); } #budSet .rw { display: flex; gap: 8px; margin-top: 14px; } #budSet .rw button { flex: 1; } #budSet small { display: block; color: #cdbb95; font-size: 12px; margin-top: 8px; } #budSt, #budNote { font-size: 13px; color: #ffd98a; }
     /* 表情 */
     #faceBtn { position: fixed; z-index: 4; display: none; right: calc(424px + env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); padding: 8px 12px; border-radius: 18px; white-space: nowrap; border: 1px solid rgba(201,163,86,.8); background: rgba(34,24,16,.78); color: #f0e2c0; font: 600 13px "Hiragino Sans", "Noto Sans JP", sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; } #faceBtn.show { display: block; } #faceBtn[aria-pressed="true"] { background: rgba(201,163,86,.92); color: #22160c; }
     @media (max-width: 1000px) { #faceBtn { right: calc(312px + env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 44px); } }
@@ -535,6 +548,9 @@
     <div id="lecTools"><button data-t="v">見る</button><div class="g" id="lecCols"></div><div class="g"><button class="w" data-t="w0" aria-label="細い"><i style="width:5px;height:5px"></i></button><button class="w" data-t="w1" aria-label="ふつうの太さ"><i style="width:10px;height:10px"></i></button><button class="w" data-t="w2" aria-label="太い"><i style="width:18px;height:18px"></i></button></div><button data-t="e">消しゴム</button><button id="lecUndo">1つ戻す</button><button id="lecClr">全部消す</button><div id="lecMsg"></div></div><input type="file" id="lecFile" accept="image/*" multiple style="display:none"></div>
   <div id="muWin" role="dialog" aria-label="美術館"><div id="muP"><div id="muHd"><div id="muT"></div><button id="muGo">行き先</button><button id="muX" aria-label="閉じる">✕</button></div><div id="muBody"></div></div></div>
   <div id="wxWin" role="dialog" aria-label="天気"><div id="wxP"><div id="wxHd"><button id="wxBack" aria-label="もどる">‹ 一覧</button><div id="wxT">天気</div><button id="wxEdit">編集</button><button id="wxX" aria-label="閉じる">✕</button></div><div id="wxFind"><input id="wxQ" type="text" placeholder="都市をさがす（例：岐阜、Paris）" autocomplete="off" enterkeyhint="search" aria-label="都市をさがす"><button id="wxGo">さがす</button><button id="wxHere">現在地</button></div><div id="wxBody"></div></div></div>
+  <button id="budBtn" aria-label="キャラに話しかける" aria-pressed="false">🗨️ キャラ</button>
+  <div id="budBar" role="dialog" aria-label="キャラと話す"><div id="budHd"><span id="budNm"></span><button class="q" id="budCog">設定</button><button class="q" id="budX">閉じる</button></div><div id="budLog" aria-live="polite"></div><div id="budChips"><button class="q">ついてきて</button><button class="q">ここで待ってて</button><button class="q" data-s="隣に座って">座って</button><button class="q">本読んで</button><button class="q">こっち来て</button><button class="q">自由にしてて</button><button class="q">美術館に案内して</button></div><form id="budForm"><input id="budIn" maxlength="120" placeholder="話しかける" enterkeyhint="send" autocomplete="off"><button>送る</button></form></div>
+  <div id="budSet" role="dialog" aria-label="キャラの設定"><div><h3>いっしょに過ごすキャラ</h3><label for="budName">名前</label><input id="budName" maxlength="12" placeholder="キャラ"><label>姿</label><div id="budList"></div><div id="budPk"></div><div id="budNote"></div><button class="sub" id="budAdd" style="width:100%">モデル（zip）を追加</button><div id="budSt"></div><div class="rw"><button id="budGo">ここに呼ぶ</button><button class="sub" id="budBye">帰ってもらう</button><button class="sub" id="budSx">閉じる</button></div><small>キャラは自分の画面にだけ出ます。モデルはこの端末の中だけで使い、どこにも送りません。</small></div></div>
   <button id="faceBtn" aria-label="表情をえらぶ" aria-pressed="false">😊 表情</button>
   <div id="facePan" role="dialog" aria-label="表情"></div>
   <button id="phBtn" aria-label="スマホを出す・しまう" aria-pressed="false">📱 スマホ</button>
@@ -682,7 +698,7 @@
         });
         return c;
       })(),
-      locateFile: function (p) { return p + '?v=1798269594'; },   // 更新したときに古い index.wasm が使われないように
+      locateFile: function (p) { return p + '?v=1798302189'; },   // 更新したときに古い index.wasm が使われないように
       print: function (t) { console.log(t); },
       printErr: function (t) { console.warn(t); },
       setStatus: function (t) {
@@ -1786,7 +1802,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       };
     })();
   </script>
-  <script async type="text/javascript" src="index.js?v=1798269594"></script>
+  <script async type="text/javascript" src="index.js?v=1798302189"></script>
 
   <script>
     // ---- みんなで：Supabase Realtime で同じ部屋の人と位置・スタンプを送り合う ----
@@ -4289,7 +4305,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           if (p[2]) { hv.firstChild.textContent = p[2].replace(/@a(\d+)/, function (_, s) { return Module.az.title(+s); }); hv.lastChild.textContent = p[3] || ''; hv.style.display = 'block'; } else hv.style.display = 'none';
           document.body.classList.toggle('standread', p[7] === '1');
           var dk = $('duckBtn'), low = p[8] === '1'; dk.classList.toggle('show', p[6] === '1'); dk.setAttribute('aria-pressed', low); dk.textContent = low ? '立つ' : 'しゃがむ';
-          $('jumpBtn').classList.toggle('show', p[6] === '1'); $('viewBtn').classList.toggle('show', !!p[0] && !ov); $('phBtn').classList.toggle('show', !!p[0] && !ov); if (Module.face) Module.face.ui(!!p[0] && !ov);
+          $('jumpBtn').classList.toggle('show', p[6] === '1'); $('viewBtn').classList.toggle('show', !!p[0] && !ov); $('phBtn').classList.toggle('show', !!p[0] && !ov); if (Module.face) Module.face.ui(!!p[0] && !ov); if (Module.buddy) Module.buddy.ui(!!p[0] && !ov);
           var box = $('uiActs'); box.innerHTML = '';
           (p[5] || '').split(';').filter(Boolean).forEach(function (a) {
             var q = a.split(':'), b = document.createElement('button');
@@ -4896,13 +4912,13 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           document.body.classList.toggle('phCam', s === 2 || s === 3); document.body.classList.toggle('phOut', s > 0);
           el.classList.toggle('show', s === 2 || s === 3); $('phLive').classList.toggle('show', !!stream);
           $('phBar').classList.toggle('show', s === 1 && tpv && isTouch); $('phBtn').setAttribute('aria-pressed', s > 0);
-          var Z = s === 2 ? [[1, '1×'], [1.6, '1.6×']] : [[0.6, '0.6×'], [1, '1×'], [2, '2×'], [4, '4×']], b = $('phZoom'); b.textContent = ''; Z.forEach(function (z) { var e = mk('button', Math.abs(z[0] - zoom) < .01 ? 'on' : '', z[1]); e.onclick = function () { zoom = z[0]; ui(); }; b.appendChild(e); });
+          var Z = s === 2 ? [[0.6, '0.6×'], [1, '1×'], [1.6, '1.6×']] : [[0.6, '0.6×'], [1, '1×'], [2, '2×'], [4, '4×']], b = $('phZoom'); b.textContent = ''; Z.forEach(function (z) { var e = mk('button', Math.abs(z[0] - zoom) < .01 ? 'on' : '', z[1]); e.onclick = function () { zoom = z[0]; ui(); }; b.appendChild(e); });
           var t = $('phThumb'); t.style.visibility = shots.length ? 'visible' : 'hidden'; if (shots.length) t.style.backgroundImage = 'url(' + shots[shots.length - 1].u + ')';
         }
         function set(n) { if (s === n) return; s = n; if (n === 2 || n === 3) lastCam = n; if (n !== 4) big = false; zoom = 1; ui(); }
         function camera() { set(lastCam); if (!isTouch && !told) { told = true; toast('クリックで撮影 ／ V で自撮り ／ ホイールでズーム ／ X で終わる'); } }
         function flip() { if (s === 2 || s === 3) set(5 - s); }
-        function zoomBy(d) { var L = s === 2 ? [1, 1.6] : [0.6, 1, 2, 4], i = L.indexOf(zoom); if (i < 0) i = 0; zoom = L[Math.max(0, Math.min(L.length - 1, i + (d > 0 ? 1 : -1)))]; ui(); }
+        function zoomBy(d) { var L = s === 2 ? [0.6, 1, 1.6] : [0.6, 1, 2, 4], i = L.indexOf(zoom); if (i < 0) i = 1; zoom = L[Math.max(0, Math.min(L.length - 1, i + (d > 0 ? 1 : -1)))]; ui(); }
         function shoot() { if (s !== 2 && s !== 3) return; shot = true; click(); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
         var ac = null; function click() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); [0, .07].forEach(function (d) { var n = ac.sampleRate * .03 | 0, b = ac.createBuffer(1, n, ac.sampleRate), x = b.getChannelData(0); for (var i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4); var q = ac.createBufferSource(), g = ac.createGain(); g.gain.value = .18; q.buffer = b; q.connect(g); g.connect(ac.destination); q.start(ac.currentTime + d); }); } catch (e) {} }
         // C++ から：撮った絵（RGBA）
@@ -5337,7 +5353,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         }
         // ---- 登録したモデル：端末の中（IndexedDB）に、照合用の番号（PMX の SHA-256 の先頭）ごとに置く ----
         var boxOf = {};   // 「みんなの箱」から来たモデル：番号 → { f: ファイル名, sha: 中身の版 }
-        var have = {}, mem = {}, S = {}, hN = 0, noPeers = false, told = {}, tries = {};
+        var waits = {}, have = {}, mem = {}, S = {}, hN = 0, noPeers = false, told = {}, tries = {};
         function put(id, title, files) {
           have[id] = title; mem[id] = files;
           return store('readwrite', function (s) { s.put(have, 'idx'); s.put(boxOf, 'box'); return s.put(files, 'm:' + id); })
@@ -5361,12 +5377,13 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
             fs.writeFile(d + '/list.txt', list);
             mark(true); clearTimeout(markT); markT = setTimeout(function () { mark(false); }, 20000);
             M.q.push(s.h * 10 + (s.own ? 1 : 3));
-          }).catch(function (e) { s.st = 'failed'; s.own = false; if (own) fail(e); });
+          }).catch(function (e) { s.st = 'failed'; s.own = false; waited(id, 0, e && e.message); if (own) fail(e); });
         }
+        function waited(id, h, msg) { var w = waits[id]; delete waits[id]; if (w) w.forEach(function (f) { f(h, msg); }); }
         function idOf(h) { return Object.keys(S).filter(function (k) { return S[k].h === h; })[0]; }
         function result(ok, msg, h) {
           var id = idOf(h), s = S[id]; clearDir(h); if (!s) return;
-          s.st = ok ? 'ready' : 'failed';
+          s.st = ok ? 'ready' : 'failed'; waited(id, ok ? h : 0, msg);
           if (ok && msg && have[id] !== undefined && have[id] !== msg) { have[id] = msg; store('readwrite', function (x) { return x.put(have, 'idx'); }).catch(function () {}); }
           if (s.own) { s.own = false; if (ok) using(id); else fail(msg); }
           ui();
@@ -5391,7 +5408,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         function remove(id) {
           if (M.own && M.own.id === id) unuse();
           if (S[id]) { M.q.push(S[id].h * 10 + 4); delete S[id]; }
-          delete have[id]; delete mem[id]; delete boxOf[id];
+          delete have[id]; delete mem[id]; delete boxOf[id]; if (Module.buddy) Module.buddy.gone(id);
           store('readwrite', function (x) { x.put(have, 'idx'); x.put(boxOf, 'box'); return x.delete('m:' + id); }).catch(function () {});
           ui();
         }
@@ -5464,9 +5481,12 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           var pm = st.pm || {}, t = Object.keys(pm).map(function (k) {
             return '・' + esc(st.members[k] || 'ゲスト') + ' さん：「' + esc(pm[k].title) + '」' + (have[pm[k].id] !== undefined ? '（見えます）' : inBox(pm[k].file) ? (autoOn() ? '（近づくと自動で読み込みます）' : '（自動の読み込みを切っています）') : '<b>（同じ zip を登録すると見えます）</b>');
           });
+          if (Module.buddy) Module.buddy.refresh();
           $('mmdPeers').innerHTML = (t.length ? t.join('<br>') : 'いま、モデルを使っている人はほかにいません') + (M.note ? '<div style="margin-top:4px">' + esc(M.note) + '</div>' : '');
         }
         M.q = []; M.own = null; M.note = ''; M.result = result;
+        M.list = function () { return Object.keys(have).map(function (id) { return { id: id, title: have[id] }; }); }; M.isBusy = function () { return busy; };
+        M.load = function (id, cb) { if (have[id] === undefined) { cb(0, 'モデルが見つかりません'); return; } var s = S[id]; if (s && s.st === 'ready') { cb(s.h); return; } if (s && s.st === 'failed') s.st = ''; (waits[id] = waits[id] || []).push(cb); ensure(id, false); };
         M.gone = function (h) { var id = idOf(h); if (id) S[id].st = ''; };
         M.peers = function () {
           var w = wanted();
@@ -5620,6 +5640,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           var safe = crashed || /nomodel/.test(location.hash + location.search);
           // 前に読み込んだとき、そのまま落ちていたら、自動では読み込まない（開くたびに落ちて入れなくなるのを防ぐ）
           if (safe) { mark(false); noPeers = true; }
+          if (Module.buddy) Module.buddy.restore(safe); else setTimeout(function () { if (Module.buddy) Module.buddy.restore(safe); }, 0);
           if (!id || have[id] === undefined) return;
           if (safe) {
             say('前に開いたとき、モデルを読み込む途中で止まったようなので、読み込まずに開きました。');
@@ -5631,6 +5652,108 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           busy = true; $('mmdSel').disabled = true; say('前に選んだモデルを読み込んでいます…');
           (function go() { if (Module.calledRun) ensure(id, true); else setTimeout(go, 200); })();
         }).catch(function () {});
+      })();
+
+      // ---- いっしょに過ごすキャラ：話しかけると返事をして、その通りに動く。頭脳（brain）はあとで AI に差し替えられる ----
+      Module.buddy = (function () {
+        var Q = [], S = { on: false, x: 0, y: 0, z: 0, mode: 0, d: 0, sit: 0, read: 0, walk: 0, mask: 0 }, C = { name: 'キャラ', id: '', on: false }, bub = '', bubT = 0, faceK = 0, faceT = 0, talkT = 0, open = false, el = null, todo = null, log = [], lead = '', busy = 0, wantT = 0;
+        try { var c0 = JSON.parse(localStorage.getItem('buddy') || 'null'); if (c0) { C.name = String(c0.name || 'キャラ').slice(0, 12); C.id = String(c0.id || ''); C.on = !!c0.on; } } catch (e) {}
+        function save() { try { localStorage.setItem('buddy', JSON.stringify(C)); } catch (e) {} }
+        var YB = -9.5, MB = -45.5, PL = [   // [名前, 言い方, x, y, z]
+          ['美術館', '美術館|びじゅつかん|ミュージアム', 0, MB, 7.2], ['新館', '新館', 32.6, MB, -0.2], ['名画の回廊', '回廊|睡蓮|カフェ', -10.6, MB, -54.9], ['講義室', '講義室|教室|こうぎ', -15, YB, -62.2], ['渡り廊下', '渡り廊下|廊下|湖', -6, YB, -72],
+          ['ビリヤード', 'ビリヤード|玉突き', 9.5, YB, -40.5], ['ゲーム机', 'ゲーム|麻雀|将棋|オセロ|リバーシ', -9.5, YB, -40.8], ['暖炉', '暖炉|焚き火|たき火|だんろ|火のところ', -6, YB, -12.6], ['地下の自習席', '自習|勉強', 0, YB, -20], ['地下', '地下|下の階', 0, YB, -17],
+          ['ピアノ', 'ピアノ', 3.4, 4.8, -5], ['2階のパソコン', 'パソコン|PC', -3.2, 4.8, -5], ['本さがし機', '本さがし|本探し|検索', 0, 9.6, -28.5], ['自分の本棚', '自分の本棚|わたしの本棚|俺の本棚|僕の本棚', 7, 9.6, -28.5], ['YouTube Music の部屋', 'youtube|ユーチューブ', 0, 9.6, -36], ['Spotify の部屋', 'spotify|スポティファイ', -36, 9.6, 0], ['ラジオの部屋', 'ラジオ', 0, 9.6, 36], ['Jamendo の部屋', 'jamendo|ジャメンド', 36, 9.6, 0], ['ポッドキャスト', 'ポッドキャスト', -29.5, 9.6, 12.5],
+          ['4階', '4階|四階|いちばん上|一番上', 0, 13.6, 35.8], ['3階', '3階|三階', 0, 9.6, 27], ['2階', '2階|二階', 3.4, 4.8, -8], ['おすすめの本', 'おすすめ', 0, 0, 4.4], ['1階', '1階|一階|入口|玄関|エントランス', 0, 0, 5]];
+        function where(x, y, z) { var b = '', bd = 14; PL.forEach(function (p) { if (Math.abs(p[3] - y) > 2) return; var d = Math.hypot(p[2] - x, p[4] - z); if (d < bd) { bd = d; b = p[0]; } }); return b || (y < -20 ? '美術館' : y < -5 ? '地下' : y < 2 ? '1階' : y < 8 ? '2階' : y < 12 ? '3階' : '4階'); }
+        function findPlace(t) { t = t.toLowerCase(); for (var i = 0; i < PL.length; i++) if (new RegExp(PL[i][1], 'i').test(t)) return PL[i]; return null; }
+        function pick(a) { return a[Math.random() * a.length | 0]; }
+        // ---- 基本の言葉への返事（AI なし） ----
+        function rules(t) {
+          var p = findPlace(t), no = /(ないで|なくていい|なくて大丈夫|やめ|するな|来るな|くるな)/.test(t);
+          if (/(ついて|付いて|着いて|追いかけ|一緒に(来|き|行|い|歩)|いっしょに(来|き|行|い|歩)|おいで|こっち(に|へ)?(来|き)|来て|きて|行こう?$|いこう?$|行くよ|いくよ|出発)/.test(t) && !(p && /(案内|連れて|つれて)/.test(t))) {
+            if (no) return { say: pick(['わかった、ここにいるね。', 'うん、じゃあここで待ってる。']), face: 1, do: 'wait' };
+            if (/こっち|ここ/.test(t) && !/つい|付い/.test(t)) return { say: pick(['はーい、今いくね。', 'なになに？']), face: 2, do: 'come' };
+            return { say: pick(['うん、いっしょに行こ！', 'わかった、ついていくね。', 'はーい、おともするよ。']), face: 2, do: 'follow' };
+          }
+          if (/(待って|まって|待機|止ま|とま|ストップ|そこにい|ここにい|動かな)/.test(t) && !p) return { say: pick(['うん、ここで待ってるね。', 'わかった、動かないでいるね。']), face: 1, do: 'wait' };
+          if (/(案内|連れて|つれて|どこ)/.test(t)) return p ? { say: p[0] + 'だね。こっちだよ、ついてきて！', face: 2, do: 'lead', to: p[0] } : { say: 'どこに行きたい？「美術館に案内して」みたいに言ってみて。', face: 7 };
+          if (/(行って|いって|待ってて|まってて|向かって|集合)/.test(t) && p) return { say: 'わかった、' + p[0] + 'に行ってるね。', face: 1, do: 'goto', to: p[0] };
+          if (/(立って|たって|起き|立ち上が)/.test(t)) return { say: pick(['よいしょ。', 'はーい。']), face: 1, do: 'stand' };
+          if (/(本|読)/.test(t) && /(読|取って|とって|持って)/.test(t)) { if (no) return { say: 'わかった、閉じるね。', face: 1, do: 'stand' }; return /(座|すわ)/.test(t) ? { say: 'うん、座って読むね。', face: 1, do: 'readsit' } : { say: pick(['何か読もうかな。', 'うん、ちょっと選んでくるね。']), face: 1, do: 'read' }; }
+          if (/(座|すわ|休|一息)/.test(t)) return { say: pick(['うん、座ろっか。', 'ちょっと休憩だね。']), face: 1, do: 'sit' };
+          if (/(自由|好きに|すきに|散歩|適当に|ぶらぶら)/.test(t)) return { say: pick(['じゃあ、少し見てまわるね。', 'うん、好きに過ごしてるね。']), face: 2, do: 'free' };
+          if (/(しゃが|かが)/.test(t)) return { say: 'こう？', face: 1, do: 'crouch' };
+          if (/(ジャンプ|跳|とんで|飛んで)/.test(t)) return { say: 'えいっ！', face: 3, do: 'jump' };
+          if (/(手を?振|手ふ|バイバイ|ばいばい|またね|じゃあね|おやすみ)/.test(t)) return { say: /おやすみ/.test(t) ? 'おやすみ、またね。' : 'またね！', face: 2, do: 'wave' };
+          if (/(おはよ|こんにち|こんばん|やあ|やっほ|ハロー|はじめまして|よろしく|ただいま)/.test(t)) { var h = new Date().getHours(); return { say: (/ただいま/.test(t) ? 'おかえり！' : h < 5 ? 'こんな時間まで起きてるの？' : h < 11 ? 'おはよう！' : h < 18 ? 'こんにちは！' : 'こんばんは！'), face: 2, do: 'wave' }; }
+          if (/(何時|なんじ|時間)/.test(t)) { var n = new Date(); return { say: 'いま ' + n.getHours() + '時' + ('0' + n.getMinutes()).slice(-2) + '分だよ。', face: 1 }; }
+          if (/(ここ(は|って)|今どこ|いまどこ)/.test(t)) return { say: 'ここは' + where(S.x, S.y, S.z) + 'のあたりだよ。', face: 1 };
+          if (/(名前|なまえ|だれ|誰)/.test(t)) return { say: '「' + C.name + '」だよ。', face: 2, do: 'nod' };
+          if (/(ありがと|サンキュ|助か)/.test(t)) return { say: pick(['どういたしまして。', 'えへへ、いつでも言ってね。']), face: 5, do: 'nod' };
+          if (/(かわいい|可愛い|好き|すき|きれい|綺麗|えらい)/.test(t)) return { say: pick(['えっ…ありがとう。', 'て、照れるなあ。']), face: 5 };
+          if (/(ごめん|すまん)/.test(t)) return { say: '気にしないで。', face: 1, do: 'nod' };
+          if (p) return { say: p[0] + 'がどうしたの？ 「' + p[0] + 'に案内して」って言ってくれたら、連れていくよ。', face: 6 };
+          return { say: 'ごめんね、まだむずかしい話はできないんだ。「ついてきて」「座って」「本読んで」「美術館に案内して」みたいに言ってくれると動けるよ。', face: 7, do: 'shake' };
+        }
+        // ---- 動く ----
+        function speak(t, f) { if (t) { bub = String(t).slice(0, 160); bubT = performance.now() + 2600 + bub.length * 110; talkT = performance.now() + Math.min(7000, 400 + bub.length * 120); say(C.name, bub, false); } if (f !== undefined) { faceK = f | 0; faceT = performance.now() + 4500 + (t ? t.length * 60 : 0); } }
+        function act(a) {   // a = { say, face, do, to }
+          if (!a) return; speak(a.say, a.face); var p = a.to && (PL.filter(function (x) { return x[0] === a.to; })[0] || findPlace(a.to)); lead = '';
+          switch (a.do) {
+            case 'follow': Q.push([3]); break; case 'wait': Q.push([4]); break; case 'come': Q.push([5]); break; case 'sit': Q.push([8]); break; case 'read': Q.push([9, 0]); break; case 'readsit': Q.push([9, 1]); break; case 'free': Q.push([10]); break; case 'stand': Q.push([12]); break; case 'crouch': Q.push([13]); break;
+            case 'goto': case 'lead': if (p) { lead = p[0]; Q.push([a.do === 'lead' ? 7 : 6, p[2], p[3], p[4]]); } break;
+            case 'wave': Q.push([11, 1, 2.4]); break; case 'nod': Q.push([11, 2, 1.2]); break; case 'shake': Q.push([11, 3, 1.3]); break; case 'jump': Q.push([11, 4, .75]); break;
+          }
+        }
+        var api = {
+          brain: function (t, ctx) { return Promise.resolve(rules(t)); }, rules: rules, act: act, places: PL.map(function (p) { return p[0]; }),
+          take: function (p) { var c = Q.shift(); if (!c) return 0; var F = Module.HEAPF32, b = p >> 2; for (var i = 1; i < 8; i++) F[b + i - 1] = c[i] || 0; return c[0]; },
+          face: function () { var n = performance.now(), k = n < faceT ? faceK : S.sit || S.read ? 0 : S.d < 3 ? 1 : 0; return ((S.mask >> k) & 1 ? k : 0) + (n < talkT ? 16 : 0); },
+          state: function (p) { var F = Module.HEAPF32, b = p >> 2; S.x = F[b + 1]; S.y = F[b + 2]; S.z = F[b + 3]; S.mode = F[b + 4]; S.d = F[b + 5]; S.sit = F[b + 6]; S.read = F[b + 7]; S.walk = F[b + 8]; S.mask = F[b + 9] | 0; },
+          event: function (e) {
+            if (e === 1 && lead) { speak(pick([lead + 'に着いたよ。', '着いた、ここが' + lead + '。']), 2); lead = ''; } else if (e === 2) { speak('ごめん、そこへは行けないみたい。', 7); lead = ''; } else if (e === 4) speak('空いてる席が見つからないな。', 7); else if (e === 5 && S.mode === 6) speak(pick(['これにしようかな。', 'おもしろそうなの、見つけた。']), 1); else if (e === 6) speak('このへんに本棚がないみたい。', 7); else if (e === 7) speak(pick(['こっちだよー。', 'ゆっくりでいいよ、待ってるね。']), 1); else if (e === 8) speak(pick(['おまたせ！', '追いついた。']), 2);
+          },
+          label: function (x, y, v) {
+            if (!el) { el = document.createElement('div'); el.className = 'plabel'; $('labels').appendChild(el); } if (!v || !S.on) { el.style.display = 'none'; return; } var c = Module.canvas.getBoundingClientRect(), n = performance.now(), h = (n < bubT ? '<i class="budB">' + esc(bub) + '</i>' : '') + esc(C.name);
+            el.style.display = 'block'; if (el._h !== h) { el.innerHTML = h; el._h = h; el._w = el.offsetWidth / 2 + 8; } el.style.left = Math.max(el._w, Math.min(c.width - el._w, x * c.width)) + c.left + 'px'; el.style.top = Math.max(110, c.top + y * c.height) + 'px';
+          },
+          tell: tell, _t: function () { return { S: S, C: C, q: Q.length, bub: bub }; }
+        };
+        function say(n, t, mine) { log.push([n, t, mine]); if (log.length > 30) log.shift(); draw(); }
+        function tell(t) {
+          t = String(t || '').trim().slice(0, 120); if (!t || !S.on || busy) return; say('あなた', t, true); if (Module.face) Module.face.talk(t); busy = 1; draw();
+          var ctx = { name: C.name, place: where(S.x, S.y, S.z), distance: +S.d.toFixed(1), sitting: !!S.sit, reading: !!S.read, log: log.slice(-12), places: api.places };
+          Promise.resolve(api.brain(t, ctx)).catch(function () { return rules(t); }).then(function (a) { setTimeout(function () { busy = 0; act(a); draw(); }, 350); });
+        }
+        // ---- 画面 ----
+        var bar = $('budBar'), set = $('budSet'), inp = $('budIn');
+        function draw() { var L = $('budLog'); L.textContent = ''; log.slice(-4).forEach(function (x) { var d = document.createElement('div'); d.className = x[2] ? 'me' : ''; d.textContent = x[1]; L.appendChild(d); }); if (busy) { var w = document.createElement('div'); w.textContent = '…'; L.appendChild(w); } $('budNm').textContent = C.name; }
+        function show(v) { open = v; bar.classList.toggle('show', v); document.body.classList.toggle('budOn', v); $('budBtn').setAttribute('aria-pressed', v); if (v) { draw(); if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); if (!isTouch) setTimeout(function () { inp.focus(); }, 50); } else { inp.blur(); if (!isTouch && Module.canvas.requestPointerLock) try { var p = Module.canvas.requestPointerLock(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } }
+        function setup(v) { set.classList.toggle('show', v); if (v) { show0(); $('budName').value = C.name === 'キャラ' ? '' : C.name; list(); } else home(); }
+        function show0() { open = false; bar.classList.remove('show'); document.body.classList.remove('budOn'); $('budBtn').setAttribute('aria-pressed', false); if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); }
+        var pk = $('mmdPick'), pkHome = pk.parentNode, pkNext = pk.nextSibling; function home() { if (pk.parentNode !== pkHome) pkHome.insertBefore(pk, pkNext); }
+        function list() {
+          var B = $('budList'), M = Module.mmd, L = M.list ? M.list() : []; B.textContent = ''; $('budPk').appendChild(pk);
+          [{ id: '', title: 'いつもの箱の人（モデルなし）' }].concat(L).forEach(function (m) { var b = document.createElement('button'); b.className = 'sub' + (m.id === C.id ? ' on' : ''); b.textContent = (m.id === C.id ? '✓ ' : '') + m.title; b.setAttribute('aria-pressed', m.id === C.id); b.onclick = function () { C.id = m.id; save(); list(); if (S.on) summon(); }; B.appendChild(b); });
+          $('budNote').textContent = M.note || ''; $('budGo').textContent = S.on ? '話しかける' : 'ここに呼ぶ'; $('budBye').style.display = S.on ? '' : 'none';
+        }
+        function summon(quiet) {
+          var M = Module.mmd, id = C.id; function go(h) { var was = S.on; S.on = true; C.on = true; save(); Q.push([1, h]); if (!was && !quiet) setTimeout(function () { speak('こんにちは。よろしくね！', 2); }, 500); $('budSt').textContent = ''; list(); }
+          if (!id) { go(0); return; } $('budSt').textContent = 'モデルを読み込んでいます…（数秒かかります）'; M.load(id, function (h, msg) { if (C.id !== id) return; if (!h) { $('budSt').textContent = '読み込めませんでした：' + (msg || ''); toast('キャラのモデルを読み込めませんでした'); if (!S.on) go(0); return; } go(h); });
+        }
+        $('budBtn').onclick = function (e) { e.stopPropagation(); if (S.on) show(!open); else setup(true); };
+        $('budGo').onclick = function () { C.name = ($('budName').value || '').trim().slice(0, 12) || 'キャラ'; save(); if (S.on) { setup(false); show(true); } else { summon(); setup(false); setTimeout(function () { show(true); }, 300); } };
+        $('budBye').onclick = function () { S.on = false; C.on = false; save(); Q.push([2]); setup(false); toast(C.name + ' は帰りました'); };
+        $('budAdd').onclick = function () { $('mmdAdd').click(); }; $('budSx').onclick = function () { if (S.on) { C.name = ($('budName').value || '').trim().slice(0, 12) || C.name; save(); } setup(false); }; $('budCog').onclick = function () { setup(true); }; $('budX').onclick = function () { show(false); };
+        $('budForm').onsubmit = function (e) { e.preventDefault(); var t = inp.value; inp.value = ''; tell(t); };
+        [].forEach.call(document.querySelectorAll('#budChips button'), function (b) { b.onclick = function () { tell(b.dataset.s || b.textContent); }; });
+        ['touchstart', 'mousedown', 'pointerdown', 'wheel'].forEach(function (t) { [bar, set, $('budBtn')].forEach(function (q) { q.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); }); });
+        window.addEventListener('keydown', function (e) { var a = document.activeElement, ty = a && /INPUT|TEXTAREA|IFRAME/.test(a.tagName); if (e.key === 'Escape' && (open || set.classList.contains('show')) && !e.isComposing) { if (open) show(false); else setup(false); return; } if (e.key !== 'n' && e.key !== 'N' || ty || e.ctrlKey || e.metaKey || document.body.classList.contains('pcUse') || document.body.classList.contains('reading') || document.body.classList.contains('piano')) return; e.preventDefault(); $('budBtn').click(); }, true);
+        api.refresh = function () { if (set.classList.contains('show')) list(); };
+        api.ui = function (v) { $('budBtn').classList.toggle('show', v); if (!v && open) show0(); };
+        api.restore = function (safe) { if (!C.on || safe) return; var n = 0; (function w() { if (!Module.calledRun || (Module.mmd.isBusy && Module.mmd.isBusy() && n++ < 60)) { setTimeout(w, 500); return; } setTimeout(function () { summon(true); }, 800); })(); };
+        api.gone = function (id) { if (C.id === id) { C.id = ''; save(); } };
+        return api;
       })();
 
       // ---- 全画面 ----
