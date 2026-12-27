@@ -583,7 +583,7 @@
   <input type="file" id="pdfIn" accept="application/pdf,.pdf" style="display:none">
   <div id="pdfBox" role="dialog" aria-label="PDFで講義"><div><h3>PDFを読んでもらう</h3><label for="pdfNm">資料の名前</label><input id="pdfNm" maxlength="40"><label>使うページ</label><div class="rw" style="margin-top:0;align-items:center"><input id="pdfA" type="number" min="1" inputmode="numeric" aria-label="はじめのページ"><span>〜</span><input id="pdfZ" type="number" min="1" inputmode="numeric" aria-label="おわりのページ"></div><div id="pdfMsg" aria-live="polite"></div><div class="rw"><button id="pdfGo">覚えて、講義する</button><button id="pdfLn" class="sub">覚えるだけ</button></div><button class="sub" id="pdfNo" style="width:100%;margin-top:8px">やめる</button><small>選んだページは Google（Gemini）に送られ、無料枠ではサービスの改善に使われたり、人が読んだりすることがあります。講義では、同じ部屋の人にも見えます。あとで質問すると、関係するページの文字も送られます。覚えた内容は、この端末の中に残ります。人に見せられない資料や、配ってはいけない資料は使わないでください。</small></div></div>
   <div id="budBar" role="dialog" aria-label="キャラと話す"><div id="budHd"><span id="budNm"></span><button class="q" id="budCog">設定</button><button class="q" id="budX">閉じる</button></div><div id="budLog" aria-live="polite"></div><div id="budChips"><button class="q">ついてきて</button><button class="q">ここで待ってて</button><button class="q" data-s="隣に座って">座って</button><button class="q">本読んで</button><button class="q">こっち来て</button><button class="q">自由にしてて</button><button class="q">本を探して</button><button class="q">ゲームしよう</button><button class="q">講義して</button><button class="q" id="budPdf">PDFを渡す</button><button class="q">美術館に案内して</button></div><form id="budForm"><input id="budIn" maxlength="120" placeholder="話しかける" enterkeyhint="send" autocomplete="off"><button>送る</button></form></div>
-  <div id="budSet" role="dialog" aria-label="キャラの設定"><div><h3>いっしょに過ごすキャラ</h3><label for="budName">名前</label><input id="budName" maxlength="12" placeholder="キャラ"><label>姿</label><div id="budList"></div><div id="budPk"></div><div id="budNote"></div><button class="sub" id="budAdd" style="width:100%">モデル（zip）を追加</button><div id="budSt"></div><label for="budPer">性格・話し方（AIのとき）</label><textarea id="budPer" maxlength="400" rows="2" placeholder="例：元気でちょっと天然。語尾は「〜だよ」"></textarea><div style="display:flex;align-items:center;gap:8px;margin-top:10px"><span id="knT" style="flex:1;font-size:13px"></span><button class="sub" id="knX" style="flex:none">忘れる</button></div><label for="budPass">AIの合言葉</label><div class="rw" style="margin-top:0"><input id="budPass" type="text" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="自分で決めた合言葉"><button class="sub" id="budTry" style="flex:none">つなぐ</button></div><label for="mkIn">または、自分のGeminiキー</label><div id="mkOff"><div class="rw" style="margin-top:0"><input id="mkIn" type="password" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="キーを貼る（合言葉はいりません）"><button class="sub" id="mkGo" style="flex:none">つなぐ</button></div><small>自分の無料枠で話せます。<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:#ffd98a">ここでキーを作る</a>（18歳以上・支払い設定はしない）。キーはこの端末の中だけに保存し、Google 以外には送りません。みんなで使うパソコンでは入れないでください。</small></div><div id="mkOn" style="display:none;align-items:center;gap:8px"><span id="mkT" style="flex:1;font-size:13px"></span><button class="sub" id="mkX" style="flex:none">消す</button></div><div id="budAi" aria-live="polite"></div><small>AIにつなぐと、話した内容と性格の文が Google（Gemini）に送られます。無料枠では、サービスの改善に使われたり、人が読んだりすることがあります。本名や住所など、大事なことは書かないでください。</small><div class="rw"><button id="budGo">ここに呼ぶ</button><button class="sub" id="budBye">帰ってもらう</button><button class="sub" id="budSx">閉じる</button></div><label style="display:flex;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="budSh" style="width:20px;height:20px"> ほかの人にも見せる（キャラの言葉も見えます）</label><small>自分が打った言葉は、ほかの人には出ません。モデルのファイルはどこにも送らないので、相手が同じモデルを登録していないときは、箱の人の姿で見えます。</small></div></div>
+  <div id="budSet" role="dialog" aria-label="キャラの設定"><div><h3>いっしょに過ごすキャラ</h3><label for="budName">名前</label><input id="budName" maxlength="12" placeholder="キャラ"><label>姿</label><div id="budList"></div><div id="budPk"></div><div id="budNote"></div><button class="sub" id="budAdd" style="width:100%">モデル（zip）を追加</button><div id="budSt"></div><label for="budPer">性格・話し方（AIのとき）</label><textarea id="budPer" maxlength="400" rows="2" placeholder="例：元気でちょっと天然。語尾は「〜だよ」"></textarea><div style="display:flex;align-items:center;gap:8px;margin-top:10px"><span id="knT" style="flex:1;font-size:13px"></span><button class="sub" id="knX" style="flex:none">忘れる</button></div><label>声</label><div id="vc"><div id="vcHas" style="display:none"><label class="ck"><input type="checkbox" id="vcOn"> 声を出す　<b id="vcNm"></b></label><div class="rw" style="margin-top:6px;align-items:center"><span style="flex:none">速さ</span><input type="range" id="vcSp" min="0.7" max="1.5" step="0.05" aria-label="話す速さ" style="flex:1;min-width:0"><button class="sub" id="vcTry" style="flex:none">ためす</button><button class="sub" id="vcDel" style="flex:none">消す</button></div><small id="vcCr"></small></div><button class="sub" id="vcPick" style="width:100%;margin-top:6px">声のファイルを選ぶ</button><input type="file" id="vcF" multiple style="display:none"><div id="vcSt" aria-live="polite" style="font-size:13px;margin-top:5px"></div><small>声はこの端末の中で作ります。通信もAIの無料枠も使いません。はじめて使うときだけ、約24MBの部品を読み込みます。</small></div><label for="budPass">AIの合言葉</label><div class="rw" style="margin-top:0"><input id="budPass" type="text" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="自分で決めた合言葉"><button class="sub" id="budTry" style="flex:none">つなぐ</button></div><label for="mkIn">または、自分のGeminiキー</label><div id="mkOff"><div class="rw" style="margin-top:0"><input id="mkIn" type="password" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="キーを貼る（合言葉はいりません）"><button class="sub" id="mkGo" style="flex:none">つなぐ</button></div><small>自分の無料枠で話せます。<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:#ffd98a">ここでキーを作る</a>（18歳以上・支払い設定はしない）。キーはこの端末の中だけに保存し、Google 以外には送りません。みんなで使うパソコンでは入れないでください。</small></div><div id="mkOn" style="display:none;align-items:center;gap:8px"><span id="mkT" style="flex:1;font-size:13px"></span><button class="sub" id="mkX" style="flex:none">消す</button></div><div id="budAi" aria-live="polite"></div><small>AIにつなぐと、話した内容と性格の文が Google（Gemini）に送られます。無料枠では、サービスの改善に使われたり、人が読んだりすることがあります。本名や住所など、大事なことは書かないでください。</small><div class="rw"><button id="budGo">ここに呼ぶ</button><button class="sub" id="budBye">帰ってもらう</button><button class="sub" id="budSx">閉じる</button></div><label style="display:flex;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="budSh" style="width:20px;height:20px"> ほかの人にも見せる（キャラの言葉も見えます）</label><small>自分が打った言葉は、ほかの人には出ません。モデルのファイルはどこにも送らないので、相手が同じモデルを登録していないときは、箱の人の姿で見えます。</small></div></div>
   <button id="faceBtn" aria-label="表情をえらぶ" aria-pressed="false">😊 表情</button>
   <div id="facePan" role="dialog" aria-label="表情"></div>
   <button id="phBtn" aria-label="スマホを出す・しまう" aria-pressed="false">📱 スマホ</button>
@@ -6041,6 +6041,79 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       })();
 
       // ---- いっしょに過ごすキャラ：話しかけると返事をして、その通りに動く。頭脳（brain）はあとで AI に差し替えられる ----
+      // ---- キャラの声：この端末の中で作って鳴らす。声のファイルは、この端末にだけ保存する ----
+      Module.voice = (function () {
+        var W = null, st0 = '', on = false, spd = 1, info = null, ready = false, pend = {}, seq = 0, cur = null, cache = new Map(), G = null, node = null, loading = false, err = '';
+        try { on = localStorage.getItem('voice_on') === '1'; spd = Math.max(0.7, Math.min(1.5, +localStorage.getItem('voice_spd') || 1)); } catch (e) {}
+        function db(f) { return new Promise(function (ok, no) { var q = indexedDB.open('library-voice', 1); q.onupgradeneeded = function () { q.result.createObjectStore('f'); }; q.onerror = function () { no(q.error); }; q.onsuccess = function () { var d = q.result, t = d.transaction('f', 'readwrite'), r = f(t.objectStore('f')); t.oncomplete = function () { d.close(); ok(r && r.result); }; t.onerror = t.onabort = function () { d.close(); no(t.error); }; }; }); }
+        // ---- 文字を、声に出す形に直す（式や記号の読み） ----
+        var AB = { a: 'エー', b: 'ビー', c: 'シー', d: 'ディー', e: 'イー', f: 'エフ', g: 'ジー', h: 'エイチ', i: 'アイ', j: 'ジェー', k: 'ケー', l: 'エル', m: 'エム', n: 'エヌ', o: 'オー', p: 'ピー', q: 'キュー', r: 'アール', s: 'エス', t: 'ティー', u: 'ユー', v: 'ブイ', w: 'ダブリュー', x: 'エックス', y: 'ワイ', z: 'ゼット' };
+        var FN = { sin: 'サイン', cos: 'コサイン', tan: 'タンジェント', log: 'ログ', ln: 'ログ', lim: 'リミット', exp: 'エクスポネンシャル', dx: 'ディーエックス', dy: 'ディーワイ', dt: 'ディーティー', pdf: 'ピーディーエフ', ai: 'エーアイ', cpu: 'シーピーユー', ok: 'オーケー' };
+        var SY = [[/[′’']/g, 'ダッシュ'], [/²/g, 'の二乗'], [/³/g, 'の三乗'], [/⁴/g, 'の四乗'], [/ⁿ/g, 'のエヌ乗'], [/\^\(?(-?[0-9a-z]+)\)?/gi, 'の$1乗'], [/≦|≤/g, '、小なりイコール、'], [/≧|≥/g, '、大なりイコール、'], [/≠/g, 'ノットイコール'], [/≒|≈/g, 'ニアリーイコール'], [/[=＝]/g, 'イコール'], [/[+＋]/g, 'プラス'], [/[−－]|-(?=\s*[0-9a-z(])/gi, 'マイナス'], [/[×✕*]/g, 'かける'], [/÷/g, 'わる'], [/√/g, 'ルート'], [/π/g, 'パイ'], [/∫/g, 'インテグラル'], [/[Σ∑]/g, 'シグマ'], [/[∞]/g, '無限大'], [/θ/g, 'シータ'], [/α/g, 'アルファ'], [/β/g, 'ベータ'], [/[ΔΔ]/g, 'デルタ'], [/λ/g, 'ラムダ'], [/μ/g, 'ミュー'], [/ω/g, 'オメガ'], [/[→⇒]/g, '、'], [/%|％/g, 'パーセント'], [/℃/g, '度']];
+        function yomi(t) {
+          t = String(t).replace(/https?:\S+/g, '').replace(/([0-9a-zπθ]+(?:[²³])?)\s*\/\s*([0-9a-zπθ]+(?:[²³])?)/gi, '$2ぶんの$1'); SY.forEach(function (x) { t = t.replace(x[0], x[1]); });
+          t = t.normalize('NFKC').replace(/[A-Za-z]+/g, function (w) { var k = w.toLowerCase(); if (FN[k]) return FN[k]; if (w.length <= 3 || w === w.toUpperCase() && w.length <= 5) return k.split('').map(function (c) { return AB[c]; }).join(''); return w; });
+          return t.replace(/[「」『』【】〈〉《》\[\](){}"“”]/g, ' ').replace(/[〜～]/g, 'ー').replace(/…+|・・+/g, '、').replace(/\p{Extended_Pictographic}|[\uFE0F♪☆★♡♥]/gu, '').replace(/\s+/g, ' ').trim();
+        }
+        function split(t) { var L = [], b = ''; (String(t).match(/[^。！？!?、\n]+[。！？!?、\n]*/g) || []).forEach(function (x) { if (b && (/[。！？!?\n]\s*$/.test(b) && b.length > 6 || b.length + x.length > 58)) { L.push(b); b = ''; } b += x; }); if (b) L.push(b); return L.map(yomi).filter(function (x) { return /[ぁ-んァ-ヶ一-龠々0-9a-z]/i.test(x); }); }
+        // ---- 声を作る係 ----
+        function note(t) { st0 = t; var e = $('vcSt'); if (e) e.textContent = t; }
+        function start() {
+          if (ready || loading || !on) return; loading = true; err = ''; note('声の準備をしています…');
+          db(function (s) { return s.get('v'); }).then(function (v) {
+            if (!v) { loading = false; info = null; ui(); return; } info = v.info; if (!on) { loading = false; return; }
+            if (!W) { W = new Worker('voice-worker.js', { type: 'module' }); W.onerror = function () { bad('声の部品（voice-worker.js）を読み込めませんでした'); }; W.onmessage = got; }
+            W.postMessage({ k: 'init', cfg: v.cfg, model: v.model, g2p: new URL('voice-ja.bin', location.href).href, ort: new URL('voice-ort.bin', location.href).href, len: len() }, [v.model]);
+          }).catch(function () { bad('保存した声を開けませんでした。もう一度ファイルを選んでください'); });
+        }
+        function bad(t) { loading = false; ready = false; err = t; if (W) { W.terminate(); W = null; } note('⚠ ' + t); }
+        function kill() { halt(); if (W) { W.terminate(); W = null; } ready = loading = false; pend = {}; cache.clear(); }
+        function len() { return (info && info.len || 1) / spd; }
+        function got(e) {
+          var m = e.data; if (m.k === 'pr') { note((m.s === 'ja' ? '読み方の辞書' : '声を作る部品') + 'を読み込んでいます… ' + Math.round(m.v * 100) + '%'); return; }
+          if (m.k === 'ok') { loading = false; ready = true; note('✓ 声が使えます'); ui(); return; }
+          if (m.k === 'err' && m.init) { bad(/memory|Out of/i.test(m.e) ? 'メモリが足りず、この端末では声を使えないようです' : /file 404/.test(m.e) ? '声の部品（voice-ja.bin・voice-ort.bin）がまだ置かれていません' : 'この声のファイルは使えないようです'); console.warn('voice', m.e); return; }
+          var p = pend[m.id]; delete pend[m.id]; if (!p) return; if (m.k === 'pcm') { cache.set(p.key, m); while (cache.size > 14) cache.delete(cache.keys().next().value); p.ok(m); } else p.ok(null);
+        }
+        function make(t) { var key = len().toFixed(2) + t, c = cache.get(key); if (c) { if (c.then) return c; return Promise.resolve(c); } var id = ++seq, P = new Promise(function (ok) { pend[id] = { ok: ok, key: key }; W.postMessage({ k: 'say', id: id, t: t, len: len() }); }); cache.set(key, P); P.then(function (m) { if (!m) cache.delete(key); }); return P; }
+        // ---- 鳴らす ----
+        function ac() { var c = Module._ac; if (!c || c.state === 'closed') { var A = window.AudioContext || window.webkitAudioContext; if (!A) return null; c = Module._acV = Module._acV && Module._acV.state !== 'closed' ? Module._acV : new A(); } if (c.state !== 'running' && c.resume) c.resume().catch(function () {}); return c; }
+        function halt() { if (cur) { cur.dead = true; cur = null; } if (node) { try { G.gain.setTargetAtTime(0, G.context.currentTime, 0.02); node.stop(G.context.currentTime + 0.1); } catch (e) {} node = null; } }
+        function say(t, o) {   // 声で話せるときだけ true。話しはじめに o.start(秒)、終わりに o.end()
+          o = o || {}; halt(); if (!on || !ready || !W) return false; var L = split(t); if (!L.length) return false; var me = cur = { dead: false }, i = 0;
+          function next() {
+            if (me.dead) return; if (i >= L.length) { cur = null; if (o.end) o.end(); return; } var k = i++, p = make(L[k]); if (L[k + 1]) p.then(function () { if (!me.dead) make(L[k + 1]); });
+            p.then(function (m) {
+              if (me.dead) return; var c = ac(); if (!m || !c || m.a.length < 200) { next(); return; } if (c.state !== 'running') { var w = 0, tm = setInterval(function () { if (me.dead) { clearInterval(tm); return; } if (c.state === 'running') { clearInterval(tm); play(m, c); } else if (++w > 15) { clearInterval(tm); cur = null; if (o.end) o.end(); } }, 100); return; } play(m, c);
+            });
+          }
+          function play(m, c) {
+            try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {}
+            var b = c.createBuffer(1, m.a.length, m.sr); b.getChannelData(0).set(m.a); var s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = 0.9; s.connect(g); g.connect(c.destination); node = s; G = g; if (o.start) o.start(b.duration); s.onended = function () { if (me.dead) return; setTimeout(next, i < L.length ? 90 : 0); }; s.start();
+          }
+          next(); return true;
+        }
+        function pre(t) { if (!on || !ready || !W) return; var L = split(t); if (L[0]) make(L[0]); }
+        // ---- 設定 ----
+        function pick(files) {
+          var F = [].slice.call(files || []), one = F.filter(function (f) { return /\.voice$/i.test(f.name); })[0], nx = F.filter(function (f) { return /\.onnx$/i.test(f.name); })[0], js = F.filter(function (f) { return /\.json$/i.test(f.name); })[0]; if (!F.length) return;
+          if (!one && !(nx && js)) { note('「.voice」のファイル1つか、「.onnx」と「.json」の2つを一緒に選んでください'); return; } if ((one || nx).size > 160e6) { note('大きすぎます（160MBまで）'); return; } note('声を確かめています…');
+          (one ? one.arrayBuffer().then(function (b) { var v = new DataView(b), m = String.fromCharCode.apply(0, new Uint8Array(b, 0, 4)), n = v.getUint32(4, true); if (m !== 'LBV1' || n > b.byteLength - 8) throw new Error('x'); return [new TextDecoder().decode(new Uint8Array(b, 8, n)), b.slice(8 + n)]; }) : Promise.all([js.text(), nx.arrayBuffer()])).then(function (r) {
+            var c = JSON.parse(r[0]); if (!c.phoneme_id_map || !c.audio || r[1].byteLength < 1e5) throw new Error('x'); var L = c.library || {}, inf = { name: String(L.name || (one || nx).name.replace(/\.\w+$/, '')).slice(0, 40), credit: String(L.credit || '').slice(0, 300), len: L.length_scale > 0.4 && L.length_scale < 2.5 ? +L.length_scale : /tsukuyomi/i.test((one || nx).name) ? 1.5 : 1 };
+            return db(function (s) { return s.put({ info: inf, cfg: r[0], model: r[1] }, 'v'); }).then(function () { kill(); info = inf; set(true); });
+          }).catch(function (e) { note(e && /quota/i.test(e.name + e.message) ? 'この端末の空きが足りず、保存できませんでした' : 'この声のファイルは読めませんでした'); });
+        }
+        function set(v) { on = v; try { localStorage.setItem('voice_on', v ? '1' : '0'); } catch (e) {} if (v) start(); else { kill(); note(''); } ui(); }
+        function ui() { $('vcOn').checked = on; $('vcSp').value = spd; $('vcHas').style.display = info ? '' : 'none'; $('vcNm').textContent = info ? info.name : ''; $('vcCr').textContent = info ? info.credit : ''; $('vcPick').textContent = info ? '声を入れかえる' : '声のファイルを選ぶ'; $('vcSt').textContent = st0; }
+        $('vcPick').onclick = function () { $('vcF').click(); }; $('vcF').onchange = function () { pick(this.files); this.value = ''; };
+        $('vcOn').onchange = function () { var v = this.checked; if (v && !info) { this.checked = false; note('先に、声のファイルを選んでください'); return; } set(v); };
+        $('vcSp').onchange = function () { spd = +this.value; cache.clear(); try { localStorage.setItem('voice_spd', spd); } catch (e) {} };
+        $('vcTry').onclick = function () { ac(); if (!on) { note('「声を出す」をオンにしてください'); return; } if (!ready) { if (!loading) { err = ''; start(); } return; } say('こんにちは。今日も図書館で、ゆっくり過ごそうね。'); };
+        $('vcDel').onclick = function () { db(function (s) { return s.delete('v'); }).then(function () { info = null; set(false); note('この端末から声を消しました'); ui(); }); };
+        db(function (s) { return s.get('v'); }).then(function (v) { if (v) { info = v.info; ui(); } else ui(); }).catch(ui);
+        return { say: say, pre: pre, stop: halt, start: function () { if (info || !st0) start(); }, busy: function () { return !!cur; }, _t: function () { return { on: on, ready: ready, info: info, st: st0, cur: !!cur, cache: cache.size }; }, _yomi: yomi, _split: split };
+      })();
+
       Module.buddy = (function () {
         var Q = [], S = { on: false, x: 0, y: 0, z: 0, mode: 0, d: 0, sit: 0, read: 0, walk: 0, mask: 0 }, C = { name: 'キャラ', id: '', on: false, pass: '', per: '', sh: true }, bub = '', bubT = 0, faceK = 0, faceT = 0, talkT = 0, open = false, el = null, todo = null, log = [], lead = '', busy = 0, wantT = 0, after = '', aiOk = 0, aiBad = '', aiWait = 0;
         try { var c0 = JSON.parse(localStorage.getItem('buddy') || 'null'); if (c0) { C.name = String(c0.name || 'キャラ').slice(0, 12); C.id = String(c0.id || ''); C.on = !!c0.on; C.sh = c0.sh !== false; C.pass = String(c0.pass || '').slice(0, 100); C.per = String(c0.per || '').slice(0, 400); } } catch (e) {}
@@ -6148,12 +6221,12 @@ ${String(p?.text??"").slice(0,3e3)}`});if(typeof p?.img==="string"&&/^[A-Za-z0-9
           var o = L, P = laim(s, k), n = performance.now(), sd; if (!o) return; o.pd = null; if (P) { sd = (P[0][0] + P[P.length - 1][0]) / 2 > 0.56 ? 1 : 0; if (sd !== o.sd && (k === 0 || n - o.wt > 12000) && lwalk(sd)) { o.pd = [1, P]; return; } if (o.mv) { o.pd = [1, P]; return; } lpose(1, P); return; }
           if (o.mv) return; if (s.img && k === 0) lpose(5, [[0.5, 0.45]]); else if (k % 3 !== 2) lpose(2); else { lpose(0); Q.push([11, 2, 1.2]); }
         }
-        function lstop(quiet) { if (!L) return; var o = L; L = null; lposeOff(); lctl(); sub(''); if (!quiet) { speak(o.i >= 0 ? 'じゃあ、講義はここまでにするね。' : 'わかった、やめておくね。', 1); Q.push([back ? 3 : 4]); back = 0; } }
+        function lstop(quiet) { if (!L) return; Module.voice.stop(); var o = L; L = null; lposeOff(); lctl(); sub(''); if (!quiet) { speak(o.i >= 0 ? 'じゃあ、講義はここまでにするね。' : 'わかった、やめておくね。', 1); Q.push([back ? 3 : 4]); back = 0; } }
         function lsent(a) { return (String(a).match(/[^。！？!?]+[。！？!?]*/g) || []).map(function (x) { return x.trim(); }).filter(Boolean); }
-        function lsay(t, f) { speak(t, f); sub(C.name + '：' + t); L.t = performance.now() + 1100 + t.length * 135; heard = performance.now(); }
+        function lsay(t, f) { var o = L, u = speak(t, f, function () { if (L === o) o.t = performance.now() + 380; }); sub(C.name + '：' + t); L.t = performance.now() + (u ? 9000 + t.length * 400 : 1100 + t.length * 135); heard = performance.now(); }
         function lshow(i) { var o = L; if (!o || !o.data || i < 0 || i >= o.data.s.length) return; o.i = i; o.k = 0; o.q = []; o.st = 'play'; o.t = performance.now() + 700; if (!o.pid[i] || !Module.lec.show(o.pid[i])) o.pid[i] = Module.lec.slide(paper(o.data, i), i ? o.pid[i - 1] : null, !i); if (!o.mv && i) lpose(5, [[0.5, 0.3]]); lctl(); }
         function lnext() { if (!L || !L.data) return; if (L.i + 1 < L.data.s.length) lshow(L.i + 1); else { var t = L.data.title; L = null; lpose(4); PZ = null; setTimeout(function () { if (!L) lposeOff(); }, 2300); lctl(); speak('これで「' + t + '」の講義はおしまい。おつかれさま！ スライドはスクリーンに残しておくね。', 2); sub(C.name + '：おつかれさま！'); setTimeout(function () { if (!L) Q.push([11, 1, 2.4]); }, 2500); if (back) { back = 0; setTimeout(function () { Q.push([3]); }, 4000); } } }
-        function lpause(v) { if (!L || !L.data) return; L.st = v ? 'pause' : 'play'; L.t = performance.now() + 300; if (v) { sub(''); lpose(0); } lctl(); }
+        function lpause(v) { if (!L || !L.data) return; L.st = v ? 'pause' : 'play'; L.t = performance.now() + 300; if (v) { Module.voice.stop(); sub(''); lpose(0); } lctl(); }
         function lcmd(t) {   // 講義中の言葉。使ったら true
           if (!L) return false; if (/^(もう)?(やめ|終わ|おわ|おしまい|ストップして終)/.test(t) || /講義.*(やめ|終わ)/.test(t)) { lstop(); return true; } if (!L.data) return false;
           if (/^(次|つぎ|進んで|すすんで)/.test(t)) { lnext(); return true; } if (/^(前|まえ|戻)/.test(t)) { lshow(Math.max(0, L.i - 1)); return true; } if (/(もう一回|もう一度|もっかい|最初から話)/.test(t) && t.length < 14) { lshow(Math.max(0, L.i)); return true; }
@@ -6167,7 +6240,7 @@ ${String(p?.text??"").slice(0,3e3)}`});if(typeof p?.img==="string"&&/^[A-Za-z0-9
           if (o.st === 'prep') { if (o.at && !o.data && !o.said) { o.said = 1; speak('いま中身を考えてるから、席に座って待っててね。', 1); } if (o.data && o.at && Module.lec.inRoom()) { lpose(4); lshow(0); lsay('それじゃあ、「' + o.data.title + '」の講義をはじめるよ。', 2); o.t = Math.max(o.t, n + 2600); } else if (n - o.t0 > 600000) lstop(); return; }
           if (o.st === 'pause' || o.st === 'wait' || n < o.t) return;
           if (o.q.length) { if (!o.mv) lpose(2); lsay(o.q.shift(), 1); if (!o.q.length && o.st === 'ask') { o.st = 'back'; } return; } if (o.st === 'back') { o.st = 'play'; lsay('じゃあ、続けるね。', 1); return; }
-          var s = o.data.s[o.i]; if (o.k < s.talk.length) { lgest(s, o.k); lsay(s.talk[o.k++], o.k === 1 ? 1 : 0); if (o.mv) o.t = Math.max(o.t, o.wt + 6400); return; } if (s.quiz && !s.ans) { if (o.st !== 'pause') { o.st = 'pause'; if (!o.mv) lpose(0); lctl(); } return; } lnext();
+          var s = o.data.s[o.i]; if (o.k < s.talk.length) { lgest(s, o.k); lsay(s.talk[o.k++], o.k === 1 ? 1 : 0); if (s.talk[o.k]) Module.voice.pre(s.talk[o.k]); if (o.mv) o.t = Math.max(o.t, o.wt + 6400); return; } if (s.quiz && !s.ans) { if (o.st !== 'pause') { o.st = 'pause'; if (!o.mv) lpose(0); lctl(); } return; } lnext();
         }
         function lctl() { var c = $('lecCtl'), o = L; c.classList.toggle('show', !!o); if (!o) return; $('lcS').style.display = o.i < 0 && !o.sat ? '' : 'none'; $('lcT').textContent = o.data ? (o.i < 0 ? '準備できました' : (o.i + 1) + ' / ' + o.data.s.length) : '講義を準備中…'; $('lcP').textContent = o.st === 'pause' ? '▶ 続ける' : '⏸ 止める'; ['lcB', 'lcP', 'lcN'].forEach(function (k) { $(k).style.display = o.data && o.i >= 0 ? '' : 'none'; }); }
         function sub(t) { var e = $('lecSub'); clearTimeout(sub.t); e.textContent = t || ''; e.classList.toggle('show', !!t); if (t) sub.t = setTimeout(function () { e.classList.remove('show'); }, 2500 + t.length * 140); }
@@ -6216,7 +6289,7 @@ ${String(p?.text??"").slice(0,3e3)}`});if(typeof p?.img==="string"&&/^[A-Za-z0-9
           var p = [], c = Promise.resolve(), n = Math.min(d.numPages, 200); for (var i = 1; i <= n; i++) (function (i) { c = c.then(function () { if (i % 10 === 1) m.textContent = '文字を読んでいます… ' + i + ' / ' + n; return d.getPage(i); }).then(function (q) { return q.getTextContent(); }).then(function (t) { p.push(t.items.map(function (x) { return x.str + (x.hasEOL ? '\n' : ''); }).join('').slice(0, 6000)); }); })(i); return c.then(function () { KN = { t: title, p: p, m: {} }; knSave(); });
         }
         $('knX').onclick = function () { KN = null; knSave(); toast('資料を忘れました'); };
-        var lastQ = '', tq = 0; function talkLong(t, f) { var id = ++tq, A = lsent(t), P = []; A.forEach(function (x) { if (P.length && P[P.length - 1].length + x.length < 64) P[P.length - 1] += x; else P.push(x); }); (function go() { if (id !== tq || !P.length || L) return; var x = P.shift(); speak(x, f); if (P.length) setTimeout(go, 900 + x.length * 125); })(); }
+        var lastQ = '', tq = 0; function talkLong(t, f) { var id = ++tq, A = lsent(t), P = []; A.forEach(function (x) { if (P.length && P[P.length - 1].length + x.length < 64) P[P.length - 1] += x; else P.push(x); }); (function go() { if (id !== tq || !P.length || L) return; var x = P.shift(), u = speak(x, f, P.length ? function () { setTimeout(go, 150); } : null); if (P.length && u) Module.voice.pre(P[0]); if (P.length && !u) setTimeout(go, 900 + x.length * 125); })(); }
         // ---- PDF を開いて、スライドにする。縦長のページは、文字が読めるように上下に分ける ----
         var doc = null, PM = null, MAXS = 20;
         function pdfOpen(file) {
@@ -6278,7 +6351,7 @@ ${String(p?.text??"").slice(0,3e3)}`});if(typeof p?.img==="string"&&/^[A-Za-z0-9
           var K = 'buddy_net', D = new Date().toDateString(), n = 0; try { var o = JSON.parse(localStorage.getItem(K) || '{}'); n = o.d === D ? o.n | 0 : 0; } catch (e) {} if (n >= (own === 2 ? 60 : 10)) { speak('今日はたくさん調べたから、また明日ね。', 7); return; }
           busy = 1; draw(); Module.kick.sign(q).then(function (g) { return call({ search: { q: q, text: text, name: C.name, persona: C.per, t: g.t, g: g.g } }, 65000); }).then(function (a) {
             try { localStorage.setItem(K, JSON.stringify({ d: D, n: n + 1 })); } catch (e) {} busy = 0; tq++; bub = a.say; bubT = performance.now() + 4000 + Math.min(26000, a.say.length * 120); talkT = performance.now() + Math.min(12000, a.say.length * 110); faceK = 1; faceT = bubT;
-            log.push([C.name, a.say, false, { src: Array.isArray(a.src) ? a.src : [], html: String(a.html || ''), used: a.used }]); if (log.length > 30) log.shift(); draw(); if (S.on && C.sh) sayBud('調べてきたよ。');   // ほかの人には、答えの中身は送らない
+            log.push([C.name, a.say, false, { src: Array.isArray(a.src) ? a.src : [], html: String(a.html || ''), used: a.used }]); if (Module.voice.say(a.say, { start: function (d) { talkT = performance.now() + d * 1000; bubT = Math.max(bubT, talkT + 1500); } })) talkT = 0; if (log.length > 30) log.shift(); draw(); if (S.on && C.sh) sayBud('調べてきたよ。');   // ほかの人には、答えの中身は送らない
           }, function (e) { busy = 0; if (e.why === 'nosearch' || e.why === 'notowner') netNo = true; speak('うまく調べられなかった…。' + (WHY[e.why] || ''), 7); draw(); });
         }
         function netView(x) {   // 見たサイトと、Google の検索候補（中身は変えずに出す）
@@ -6293,7 +6366,8 @@ ${String(p?.text??"").slice(0,3e3)}`});if(typeof p?.img==="string"&&/^[A-Za-z0-9
           });
         }
         // ---- 動く ----
-        function speak(t, f) { if (t) { bub = String(t).slice(0, 160); bubT = performance.now() + 2600 + bub.length * 110; talkT = performance.now() + Math.min(7000, 400 + bub.length * 120); say(C.name, bub, false); if (S.on && C.sh) sayBud(bub); } if (f !== undefined) { faceK = f | 0; faceT = performance.now() + 4500 + (t ? t.length * 60 : 0); } }
+        function speak(t, f, end, more) { var used = false; if (t) { bub = String(t).slice(0, 160); bubT = performance.now() + 2600 + bub.length * 110; talkT = performance.now() + Math.min(7000, 400 + bub.length * 120); say(C.name, bub, false); if (S.on && C.sh) sayBud(bub); } if (f !== undefined) { faceK = f | 0; faceT = performance.now() + 4500 + (t ? t.length * 60 : 0); }
+          if (t && S.on !== false) { used = Module.voice.say(t, { start: function (d) { var n = performance.now(); talkT = n + d * 1000; bubT = Math.max(bubT, n + d * 1000 + 1500); if (faceT > n) faceT = Math.max(faceT, n + d * 1000); }, end: end }); if (used) talkT = 0; } return used; }
         function act(a) {   // a = { say, face, do, to }
           if (!a) return; tq++; if (a.say && a.say.length > 80 && a.do !== 'lecture') talkLong(a.say, a.face); else speak(a.say, a.face); var p = a.to && (PL.filter(function (x) { return x[0] === a.to; })[0] || findPlace(a.to)); lead = ''; after = '';
           if (a.do && !/^(none|wave|nod|shake|search)$/.test(a.do)) { find = null; gm = null; askB = 0; if (a.do !== 'lecture') lstop(true); back = /^(read|readsit|find|game|lecture)$/.test(a.do) && (S.mode === 1 || back) ? 1 : 0; }
@@ -6355,7 +6429,7 @@ ${String(p?.text??"").slice(0,3e3)}`});if(typeof p?.img==="string"&&/^[A-Za-z0-9
           $('budNote').textContent = M.note || ''; $('budGo').textContent = S.on ? '話しかける' : 'ここに呼ぶ'; $('budBye').style.display = S.on ? '' : 'none';
         }
         function summon(quiet) {
-          var M = Module.mmd, id = C.id; function go(h) { var was = S.on; S.on = true; C.on = true; save(); Q.push([1, h]); budPres(); if (!was && !quiet) setTimeout(function () { speak('こんにちは。よろしくね！', 2); }, 500); $('budSt').textContent = ''; list(); }
+          var M = Module.mmd, id = C.id; function go(h) { var was = S.on; S.on = true; C.on = true; Module.voice.start(); save(); Q.push([1, h]); budPres(); if (!was && !quiet) setTimeout(function () { speak('こんにちは。よろしくね！', 2); }, 500); $('budSt').textContent = ''; list(); }
           if (!id) { go(0); return; } $('budSt').textContent = 'モデルを読み込んでいます…（数秒かかります）'; M.load(id, function (h, msg) { if (C.id !== id) return; if (!h) { $('budSt').textContent = '読み込めませんでした：' + (msg || ''); toast('キャラのモデルを読み込めませんでした'); if (!S.on) go(0); return; } go(h); });
         }
         $('budBtn').onclick = function (e) { e.stopPropagation(); if (S.on) show(!open); else setup(true); };
