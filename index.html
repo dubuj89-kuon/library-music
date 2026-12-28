@@ -6160,7 +6160,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         function lkMake() {   // 頭48バイト：LBK1・番号・数・（空き2）・見分ける番号8・塩16・iv12・（空き4）。頭も改ざんを見つけられるようにする
           if (lkBusy) return; var w = $('lkIn').value; if (!window.crypto || !crypto.subtle) { lkMsg('https:// のページで開いてください'); return; }
           if (info && /あみたろ|つくよみ/.test(info.name + info.credit)) { lkMsg('この声は、配る前に作者さんへの相談が必要なので、ここでは作れません'); return; }
-          if (!$('lkOk').checked) { lkMsg('配っていい声か確かめて、チェックを入れてください'); return; } if (Array.from(lkNorm(w)).length < 12) { lkMsg('合言葉は12文字以上にしてください（「おまかせで作る」がおすすめ）'); return; }
+          if (!$('lkOk').checked) { lkMsg('配っていい声か確かめて、チェックを入れてください'); return; } if (!/^[a-hjkmnp-z2-9]{5}-[a-hjkmnp-z2-9]{5}$/.test(w.trim()) && Array.from(lkNorm(w)).length < 12) { lkMsg('自分で決めるときは12文字以上にしてください（「おまかせで作る」なら10文字）'); return; }
           lkBusy = true; lkOut = []; lkDraw(); lkMsg('鍵をかけています…');
           db(function (s) { return s.get('v'); }).then(function (v) {
             if (!v) throw new Error('none'); var h = { v: { info: { name: info.name, credit: info.credit, len: info.len }, cfg: v.cfg, n: v.model.byteLength }, acc: AL, brt: brt }, B = [v.model]; if (R) { h.real = { meta: R.meta, n: R.blob.byteLength }; B.push(R.blob); }
@@ -6173,7 +6173,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           }).then(function () { lkMsg('できました。下の ' + lkOut.length + ' つを全部保存して、GitHub の index.html と同じ場所に上げてください。上げたあと、合言葉か招待リンクを友達に送ります。忘れないように控えておいてください'); $('lkLk').style.display = ''; }).catch(function (e) { lkOut = []; lkMsg(e.message === 'none' ? '先に、声のファイルを入れてください' : e.message === 'big' ? '声が大きすぎます' : '作れませんでした。ほかのタブを閉じて、もう一度押してください'); }).then(function () { lkBusy = false; lkDraw(); });
         }
         function lkDraw() { var B = $('lkFs'); B.textContent = ''; lkOut.forEach(function (f) { var b = document.createElement('button'); b.className = 'sub'; b.textContent = f.name + ' を保存（' + (f.size / 1e6).toFixed(1) + 'MB）'; b.style.cssText = 'width:100%;margin-top:6px'; b.onclick = function () { var a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000); b.textContent = '✓ ' + f.name; }; B.appendChild(b); }); }
-        function lkGen() { var A = 'abcdefghjkmnpqrstuvwxyz23456789', o = ''; while (o.length < 16) { var x = crypto.getRandomValues(new Uint8Array(1))[0]; if (x < 248) o += A[x % 31]; } return o.match(/.{4}/g).join('-'); }
+        function lkGen() { var A = 'abcdefghjkmnpqrstuvwxyz23456789', o = ''; while (o.length < 10) { var x = crypto.getRandomValues(new Uint8Array(1))[0]; if (x < 248) o += A[x % 31]; } return o.slice(0, 5) + '-' + o.slice(5); }
         function lkGet(i, on1) {   // on1 があれば、頭だけ読んで切る
           return fetch('voice-lock-' + i + '.bin', { cache: 'no-cache' }).then(function (q) {
             if (!q.ok || !q.body) throw new Error('no'); var rd = q.body.getReader(), L = [], n = 0, all = +q.headers.get('content-length') || 0;
