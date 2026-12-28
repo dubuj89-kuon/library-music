@@ -364,7 +364,7 @@
     .budB { display: block; font-style: normal; background: rgba(255,250,240,.95); color: #2b1d12; text-shadow: none; border-radius: 12px; padding: 5px 10px; margin: 0 auto 4px; width: max-content; max-width: min(240px, 60vw); white-space: normal; font-weight: 500; font-size: 14px; line-height: 1.45; text-align: left; }
     #budOpen { position: fixed; z-index: 8; left: 50%; transform: translateX(-50%); top: calc(max(10px, env(safe-area-inset-top)) + 96px); display: none; max-width: calc(100vw - 32px); min-height: 46px; padding: 0 18px; border: 0; border-radius: 23px; background: #c9a356; color: #22160c; font: 600 15px "Hiragino Sans", "Noto Sans JP", sans-serif; box-shadow: 0 3px 14px rgba(0,0,0,.4); cursor: pointer; } #budOpen.show { display: block; } body.reading #budOpen, body.pcUse #budOpen { display: none !important; }
     #lecCtl { position: fixed; z-index: 8; left: 50%; transform: translateX(-50%); top: calc(max(10px, env(safe-area-inset-top)) + 48px); display: none; align-items: center; gap: 6px; padding: 5px 6px 5px 14px; border-radius: 26px; background: rgba(28,20,13,.92); border: 1px solid rgba(201,163,86,.7); color: #f4e8cc; font: 600 14px "Hiragino Sans", "Noto Sans JP", sans-serif; white-space: nowrap; } #lecCtl.show { display: flex; } #lecCtl button { min-height: 42px; min-width: 42px; padding: 0 12px; border: 0; border-radius: 21px; background: rgba(255,255,255,.13); color: #f4e8cc; font: inherit; cursor: pointer; touch-action: manipulation; } #lecCtl #lcN { background: #c9a356; color: #22160c; }
-    @media (max-width: 380px) { #lecCtl { padding-left: 10px; gap: 4px; } #lecCtl button { padding: 0 8px; } } #lecLv { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border-radius: 10px; font: 500 16px "Hiragino Sans", "Noto Sans JP", sans-serif; }
+    @media (max-width: 380px) { #lecCtl { padding-left: 10px; gap: 4px; } #lecCtl button { padding: 0 8px; } } #gqSeg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 4px 0 6px; } #gqSeg button { padding: 9px 2px; font-size: 13px; white-space: nowrap; min-height: 42px; opacity: .62; } #gqSeg button.on { opacity: 1; outline: 2px solid #c9a356; } #lecLv { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border-radius: 10px; font: 500 16px "Hiragino Sans", "Noto Sans JP", sans-serif; }
     @media (min-width: 641px) and (max-width: 1100px) { #lecCtl { left: calc(14px + env(safe-area-inset-left)); transform: none; } }
     #qzS, #qzE > div { font: 500 15px/1.5 "Hiragino Sans", "Noto Sans JP", sans-serif; color: #f3f4f7; background: #1c2130; border: 1px solid #3d4763; box-sizing: border-box; } #qzS button, #qzE button { font: 700 15px "Hiragino Sans", "Noto Sans JP", sans-serif; min-height: 44px; padding: 0 14px; border: 0; border-radius: 11px; background: #343d57; color: #fff; cursor: pointer; touch-action: manipulation; } #qzS button.go, #qzE button.go { background: #ffd23f; color: #1b1d22; } #qzS button:focus-visible, #qzE button:focus-visible { outline: 3px solid #7ab0ff; outline-offset: 1px; }
     #qzS { position: fixed; z-index: 14; left: 50%; transform: translateX(-50%); bottom: max(10px, env(safe-area-inset-bottom)); width: min(520px, calc(100vw - 20px)); max-height: 62vh; overflow-y: auto; display: none; padding: 12px 14px 14px; border-radius: 18px; box-shadow: 0 8px 30px rgba(0,0,0,.5); touch-action: pan-y; } #qzS.show { display: block; } #qzS.tc { left: auto; right: 10px; transform: none; width: min(380px, calc(100vw - 20px)); }
@@ -688,7 +688,12 @@
       <div id="wdKey" style="display:none"><div class="row"><input id="wdIn" type="password" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="合言葉（6文字以上）" aria-label="世界の合言葉" enterkeyhint="go"><button id="wdGo">入る</button></div><label><input type="checkbox" id="wdEye"> 文字を見せる</label><button id="wdLast" class="sub" style="display:none;width:100%"></button><small>同じ合言葉を入れた人だけが集まる世界です。はじめての合言葉なら、新しい世界ができます。ほかで使っているパスワードは使わないでください。</small></div>
       <div id="wdNow" style="display:none"></div>
       <div style="margin-top:10px;font-weight:600">表示の設定</div>
-      <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="liteChk" style="width:auto"> 軽量モード（光の筋・遠くのホールなどを省いて軽くする）</label>
+      <div style="font-size:13px;margin-top:2px">画質</div>
+      <div id="gqSeg" role="group" aria-label="画質"><button data-q="0">とても軽い</button><button data-q="1">軽い</button><button data-q="2">ふつう</button><button data-q="3">きれい</button></div>
+      <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="snowChk" style="width:auto"> ❄ 雪を降らせる（冬）</label>
+      <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="autoChk" style="width:auto"> 重いとき、自動で少し粗くする</label>
+      <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="capChk" style="width:auto"> 1秒30コマにおさえる（電池・熱・音をおさえる）</label>
+      <div style="font-size:13px" id="fpsV" role="status"></div>
       <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="pianoChk" style="width:auto"> ピアノの音を消す（ミュート）</label>
       <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="pcSnd" style="width:auto"> 近くのパソコンの音を聞く</label>
       <div id="sensRow" style="font-size:13px">マウスの感度：<b id="sensV"></b><input type="range" id="sens" min="0.3" max="3" step="0.1" style="padding:0;width:100%" aria-label="マウスの感度"></div>
@@ -740,7 +745,7 @@
         });
         return c;
       })(),
-      locateFile: function (p) { return p + '?v=1798392225'; },   // 更新したときに古い index.wasm が使われないように
+      locateFile: function (p) { return p + '?v=1798472072'; },   // 更新したときに古い index.wasm が使われないように
       print: function (t) { console.log(t); },
       printErr: function (t) { console.warn(t); },
       setStatus: function (t) {
@@ -1846,7 +1851,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       };
     })();
   </script>
-  <script async type="text/javascript" src="index.js?v=1798392225"></script>
+  <script async type="text/javascript" src="index.js?v=1798472072"></script>
 
   <script>
     // ---- みんなで：Supabase Realtime で同じ部屋の人と位置・スタンプを送り合う ----
@@ -2684,15 +2689,42 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
 
       // ---- 表示の設定：軽量モードと、ほかの人をくわしく描く距離 ----
       var phone = isTouch && Math.min(screen.width, screen.height) < 600;
-      var conf = { lite: phone, avR: phone ? 10 : 15, sens: 1, pcSnd: true };
-      try { var c0 = JSON.parse(localStorage.getItem('view_conf') || 'null'); if (c0) { conf.lite = !!c0.lite; conf.avR = +c0.avR; if (+c0.sens > 0) conf.sens = +c0.sens; if (c0.pcSnd === false) conf.pcSnd = false; } } catch (e) {}
+      var conf = { lite: phone, avR: phone ? 10 : 15, sens: 1, pcSnd: true, q: phone ? 1 : 2, snow: true, auto: !isTouch, cap: false }, autoK = 1, bootQ = -1;
+      try { var c0 = JSON.parse(localStorage.getItem('view_conf') || 'null'); if (c0) { conf.lite = !!c0.lite; conf.avR = +c0.avR; if (+c0.sens > 0) conf.sens = +c0.sens; if (c0.pcSnd === false) conf.pcSnd = false; conf.q = c0.q >= 0 && c0.q <= 3 ? Math.floor(c0.q) : conf.lite ? 1 : 2; if (c0.snow === false) conf.snow = false; if (typeof c0.auto === 'boolean') conf.auto = c0.auto; conf.cap = !!c0.cap; } } catch (e) {}
       function applyConf() {
-        Module.lite = conf.lite; Module.mouseSens = conf.sens; $('sens').value = conf.sens; $('sensV').textContent = conf.sens.toFixed(1) + ' 倍'; $('sensRow').style.display = isTouch ? 'none' : '';
-        Module.pixScale = Math.min(window.devicePixelRatio || 1, conf.lite ? 1.5 : 2);   // 3D をどれだけ細かく描くか（変えるとすぐ反映）
-        $('liteChk').checked = conf.lite; $('pcSnd').checked = conf.pcSnd; $('avR').value = conf.avR; $('avRv').textContent = conf.avR + 'm';
+        conf.lite = conf.q < 2; Module.gq = conf.q; Module.noSnow = !conf.snow || conf.q === 0; if (bootQ < 0) bootQ = conf.q; Module.lite = conf.lite; Module.mouseSens = conf.sens; $('sens').value = conf.sens; $('sensV').textContent = conf.sens.toFixed(1) + ' 倍'; $('sensRow').style.display = isTouch ? 'none' : '';
+        var pd = window.devicePixelRatio || 1; Module.pixScale = Math.max(0.5, autoK * (conf.q === 0 ? Math.min(pd, isTouch ? 1 : 0.8) : Math.min(pd, conf.q === 3 ? 2 : isTouch ? (conf.q === 1 ? 1.5 : 2) : conf.q === 1 ? 1 : 1.5)));   // 3D をどれだけ細かく描くか（変えるとすぐ反映）
+        document.querySelectorAll('#gqSeg button').forEach(function (b) { var on = +b.dataset.q === conf.q; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $('snowChk').checked = conf.snow && conf.q > 0; $('snowChk').disabled = conf.q === 0; $('autoChk').checked = conf.auto; $('capChk').checked = conf.cap; $('pcSnd').checked = conf.pcSnd; $('avR').value = conf.avR; $('avRv').textContent = conf.avR + 'm';
         try { localStorage.setItem('view_conf', JSON.stringify(conf)); } catch (e) {}
       }
-      $('liteChk').onchange = function () { conf.lite = this.checked; applyConf(); };
+      function again() { autoK = 1; W.fresh(); applyConf(); }
+      document.querySelectorAll('#gqSeg button').forEach(function (b) { b.onclick = function () { conf.q = +b.dataset.q; again(); if ((conf.q === 0) !== (bootQ === 0)) toast(conf.q === 0 ? '開き直すと、もう少し軽くなります' : '開き直すと、線のギザギザがなくなります'); }; });
+      $('snowChk').onchange = function () { conf.snow = this.checked; applyConf(); }; $('autoChk').onchange = function () { conf.auto = this.checked; again(); }; $('capChk').onchange = function () { conf.cap = this.checked; again(); };
+      // ---- 1コマの待ち方：画面の更新に合わせる。ほかの窓を使っている間は、コマ数を半分に。重いときは、3D を少し粗くする ----
+      var W = (function () {
+        var last = 0, n = 0, t0 = 0, skip = 0, up = 0, drop = null, off = false, shown = 0, told = false;
+        function fresh() { n = 0; t0 = 0; skip = performance.now() + 4000; drop = null; off = false; up = 0; }
+        function goal() { return conf.cap || !document.hasFocus() ? 30 : 60; }
+        function tick(now) {
+          if (!t0) { t0 = now; n = 0; return; } n++; var dt = now - t0; if (dt < 2500 || n < 20 && dt < 8000) return; var fps = n * 1000 / dt, g = goal(); t0 = now; n = 0; Module.fps = fps;
+          if ($('mp').classList.contains('show')) { $('fpsV').textContent = 'いま 1秒 ' + Math.round(fps) + ' コマ・3Dの細かさ ' + Module.canvas.width + '×' + Module.canvas.height; }
+          if (!conf.auto || off || now < skip || !document.hasFocus()) return;
+          if (drop) { if (fps < drop.f * 1.05 && drop.k === autoK) { autoK = drop.was; off = true; applyConf(); return; } drop = null; }   // 粗くしても速くならないなら、元に戻す
+          if (fps < g * 0.75 && autoK > 0.6) { drop = { f: fps, was: autoK, k: Math.max(0.6, autoK * 0.82) }; autoK = drop.k; up = 0; skip = now + 1200; applyConf(); }
+          else if (fps < 25 && conf.q > 0 && !told) { told = true; toast('重いときは「👥」→ 画質を「' + (conf.q > 1 ? '軽い' : 'とても軽い') + '」にすると軽くなります'); }
+          else if (fps > g * 0.96 && autoK < 1) { if (++up >= 8 && shown < 2) { up = 0; shown++; autoK = Math.min(1, autoK / 0.88); skip = now + 1200; applyConf(); } } else up = 0;
+        }
+        Module.nextFrame = function () {
+          return new Promise(function (res) {
+            if (document.hidden) { t0 = 0; setTimeout(res, 16); return; }
+            var done = false, tm = setTimeout(function () { if (!done) { done = true; t0 = 0; res(); } }, 500);
+            requestAnimationFrame(function f(now) { if (done) return; if (now - last < 1000 / goal() - 4) { requestAnimationFrame(f); return; } last = now; done = true; clearTimeout(tm); tick(now); res(); });
+          });
+        };
+        return { fresh: fresh, _t: function () { return { k: autoK, off: off, drop: drop }; } };
+      })(); Module._perf = W; W.fresh();
+      // 同じ描き方への切りかえを、くり返し送らない
+      (function () { var c = Module.canvas || $('canvas'), g = c.getContext.bind(c), done = false; c.getContext = function (t, a) { var x = g(t, a); if (x && !done && /webgl/.test(t)) { done = true; var use = x.useProgram.bind(x), cur = null; x.useProgram = function (q) { if (!q || q === cur) return; cur = q; use(q); }; } return x; }; })();
       $('pcSnd').onchange = function () { conf.pcSnd = this.checked; applyConf(); };
       $('sens').oninput = function () { conf.sens = +this.value; applyConf(); };
       $('avR').oninput = function () { conf.avR = +this.value; applyConf(); };
