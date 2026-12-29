@@ -340,6 +340,7 @@
     #vfL { overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; } .vf { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 8px; align-items: center; padding: 8px 0; border-top: 1px solid rgba(201,163,86,.28); } .vf b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .vf label { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-weight: 400; font-size: 13.5px; min-height: 32px; } .vf input { width: 20px; height: 20px; accent-color: #d9a648; }
     #vfCtl { position: fixed; z-index: 6; left: 50%; transform: translateX(-50%); top: calc(max(10px, env(safe-area-inset-top)) + 48px); display: none; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; width: min(330px, calc(100vw - 24px)); box-sizing: border-box; padding: 6px 10px; border-radius: 20px; border: 1px solid rgba(201,163,86,.7); background: rgba(28,20,13,.92); color: #f0e2c0; font: 600 13px "Hiragino Sans", "Noto Sans JP", sans-serif; }
     #vfCtl.show { display: flex; } #rdCtl.show ~ #vfCtl { margin-top: 56px; } body.reading #vfCtl, body.pcUse #vfCtl, body.budOn #vfCtl, body.faceOn #vfCtl, body.phCam #vfCtl { display: none; } #vfT { flex: 1 1 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #vfCtl button { min-width: 42px; min-height: 40px; border: 0; border-radius: 20px; background: rgba(255,240,205,.12); color: inherit; font: inherit; cursor: pointer; } #vfCtl input { flex: 1 1 100%; accent-color: #d9a648; height: 24px; margin: 0; }
+    #mmCtl { position: fixed; z-index: 6; left: 50%; transform: translateX(-50%); top: calc(max(10px, env(safe-area-inset-top)) + 48px); display: none; align-items: center; gap: 10px; width: min(270px, calc(100vw - 24px)); box-sizing: border-box; padding: 6px 16px; border-radius: 22px; border: 1px solid rgba(201,163,86,.7); background: rgba(28,20,13,.92); color: #f0e2c0; font: 600 13px "Hiragino Sans", "Noto Sans JP", sans-serif; } #mmCtl.show { display: flex; } #vfCtl.show ~ #mmCtl { margin-top: 92px; } #rdCtl.show ~ #mmCtl { margin-top: 56px; } #rdCtl.show ~ #vfCtl.show ~ #mmCtl { margin-top: 148px; } #mmCtl input { flex: 1; min-width: 0; height: 32px; accent-color: #d9a648; } body.budOn #mmCtl, body.pcUse #mmCtl, body.faceOn #mmCtl, body.phCam #mmCtl, body.reading #mmCtl { display: none; }
     #cineWin { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 12; display: none; width: min(430px, calc(100vw - 24px)); box-sizing: border-box; padding: 16px; border-radius: 16px; background: rgba(20,21,27,.95); color: #f1f1f4; font: 600 15px/1.5 "Hiragino Sans", "Noto Sans JP", sans-serif; border: 1px solid #3c4050; }
     #cineWin.show { display: block; } #cineWin h2 { margin: 0 0 6px; font-size: 17px; } #cineWin p { margin: 0 0 12px; font-weight: 400; font-size: 14px; color: #c3c6d2; } #cineWin .r { display: flex; gap: 8px; flex-wrap: wrap; } #cineWin button { font: inherit; color: inherit; background: #363b4a; border: 0; border-radius: 10px; min-height: 46px; padding: 0 14px; flex: 1 1 auto; cursor: pointer; touch-action: manipulation; } #cineWin button.main { background: #3f6fd8; } #cineWin button:focus-visible { outline: 3px solid #9cc0ff; outline-offset: 2px; } #cineWin label { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 14px; } #cineWin input { flex: 1; accent-color: #7fa6ff; height: 30px; }
     #cineFull { position: fixed; inset: 0; z-index: 30; background: #000; display: none; } #cineFull.show { display: block; } #cineFull video, #cineFull img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } #cineFull button { position: absolute; right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: rgba(40,42,52,.85); color: #fff; font: 600 15px sans-serif; }
@@ -598,6 +599,7 @@
   <button id="budOpen"></button>
   <div id="rdCtl" role="group" aria-label="朗読"><span id="rdT"></span><button id="rdP" aria-label="止める">⏸</button><button id="rdB" aria-label="本をひらく">📖</button><button id="rdX" aria-label="朗読を終わる">✕</button></div>
   <div id="vfCtl" role="group" aria-label="キャラの音声"><span id="vfT"></span><button id="vfBk" aria-label="10秒もどす">−10</button><button id="vfP" aria-label="止める">⏸</button><button id="vfFw" aria-label="10秒すすめる">+10</button><button id="vfE" aria-label="終わる">✕</button><input id="vfS" type="range" min="0" max="1000" value="0" aria-label="再生の位置"></div>
+  <label id="mmCtl">耳かきの音<input id="mmV" type="range" min="0" max="100" value="60"></label>
   <div id="vfWin" role="dialog" aria-label="用意した音声"><h2>🎙 用意した音声を話してもらう</h2><p>音声はこの端末の中だけに保存され、ほかの人には送られません。</p><div id="vfL"></div><div class="r"><button id="vfAdd">＋ 音声を追加</button><button id="vfC">閉じる</button></div><input id="vfIn" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac" multiple style="display:none"></div>
   <div id="lecCtl"><span id="lcT"></span><button id="lcS">🪑 席に着く</button><button id="lcB" aria-label="前のスライド">◀</button><button id="lcP">⏸ 止める</button><button id="lcN">次へ ▶</button><button id="lcD" aria-label="ここをもっと深く">🔍 深く</button><button id="lcX" aria-label="講義を終わる">✕</button></div>
   <div id="lecSub" aria-live="polite"></div>
@@ -770,7 +772,7 @@
         });
         return c;
       })(),
-      locateFile: function (p) { return p + '?v=1798547508'; },   // 更新したときに古い index.wasm が使われないように
+      locateFile: function (p) { return p + '?v=1798549213'; },   // 更新したときに古い index.wasm が使われないように
       print: function (t) { console.log(t); },
       printErr: function (t) { console.warn(t); },
       setStatus: function (t) {
@@ -1939,7 +1941,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       };
     })();
   </script>
-  <script async type="text/javascript" src="index.js?v=1798547508"></script>
+  <script async type="text/javascript" src="index.js?v=1798549213"></script>
 
   <script>
     // ---- みんなで：Supabase Realtime で同じ部屋の人と位置・スタンプを送り合う ----
@@ -2266,7 +2268,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       // ---- 長くさわっていない人は、通信だけを自動で切る（図書館はそのまま。さわると戻る） ----
       var idle = Module.idle = { min: 10, long: 120, at: Date.now(), out: false, warned: false };   // 分。long は、音楽・動画・画面をほかの人と共有しているとき
       function idleTouch() { idle.at = Date.now(); idle.warned = false; }
-      function idleBusy() { var P = Module.pc, H = Module.phone, a = document.activeElement; return sharing() || !!guest.from || !!(Module.az && Module.az.talking()) || !!(Module.vfile && Module.vfile.on()) || !!(Module.buddy && Module.buddy.lecturing()) || !!(P && (P.sharing() || P.watch())) || !!(Module.cine && Module.cine.watching()) || !!(H && H.live()) || !!(a && a.tagName === 'IFRAME'); }
+      function idleBusy() { var P = Module.pc, H = Module.phone, a = document.activeElement; return sharing() || !!guest.from || !!(Module.az && Module.az.talking()) || !!(Module.vfile && Module.vfile.on()) || !!(Module.mimi && Module.mimi.on()) || !!(Module.buddy && Module.buddy.lecturing()) || !!(P && (P.sharing() || P.watch())) || !!(Module.cine && Module.cine.watching()) || !!(H && H.live()) || !!(a && a.tagName === 'IFRAME'); }
       ['pointerdown', 'touchstart', 'touchmove', 'mousemove', 'keydown', 'wheel', 'input'].forEach(function (t) { window.addEventListener(t, function () { if (!idle.out) idleCheck(true); }, { passive: true, capture: true }); });
       function idleCheck(touched) {   // スリープから戻ったときは、さわった扱いにする前に時間を見る
         if (idle.out || solo) { if (touched) idleTouch(); return; }
@@ -6276,6 +6278,45 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
 
       // ---- いっしょに過ごすキャラ：話しかけると返事をして、その通りに動く。頭脳（brain）はあとで AI に差し替えられる ----
       // ---- キャラの声：この端末の中で作って鳴らす。声のファイルは、この端末にだけ保存する ----
+      // ---- 耳かき：動きの順番をここで決めて、同じ時刻に音も鳴らす。音はその場で作り、上を向いている耳にだけ近く聞かせる ----
+      Module.mimi = (function () {
+        var act = false, ear = 0, seg = null, n = 0, out = null, bus = null, gL = null, gR = null, bufs = null, vol = 60, soft = null, ended = 0; try { var v0 = localStorage.getItem('mimi_vol'); if (v0 !== null) vol = Math.max(0, Math.min(100, +v0 || 0)); } catch (e) {}
+        function R(a, b) { return a + Math.random() * (b - a); }
+        function pans(t) { gL.gain.setTargetAtTime(ear ? 0.07 : 1, t, 0.15); gR.gain.setTargetAtTime(ear ? 1 : 0.07, t, 0.15); }
+        function make(c) {
+          bufs = []; for (var k = 0; k < 7; k++) {   // こする音：細かいざらつき（粒）の集まり
+            var sr = c.sampleRate, N = sr * R(0.24, 0.42) | 0, b = c.createBuffer(1, N, sr), d = b.getChannelData(0), g = 0, tg = 0, nx = 0, lo = 0; for (var i = 0; i < N; i++) { if (i >= nx) { tg = Math.pow(Math.random(), 2.2); nx = i + sr * R(0.002, 0.012); } g += (tg - g) * 0.02; var u = i / N, w = Math.random() * 2 - 1; lo += (w - lo) * 0.09; d[i] = (w * 0.45 + lo * 1.5) * (0.18 + g) * Math.pow(Math.sin(Math.PI * Math.pow(u, 0.7)), 1.3); } bufs.push(b);
+          }
+          var M = c.sampleRate * 4 | 0; soft = c.createBuffer(1, M, c.sampleRate); var e = soft.getChannelData(0), a = 0, q = 0, f = c.sampleRate * 0.3 | 0; for (i = 0; i < M; i++) { a += ((Math.random() * 2 - 1) - a) * 0.12; q += (Math.random() - 0.5 - q) * 0.0015; e[i] = a * (0.8 + q * 9); } for (i = 0; i < f; i++) e[i] = e[i] * i / f + e[M - f + i] * (1 - i / f); soft._end = (M - f) / c.sampleRate;
+        }
+        function open(c) {
+          if (out && out.c === c) return; out = { c: c }; bus = c.createGain(); bus.gain.value = 0; var pk = c.createBiquadFilter(), hs = c.createBiquadFilter(), mg = c.createChannelMerger(2), cp = c.createDynamicsCompressor(); pk.type = 'peaking'; pk.frequency.value = 2700; pk.Q.value = 1.1; pk.gain.value = 7; hs.type = 'highshelf'; hs.frequency.value = 7000; hs.gain.value = -9;   // 耳の穴のひびき
+          gL = c.createGain(); gR = c.createGain(); gL.gain.value = gR.gain.value = 0; cp.threshold.value = -20; cp.ratio.value = 6; bus.connect(pk); pk.connect(hs); hs.connect(gL); hs.connect(gR); gL.connect(mg, 0, 0); gR.connect(mg, 0, 1); mg.connect(cp); cp.connect(c.destination); if (!bufs) make(c);
+        }
+        function hit(t, g, rate) { if (!out) return; var c = out.c, s = c.createBufferSource(), a = c.createGain(); s.buffer = bufs[Math.random() * bufs.length | 0]; s.playbackRate.value = rate || R(0.82, 1.2); a.gain.value = g; s.connect(a); a.connect(bus); s.start(Math.max(t, c.currentTime)); }
+        function brush(t, d) { if (!out) return; var c = out.c, s = c.createBufferSource(), f = c.createBiquadFilter(), a = c.createGain(); s.buffer = soft; s.loop = true; s.loopEnd = soft._end; f.type = 'bandpass'; f.frequency.value = 700; f.Q.value = 0.4; a.gain.setValueAtTime(0, t); for (var x = 0; x < d; x += 0.35) { a.gain.linearRampToValueAtTime(0.55 + 0.45 * Math.sin(x * 4.4), t + x + 0.3); f.frequency.linearRampToValueAtTime(750 + 420 * Math.sin(x * 4.4), t + x + 0.3); } a.gain.linearRampToValueAtTime(0, t + d + 0.3); s.connect(f); f.connect(a); a.connect(bus); s.start(t); s.stop(t + d + 0.4); seg.s = s; }
+        function next(now) {   // こする → ひと休み → …、ときどき拭いて、そのあと梵天
+          n++; var c = out && out.c, t = c ? c.currentTime + 0.04 : 0, was = seg && seg.k; if (was === 'wipe') { seg = { k: 'fluff', a: now, d: R(8, 12) }; if (c) brush(t, seg.d); return; }
+          if (was === 'scr') { seg = n > 9 ? (n = 0, { k: 'wipe', a: now, d: 2.2 }) : { k: 'rest', a: now, d: R(0.7, 1.8) }; if (c && seg.k === 'wipe') { hit(t + 0.9, 0.16, 0.6); hit(t + 1.25, 0.13, 0.55); } return; }
+          var m = 4 + Math.random() * 6 | 0, P = R(0.52, 0.85), L = []; for (var i = 0; i < m; i++) { L.push(R(0.55, 1)); if (c) hit(t + i * P + P * 0.12, 0.42 * L[i]); } seg = { k: 'scr', a: now, d: m * P, p: P, L: L };
+        }
+        function quiet() { if (seg && seg.s) try { seg.s.stop(); } catch (e) {} seg = null; }
+        $('mmV').value = vol; $('mmV').oninput = function () { vol = +this.value; try { localStorage.setItem('mimi_vol', vol); } catch (e) {} };
+        ['touchstart', 'touchmove', 'mousedown', 'pointerdown', 'wheel'].forEach(function (t) { $('mmCtl').addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+        return {
+          on: function () { return act; },
+          tick: function (on, side, p) {
+            var F = Module.HEAPF32, now = performance.now() / 1000, c = Module._ac; $('mmCtl').classList.toggle('show', !!on); if (!on) { if (act) { act = false; quiet(); if (out) bus.gain.setTargetAtTime(0, out.c.currentTime, 0.08); } F[p] = 0; F[p + 2] = 1; F[p + 3] = 0; return; }
+            if (c && c.state === 'running') open(c); if (!act || side !== ear) { act = true; ear = side; quiet(); n = 0; seg = { k: 'rest', a: now, d: 1.6 }; }
+            if (out) { pans(out.c.currentTime); var talk = Module.voice.busy() || performance.now() < 0; bus.gain.setTargetAtTime(Math.pow(vol / 100, 1.6) * (talk ? 0.35 : 1) * 1.5, out.c.currentTime, 0.12); }
+            if (now - seg.a >= seg.d) next(now); var u = now - seg.a, d = 0, away = 0, tool = 0, an = now * 0.7;
+            if (seg.k === 'scr') { var i = Math.min(seg.L.length - 1, Math.floor(u / seg.p)), x = u / seg.p - i; d = 1 - seg.L[i] * Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, (x - 0.08) / 0.8))), 1.2); } else if (seg.k === 'rest') { d = 0.4; away = 0.25 * Math.sin(Math.PI * u / seg.d); } else if (seg.k === 'wipe') { away = Math.min(1, u * 1.6, (seg.d - u) * 1.6); away = Math.max(0, away); d = 0; tool = u > 1.1 ? 1 : 0; } else { d = 0.6 + 0.4 * Math.sin(u * 4.4); an = u * 6.5; tool = 1; }
+            F[p] += (d - F[p]) * 0.45; F[p + 1] = an; F[p + 2] += (away - F[p + 2]) * 0.2; F[p + 3] = tool;
+          },
+          _t: function () { return { act: act, ear: ear, k: seg && seg.k, L: gL && gL.gain.value, R: gR && gR.gain.value, v: bus && bus.gain.value }; }, _bus: function () { return [gL, gR]; }, _make: function (c) { open(c); return bufs; }
+        };
+      })();
+
       // ---- 用意した音声：キャラの口もとから鳴らし、音の大きさに合わせて口を動かす。ファイルは端末の中だけ ----
       Module.vfile = (function () {
         var L = [], cur = null, el = null, src = null, an = null, tap = null, E = null, buf = null, lipT = 0, peak = 0.05, held = false, drag = false, opened = false, url = '', tm = 0, sure = -1;
@@ -6847,7 +6888,7 @@ ${String(p?.text??"").slice(0,3e3)}`});if(typeof p?.img==="string"&&/^[A-Za-z0-9
             if (S.on && C.sh) { var k = api.face(), fc = k & 15, hop = F[b + 11] === 4; sendBud(S.x, S.y, S.z, F[b + 10], (S.sit ? 2 | (S.read ? 512 : 0) : (S.read ? 128 : 0) | (F[b + 12] ? 256 : 0)) | (hop ? 8 : 0) | (F[b + 11] === 1 ? 1 << 17 : 0) | fc << 19 | (performance.now() < talkT || Module.vfile && Module.vfile.on() ? 1 << 23 : 0), C.name + '（' + (name || 'ゲスト') + 'のキャラ）', L && PZ && PZ[1] ? PZ : null); } },
           pres: function () { return S.on && C.sh && C.id && Module.mmd.list ? { i: C.id, t: (Module.mmd.list().filter(function (m) { return m.id === C.id; })[0] || {}).title || '', f: Module.mmd.boxFile(C.id) } : null; },
           event: function (e) {
-            if (e === 12) { speak(pick(['ゆっくり休んでね。', 'いつもおつかれさま。少し休もう。']), 1); return; } if (e === 13) { speak('渡り廊下の窓ぎわに、クッションの長いすがあるよ。先にそこへ座ってね。', 1); return; }
+            if (e === 12) { speak(pick(['ゆっくり休んでね。', 'いつもおつかれさま。少し休もう。']), 1); return; } if (e === 14) { speak('じゃあ、耳かきするね。力を抜いて、楽にしてて。', 1); return; } if (e === 15) { speak('じゃあ、次は反対の耳ね。', 1); return; } if (e === 16) { speak('はい、おしまい。すっきりした？', 1); return; } if (e === 17) { speak('膝枕のときにしてあげるね。渡り廊下の長いすに座って、呼んで。', 1); return; } if (e === 13) { speak('渡り廊下の窓ぎわに、クッションの長いすがあるよ。先にそこへ座ってね。', 1); return; }
             if (L && (e === 1 || e === 2) && !L.lead) return; if (e === 1 && lead) { speak(pick([lead + 'に着いたよ。', '着いた、ここが' + lead + '。']), 2); lead = ''; if (after) { var af = after; after = ''; setTimeout(function () { if (S.on && !lead) act({ do: af }); }, 900); } } else if (e === 2) { speak('ごめん、そこへは行けないみたい。', 7); lead = after = ''; } else if (e === 4) speak('空いてる席が見つからないな。', 7); else if (e === 5 && find) got(); else if (e === 5 && S.mode === 6) speak(pick(['これにしようかな。', 'おもしろそうなの、見つけた。']), 1); else if (e === 6 && find) found(); else if (e === 9) { if (!find) { speak(pick(['ふう、おもしろかった。', '読みおわったよ。']), 1); if (back) { back = 0; Q.push([3]); } } } else if (e === 6) speak('このへんに本棚がないみたい。', 7); else if (e === 7) speak(pick(['こっちだよー。', 'ゆっくりでいいよ、待ってるね。']), 1); else if (e === 8) speak(pick(['おまたせ！', '追いついた。']), 2);
           },
           label: function (x, y, v) {
@@ -6863,7 +6904,7 @@ ${String(p?.text??"").slice(0,3e3)}`});if(typeof p?.img==="string"&&/^[A-Za-z0-9
         };
         function say(n, t, mine) { log.push([n, t, mine]); if (log.length > 30) log.shift(); draw(); }
         function tell(t, quick) {
-          t = String(t || '').trim().slice(0, 120); if (!t || !S.on || busy) return; say('あなた', t, true); if (lcmd(t)) return; if (/^(用意した|録音した)?(音声|おんせい)(ファイル)?(を|は)?(流し|ながし|再生|話し|聞かせ|かけ)/.test(t)) { show(false); Module.vfile.open(); return; } if (/膝枕|膝まくら|ひざまくら|ひざ枕/.test(t)) { Q.push([20]); return; } if (Module.face) Module.face.talk(t); busy = 1; draw();
+          t = String(t || '').trim().slice(0, 120); if (!t || !S.on || busy) return; say('あなた', t, true); if (lcmd(t)) return; if (/^(用意した|録音した)?(音声|おんせい)(ファイル)?(を|は|も)?(流|なが|再生|話|聞かせ|聞き|聴|かけ|開)/.test(t)) { show(false); Module.vfile.open(); return; } if (/耳かき|耳掻き|みみかき|耳掃除|耳そうじ/.test(t)) { Q.push([21]); return; } if (/膝枕|膝まくら|ひざまくら|ひざ枕/.test(t)) { Q.push([20]); return; } if (Module.face) Module.face.talk(t); busy = 1; draw();
           var ctx = { name: C.name, place: where(S.x, S.y, S.z), distance: +S.d.toFixed(1), sitting: !!S.sit, reading: !!S.read, log: log.slice(-12), places: api.places };
           if (L && L.data && L.i >= 0 && !quick) { var o = L, w1 = wish(t) || rules(t); if (!w1.do || w1.lost || /^(none|wave|nod|shake)$/.test(w1.do)) { var s1 = o.data.s[o.i]; o.st = 'wait'; if (!o.mv) lpose(3); ctx.lecture = { title: o.data.title, head: s1.head, body: lbody(s1) }; ctx.persona = C.per; ctx.log = ctx.log.slice(0, -1); ctx.doc = know(t) || undefined; call({ text: t, ctx: ctx }).then(function (a) { return a.say; }, function (e) { return 'ごめん、いまうまく答えられないみたい。' + (WHY[e.why] || ''); }).then(function (a) { busy = 0; draw(); if (L !== o) return; o.q = lsent(a); o.st = 'ask'; o.t = 0; }); return; } }
           Promise.resolve(quick ? wish(t) || rules(t) : api.brain(t, ctx)).catch(function () { return rules(t); }).then(function (a) { setTimeout(function () { busy = 0; act(a); draw(); }, 350); });
@@ -6895,9 +6936,9 @@ ${String(p?.text??"").slice(0,3e3)}`});if(typeof p?.img==="string"&&/^[A-Za-z0-9
         $('budGo').onclick = function () { keep(); C.name = ($('budName').value || '').trim().slice(0, 12) || 'キャラ'; save(); if (S.on) { setup(false); show(true); } else { summon(); setup(false); setTimeout(function () { show(true); }, 300); } };
         $('budBye').onclick = function () { offer(null); if (C.sh) sayBud(''); S.on = false; C.on = false; save(); Q.push([2]); setup(false); budPres(); toast(C.name + ' は帰りました'); };
         $('budSh').onchange = function () { if (!this.checked) sayBud(''); C.sh = this.checked; save(); budPres(); };
-        $('budAdd').onclick = function () { $('mmdAdd').click(); }; $('budSx').onclick = function () { keep(); if (S.on) { C.name = ($('budName').value || '').trim().slice(0, 12) || C.name; save(); } setup(false); }; $('budCog').onclick = function () { setup(true); }; $('budX').onclick = function () { show(false); }; $('budVf').onclick = function () { show(false); Module.vfile.open(); };
+        $('budAdd').onclick = function () { $('mmdAdd').click(); }; $('budSx').onclick = function () { keep(); if (S.on) { C.name = ($('budName').value || '').trim().slice(0, 12) || C.name; save(); } setup(false); }; $('budCog').onclick = function () { setup(true); }; $('budX').onclick = function () { show(false); };
         $('budForm').onsubmit = function (e) { e.preventDefault(); var t = inp.value; if (busy) return; inp.value = ''; tell(t); };
-        [].forEach.call(document.querySelectorAll('#budChips button'), function (b) { b.onclick = b.id === 'budPdf' ? function () { if (!armed()) { speak('PDFを読むのは、AIにつないでいるときだけできるよ。', 7); return; } $('pdfIn').click(); } : function () { tell(b.dataset.s || b.textContent, true); }; });
+        [].forEach.call(document.querySelectorAll('#budChips button'), function (b) { b.onclick = b.id === 'budVf' ? function () { show(false); Module.vfile.open(); } : b.id === 'budPdf' ? function () { if (!armed()) { speak('PDFを読むのは、AIにつないでいるときだけできるよ。', 7); return; } $('pdfIn').click(); } : function () { tell(b.dataset.s || b.textContent, true); }; });
         ['touchstart', 'mousedown', 'pointerdown', 'wheel'].forEach(function (t) { [bar, set, $('budBtn'), $('budOpen'), $('lecCtl'), $('pdfBox')].forEach(function (q) { q.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); }); });
         window.addEventListener('keydown', function (e) { var a = document.activeElement, ty = a && /INPUT|TEXTAREA|IFRAME/.test(a.tagName); if (e.key === 'Escape' && (open || set.classList.contains('show')) && !e.isComposing) { if (open) show(false); else setup(false); return; } if (e.key !== 'k' && e.key !== 'K' || e.isComposing || ty || e.ctrlKey || e.metaKey || document.body.classList.contains('pcUse') || document.body.classList.contains('reading') || document.body.classList.contains('piano')) return; e.preventDefault(); $('budBtn').click(); }, true);
         api.mouth = function (d) { if (S.on) talkT = performance.now() + d * 1000; };
@@ -6920,7 +6961,7 @@ ${String(p?.text??"").slice(0,3e3)}`});if(typeof p?.img==="string"&&/^[A-Za-z0-9
         function dot(x, z, m, s, r, col) { var a = N / 2 - (x - m.x) * s, b = N / 2 - (z - m.z) * s, d = Math.hypot(a - N / 2, b - N / 2), R = N / 2 - 13; if (d > R) { if (d > R * 2.2) return; a = N / 2 + (a - N / 2) * R / d; b = N / 2 + (b - N / 2) * R / d; r *= .75; } g.beginPath(); g.arc(a, b, r, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke(); }
         function draw() {
           var m = st.me, L = document.body.classList; if (!on || !m || document.hidden || !Module.calledRun) return; if (L.contains('reading') || L.contains('pcUse') || L.contains('phCam') || L.contains('piano')) return;
-          var low = !!document.querySelector('#rdCtl.show, #vfCtl.show, #lecCtl.show, #budOpen.show'); if (L.contains('miniLow') !== low) L.toggle('miniLow', low);
+          var low = !!document.querySelector('#rdCtl.show, #vfCtl.show, #mmCtl.show, #lecCtl.show, #budOpen.show'); if (L.contains('miniLow') !== low) L.toggle('miniLow', low);
           var k = floor(m.y), P = [], B = Module.buddy && Module.buddy._t && Module.buddy._t().S; for (var i in st.peers) { var q = st.peers[i]; if (q.x !== undefined && floor(q.y) === k && Math.abs(q.y - m.y) < 4) P.push([q.x, q.z, /~b$/.test(i) ? '#e2678c' : '#2f6fd6']); } if (B && B.on && floor(B.y) === k && Math.abs(B.y - m.y) < 4) P.push([B.x, B.z, '#e2678c']);
           var kk = [k, m.x.toFixed(1), m.z.toFixed(1), (m.r || 0).toFixed(1)].concat(P.map(function (q) { return q[0].toFixed(1) + q[1].toFixed(1); })).join(); if (kk === key) return; key = kk;
           var b = plan(k), s = N / 2 / RM[k], w = 2 * RM[k] * b.S, o = b.xy(m.x, m.z), H = N / 2;
