@@ -335,6 +335,9 @@
     #lecTop, #lecTools { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; flex: none; } #lecTop { padding-bottom: 7px; } #lecTools { justify-content: center; padding-top: 7px; } #lecTools.off { opacity: .4; } #lecTools .g { display: flex; gap: 4px; } #lecN { min-width: 54px; text-align: center; font-variant-numeric: tabular-nums; } #lecX { margin-left: auto; background: #d9dde4 !important; color: #1b1d22 !important; }
     #lecTools button.c, #lecTools button.w { width: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; } #lecTools button.c i { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255,255,255,.55), inset 0 0 0 1px rgba(0,0,0,.25); } #lecTools button.w i { border-radius: 50%; background: currentColor; } #lecMsg { flex: 0 0 100%; text-align: center; font-weight: 500; font-size: 13px; color: #c3c8d1; min-height: 17px; }
     #lecBox { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 10px; background: #17191d; touch-action: none; cursor: crosshair; } #lecPg { position: absolute; left: 50%; top: 50%; transform-origin: 50% 50%; box-shadow: 0 2px 18px rgba(0,0,0,.5); } #lecCv { width: 100%; height: 100%; display: block; }
+    #cineWin { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 12; display: none; width: min(430px, calc(100vw - 24px)); box-sizing: border-box; padding: 16px; border-radius: 16px; background: rgba(20,21,27,.95); color: #f1f1f4; font: 600 15px/1.5 "Hiragino Sans", "Noto Sans JP", sans-serif; border: 1px solid #3c4050; }
+    #cineWin.show { display: block; } #cineWin h2 { margin: 0 0 6px; font-size: 17px; } #cineWin p { margin: 0 0 12px; font-weight: 400; font-size: 14px; color: #c3c6d2; } #cineWin .r { display: flex; gap: 8px; flex-wrap: wrap; } #cineWin button { font: inherit; color: inherit; background: #363b4a; border: 0; border-radius: 10px; min-height: 46px; padding: 0 14px; flex: 1 1 auto; cursor: pointer; touch-action: manipulation; } #cineWin button.main { background: #3f6fd8; } #cineWin button:focus-visible { outline: 3px solid #9cc0ff; outline-offset: 2px; } #cineWin label { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 14px; } #cineWin input { flex: 1; accent-color: #7fa6ff; height: 30px; }
+    #cineFull { position: fixed; inset: 0; z-index: 30; background: #000; display: none; } #cineFull.show { display: block; } #cineFull video, #cineFull img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } #cineFull button { position: absolute; right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: rgba(40,42,52,.85); color: #fff; font: 600 15px sans-serif; }
     @media (max-width: 560px) { #lecWin { font-size: 14px; } #lecWin button { padding: 0 10px; } #lecTools button.c, #lecTools button.w { width: 38px; padding: 0; } }
     #muWin { position: fixed; inset: 0; z-index: 12; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.62); font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; } #muWin.show { display: flex; }
     #muP { width: min(860px, 96vw); height: min(860px, 95vh); display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: #faf8f3; color: #26211c; } #muHd { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #ded6c8; } #muT { flex: 1; font: 600 18px "Hiragino Mincho ProN", "Noto Serif JP", serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #muHd button { min-width: 44px; min-height: 42px; padding: 0 14px; border: 0; border-radius: 10px; background: #e9e2d5; color: #26211c; font: 600 14px inherit; }
@@ -580,6 +583,7 @@
   </div>
   <div id="pcStart"><div id="pcAll"></div><button id="pcOff">パソコンから離れる</button></div>
   <div id="pcScr"></div>
+  <div id="cineWin" role="dialog" aria-label="シアターのスクリーン"><h2>シアター</h2><p id="cineP"></p><label id="cineV">音量<input id="cineVol" type="range" min="0" max="100" value="100" aria-label="音量"></label><div class="r"><button id="cineSh" class="main">画面を映す</button><button id="cineBig">全画面で見る</button><button id="cineX">閉じる</button></div></div><div id="cineFull"><button id="cineFX">戻る</button></div>
   <div id="lecWin" role="dialog" aria-label="講義室のスクリーン"><div id="lecTop"><button id="lecL" aria-label="前のページ">‹</button><span id="lecN">1 / 1</span><button id="lecR" aria-label="次のページ">›</button><button id="lecAdd">白い紙</button><button id="lecPic">写真・PDF</button><button id="lecSh">画面共有</button><button id="lecDel">ページを消す</button><button id="lecQz">❓ 問題を出す</button><button id="lecLock">自分だけが書く</button><button id="lecX">閉じる</button></div>
     <div id="lecBox"><div id="lecPg"><canvas id="lecCv" width="1600" height="900"></canvas></div></div>
     <div id="lecTools"><button data-t="v">見る</button><div class="g" id="lecCols"></div><div class="g"><button class="w" data-t="w0" aria-label="細い"><i style="width:5px;height:5px"></i></button><button class="w" data-t="w1" aria-label="ふつうの太さ"><i style="width:10px;height:10px"></i></button><button class="w" data-t="w2" aria-label="太い"><i style="width:18px;height:18px"></i></button></div><button data-t="e">消しゴム</button><button id="lecUndo">1つ戻す</button><button id="lecClr">全部消す</button><div id="lecMsg"></div></div><input type="file" id="lecFile" accept="image/*,application/pdf,.pdf" multiple style="display:none"></div>
@@ -758,7 +762,7 @@
         });
         return c;
       })(),
-      locateFile: function (p) { return p + '?v=1798472072'; },   // 更新したときに古い index.wasm が使われないように
+      locateFile: function (p) { return p + '?v=1798542079'; },   // 更新したときに古い index.wasm が使われないように
       print: function (t) { console.log(t); },
       printErr: function (t) { console.warn(t); },
       setStatus: function (t) {
@@ -1725,7 +1729,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       }
       function open(b) {
         if (!b) return;
-        A = { b: b, d: null, s: 0, pg: 0, n: 1 }; var my = ++token;
+        rdFlush(); A = { b: b, d: null, s: 0, pg: 0, n: 1, cc: !!(A && A.cc) }; var my = ++token;   // cc = 3D 側から開いた本（閉じるのも 3D 側に頼む）
         if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
         $('azName').firstChild.textContent = full(b); $('azName').lastChild.textContent = b.a; $('azToc').classList.remove('show'); inn.innerHTML = ''; paper.classList.remove('marked'); $('azMark').classList.remove('on'); $('azPg').textContent = ''; $('azBar').firstChild.style.width = '0'; rdUi();
         box.classList.toggle('dark', set.dark); $('azDark').textContent = set.dark ? '昼' : '夜';
@@ -1837,12 +1841,13 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         u.onerror = function (e) { if (!R || R.tok !== my) return; rdPause(); M.toast(e.error === 'not-allowed' ? '「🔊 朗読」を押すと始まります' : 'この端末の声では読めませんでした'); }; speechSynthesis.speak(u);
       }
       function rdGo() { if (!A || !A.d) return; rdEnd(); R = { b: A.b, n: full(A.b), secs: A.d.secs.slice(0, -1), s: 0, k: 0, j: 0, tok: 0, on: false }; if (A.s >= R.secs.length) { R = null; M.toast('ここは本文ではないので読めません'); return; } rdFrom(); rdPlay(); }
-      function rdMoved() { if (!rdHere()) return; clearTimeout(R.mv); var on = R.on; R.mv = setTimeout(function () { if (!rdHere() || A.s >= R.secs.length) return; rdHush(); rdFrom(); R.g = null; if (on) rdSay(); else R.on = false; }, 650); if (on) rdHush(); }   // めくったら、そのページから
+      function rdMoved() { if (!rdHere()) return; clearTimeout(R.mv); R.mf = function () { if (!R) return; clearTimeout(R.mv); R.mf = null; if (rdHere() && A.s < R.secs.length) { rdHush(); rdFrom(); R.g = null; } if (R.on) rdSay(); }; R.mv = setTimeout(R.mf, 650); if (R.on) rdHush(); }   // めくったら、そのページから
       $('azRd').onclick = function (e) { e.stopPropagation(); if (rdHere()) { if (R.on) rdPause(); else rdPlay(); } else rdGo(); };
       $('rdP').onclick = function (e) { e.stopPropagation(); if (R) { if (R.on) rdPause(); else rdPlay(); } }; $('rdX').onclick = function (e) { e.stopPropagation(); rdEnd(); }; $('rdB').onclick = function (e) { e.stopPropagation(); if (R) open(R.b); };
       ['touchstart', 'mousedown', 'pointerdown', 'wheel'].forEach(function (t) { $('rdCtl').addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
-      function close() { if (!A) return; token++; A = null; box.classList.remove('show'); document.body.classList.remove('reading'); inn.innerHTML = ''; rdUi(); }
-      function leave() { Module.music.wantClose = true; if (!(navigator.maxTouchPoints > 0 || 'ontouchstart' in window)) { var c = Module.canvas; if (c && c.requestPointerLock) try { c.requestPointerLock(); } catch (e) {} } }
+      function rdFlush() { if (R && R.mf) R.mf(); }   // めくった直後に閉じても、朗読が止まったままにならないように
+      function close() { if (!A) return; rdFlush(); if (window.CSS && CSS.highlights) CSS.highlights.delete('rd'); token++; if (R && R.on && !close.t) { close.t = 1; M.toast('朗読は続きます。止めるときは、画面の上の ⏸ か ✕ を押してください'); } A = null; box.classList.remove('show'); document.body.classList.remove('reading'); inn.innerHTML = ''; rdUi(); }
+      function leave() { if (A && !A.cc) close(); else Module.music.wantClose = true; if (!(navigator.maxTouchPoints > 0 || 'ontouchstart' in window)) { var c = Module.canvas; if (c && c.requestPointerLock) try { c.requestPointerLock(); } catch (e) {} } }
       function item(b) { return { n: full(b), a: b.a, p: 'az:' + b.p, src: 'az' }; }
       $('azClose').onclick = leave;
       $('azPlus').onclick = function () { set.fs = Math.min(34, set.fs + 2); keep(); redo(); }; $('azMinus').onclick = function () { set.fs = Math.max(13, set.fs - 2); keep(); redo(); };
@@ -1882,7 +1887,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         n: function () { return wall.length; },
         title: function (k) { var b = wall[k % wall.length]; return '『' + full(b) + '』' + b.a; },
         ready: function () { return ready || Date.now() - t00 > 7000; },
-        open: function (k) { open(wall[k % wall.length]); },
+        open: function (k) { open(wall[k % wall.length]); if (A) A.cc = true; }, held: function () { if (A) A.cc = true; },
         // 文の中に出てくる作家か題名（長いものを優先）と、その本
         mention: function (t) { t = String(t).replace(/[\s　『』「」]/g, ''); var b = '', L = []; all.forEach(function (x) { [x.a, x.t].forEach(function (w) { w = w.replace(/[\s　]/g, ''); if (w.length > (w === x.a.replace(/[\s　]/g, '') ? 1 : 2) && w.length > b.length && t.indexOf(w) >= 0) b = w; }); }); if (b) L = all.filter(function (x) { return x.a.replace(/[\s　]/g, '') === b || x.t.replace(/[\s　]/g, '') === b; }); return { w: b, L: L.map(function (x) { return { p: x.p, n: full(x), a: x.a }; }) }; },
         openPath: function (p, n, a) { open(byPath[p] || { t: n || '本', s: '', a: a || '', p: p }); },
@@ -1926,7 +1931,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       };
     })();
   </script>
-  <script async type="text/javascript" src="index.js?v=1798472072"></script>
+  <script async type="text/javascript" src="index.js?v=1798542079"></script>
 
   <script>
     // ---- みんなで：Supabase Realtime で同じ部屋の人と位置・スタンプを送り合う ----
@@ -2253,7 +2258,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       // ---- 長くさわっていない人は、通信だけを自動で切る（図書館はそのまま。さわると戻る） ----
       var idle = Module.idle = { min: 10, long: 120, at: Date.now(), out: false, warned: false };   // 分。long は、音楽・動画・画面をほかの人と共有しているとき
       function idleTouch() { idle.at = Date.now(); idle.warned = false; }
-      function idleBusy() { var P = Module.pc, H = Module.phone, a = document.activeElement; return sharing() || !!guest.from || !!(Module.az && Module.az.talking()) || !!(Module.buddy && Module.buddy.lecturing()) || !!(P && (P.sharing() || P.watch())) || !!(H && H.live()) || !!(a && a.tagName === 'IFRAME'); }
+      function idleBusy() { var P = Module.pc, H = Module.phone, a = document.activeElement; return sharing() || !!guest.from || !!(Module.az && Module.az.talking()) || !!(Module.buddy && Module.buddy.lecturing()) || !!(P && (P.sharing() || P.watch())) || !!(Module.cine && Module.cine.watching()) || !!(H && H.live()) || !!(a && a.tagName === 'IFRAME'); }
       ['pointerdown', 'touchstart', 'touchmove', 'mousemove', 'keydown', 'wheel', 'input'].forEach(function (t) { window.addEventListener(t, function () { if (!idle.out) idleCheck(true); }, { passive: true, capture: true }); });
       function idleCheck(touched) {   // スリープから戻ったときは、さわった扱いにする前に時間を見る
         if (idle.out || solo) { if (touched) idleTouch(); return; }
@@ -2708,7 +2713,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           grab: function (k, slot) { var it = list()[k]; if (!it) return -1; hand[slot] = it; tipEl.style.display = 'none'; return color(it); },
           grabTray: function (slot) { if (!tray) return -1; hand[slot] = tray; var c = color(tray); tray = null; send('vd', { c: -1 }); return c; },
           title: function (slot) { return hand[slot] ? '「' + hand[slot].n + '」' + (hand[slot].a ? ' ／ ' + hand[slot].a : '') : ''; },
-          openHand: function (slot, rgb) { var it = hand[slot]; if (!it) { Module.music.wantClose = true; return; } if (it.src === 'az') { Module.az.openPath(it.p.slice(3), it.n, it.a); return; } Module.music.openItem(it, rgb, idx(it) >= 0 ? '自分の本棚の本' : '本さがし機で見つけた本', 'この一冊'); },
+          openHand: function (slot, rgb) { var it = hand[slot]; if (!it) { Module.music.wantClose = true; return; } if (it.src === 'az') { Module.az.openPath(it.p.slice(3), it.n, it.a); Module.az.held(); return; } Module.music.openItem(it, rgb, idx(it) >= 0 ? '自分の本棚の本' : '本さがし機で見つけた本', 'この一冊'); },
           shelved: function (slot) { return !!hand[slot] && idx(hand[slot]) >= 0; },
           shelveHand: function (slot) {   // しまう。もう本棚にある本なら、本棚から外す
             var it = hand[slot], i = it ? idx(it) : -1; if (!it) return 0;
@@ -2853,7 +2858,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           play: 'M3 5h18v14H3zM10 8.500v7l6-3.500z', note: 'M9 4l11-2v13.500a3 3 0 1 1-2.200-2.900V6.600L11.200 8v9.500A3 3 0 1 1 9 14.600z', radio: 'M4 8L17 3l.6 1.500L9 8h11v12H4zM8.500 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM14 11v2h4v-2zM14 15v2h4v-2z', mic: 'M9 3h6v10H9zM5.500 11h2v3.500h9V11h2v5.500H13V19h3.500v2h-9v-2H11v-2.500H5.500z', fire: 'M12.500 2c.5 4 5.500 6 5.500 12a6 6 0 0 1-12 0c0-3 1.500-4.500 2.500-6 .5 1.500 1 2 2 2.500C10.500 7 11 4.500 12.500 2zM12 13c-1.500 1.500-2.200 2.300-2.200 3.700a2.200 2.200 0 0 0 4.400 0c0-1.400-.7-2.200-2.200-3.700z', disc: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 6.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z', chair: 'M6 3h3v8h9v10h-2.5v-5H8.5v5H6z', dice: 'M4 4h16v16H4zM8 6.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM16 14.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM12 10.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3z', cue: 'M8 9a5.500 5.500 0 1 0 0 11A5.500 5.500 0 0 0 8 9zM19.500 2.500l2 2-8 8-1.500-1.500z' };
         // [絵, 色, 名前（\n で改行）, x, z, …]：同じものが何か所かあるときは続けて書く
         var FL = [
-          { n: 'B1', c: '#4a6fb0', y: [-20, -5], v: [0, -43.5, 40], i: [['lamp', 'b', '自習席', 0, -28, -19.5, -14.5, -20, -32, 20, -31], ['sofa', 'p', '丸いソファ', 19.5, -14], ['table', 'o', '丸い机', 23, -45.5], ['fire', 'r', '暖炉のソファ', -6, -9.3], ['dice', 'v', 'ゲーム机', -9.5, -44], ['cue', 'g', 'ビリヤード', 9.5, -44], ['stair', 'k', '1F への階段', 0, -13.6], ['star', 'y', '美術館の入口', 0, -5.2], ['door', 't', '渡り廊下', -6, -54.5], ['play', 'k', '講義室', -15, -62]] },
+          { n: 'B1', c: '#4a6fb0', y: [-25, -5], v: [0, -43.5, 40], i: [['lamp', 'b', '自習席', 0, -28, -19.5, -14.5, -20, -32, 20, -31], ['sofa', 'p', '丸いソファ', 19.5, -14], ['table', 'o', '丸い机', 23, -45.5], ['fire', 'r', '暖炉のソファ', -6, -9.3], ['dice', 'v', 'ゲーム机', -9.5, -44], ['cue', 'g', 'ビリヤード', 9.5, -44], ['stair', 'k', '1F への階段', 0, -13.6], ['star', 'y', '美術館の入口', 0, -5.2], ['door', 't', '渡り廊下', -6, -54.5], ['play', 'k', '講義室', -15, -62], ['play', 'v', 'シアター', 14.2, -71]] },
           { n: '1F', c: '#4f9c5d', y: [-0.5, 4], v: [0, 6.6, 9.6], i: [['star', 'p', 'おすすめの本', 2.7, 2.6, -2.7, 2.6], ['table', 'o', '閲覧机', 6.95, 2.8, -6.95, 2.8], ['book', 'g', '青空文庫', 'az'], ['door', 'b', '地下への入口', 0, -0.4], ['stair', 'k', '大階段', 0, 8]] },
           { n: '2F', c: '#d98a2b', y: [4, 9.2], v: [0, 0, 26], i: [['pc', 'b', 'パソコン', -3.2, -3.2], ['piano', 'v', 'グランドピアノ', 3.4, -3.2], ['disc', 'p', '音楽の詩集', -15, 13, 15, 13, -15, -12.5, 15, -12.5], ['stair', 'k', '上の段への階段', 0, 18, 0, -16]] },
           { n: '3F', c: '#d9527f', y: [9.2, 13], v: [0, 0, 41.5], i: [['find', 'o', '本さがし機', 0, -30.2], ['shelf', 'g', '自分の本棚', 7, -29.8], ['play', 'r', 'YouTube Music', 0, -37.5], ['note', 't', 'Spotify', -37.5, 0], ['radio', 'y', 'ラジオ', 0, 37.5], ['disc', 'b', 'Jamendo', 37.5, 0], ['mic', 'v', 'ポッドキャスト', -30.6, 13], ['lamp', 'p', '自習机', 0, 27, -7, -26], ['stair', 'k', '4F への階段', 31.5, 10.8, -31.5, -10.8]], here: [0, 0] },
@@ -2873,7 +2878,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           function ring(r0, r1, a0, a1, c) { g.beginPath(); g.arc(X(0), Y(0), r1 * S, a0, a1); g.arc(X(0), Y(0), r0 * S, a1, a0, true); g.closePath(); g.fillStyle = c; g.fill(); g.strokeStyle = line; g.lineWidth = 3; g.stroke(); }
           function box(x0, z0, x1, z1, c) { var a = Math.min(X(x0), X(x1)), b = Math.min(Y(z0), Y(z1)), w = Math.abs(X(x1) - X(x0)), h = Math.abs(Y(z1) - Y(z0)); g.fillStyle = c; g.fillRect(a, b, w, h); g.strokeStyle = line; g.lineWidth = 3; g.strokeRect(a, b, w, h); }
           var U = Math.PI;   // 奥（上）の半円は U〜2U、手前は 0〜U
-          if (k === 0) { box(-30, -52, 30, -4, floor); box(-8, -84, -4, -52, alt); box(-26, -76.6, -8.4, -57.6, floor); box(-21.2, -58, -13.2, -57.6, '#7d8794'); box(-1.2, -15.2, 1.2, -4, '#d3d8dc'); g.strokeStyle = '#8cc3e6'; g.lineWidth = 12; g.strokeRect(X(30), Y(-4), 60 * S, 48 * S); [[0, -28, 7, C.b], [-19.5, -14.5, 5.4, C.b], [19.5, -14, 5.2, C.p], [-20, -32, 5.8, C.b], [20, -31, 6.2, C.b], [-9.5, -44, 4.6, C.v], [9.5, -44, 4.6, C.g], [23, -45.5, 4.2, C.o]].forEach(function (q) { g.globalAlpha = .28; g.fillStyle = q[3]; g.beginPath(); g.arc(X(q[0]), Y(q[1]), q[2] * S, 0, PI2); g.fill(); g.globalAlpha = 1; }); if (f.i[3][0] === 'fire') { g.globalAlpha = .28; g.fillStyle = C.r; g.beginPath(); g.arc(X(-6), Y(-9.3), 3.4 * S, 0, PI2); g.fill(); g.globalAlpha = 1; } }
+          if (k === 0) { box(-30, -52, 30, -4, floor); box(-8, -84, -4, -52, alt); box(-26, -76.6, -8.4, -57.6, floor); box(-21.2, -58, -13.2, -57.6, '#7d8794'); box(-4, -62.7, 3.2, -60.7, alt); box(3.2, -85.6, 25.2, -60, '#cfd3dd'); box(5, -85.6, 23.4, -85, '#4a5060'); box(-1.2, -15.2, 1.2, -4, '#d3d8dc'); g.strokeStyle = '#8cc3e6'; g.lineWidth = 12; g.strokeRect(X(30), Y(-4), 60 * S, 48 * S); [[0, -28, 7, C.b], [-19.5, -14.5, 5.4, C.b], [19.5, -14, 5.2, C.p], [-20, -32, 5.8, C.b], [20, -31, 6.2, C.b], [-9.5, -44, 4.6, C.v], [9.5, -44, 4.6, C.g], [23, -45.5, 4.2, C.o]].forEach(function (q) { g.globalAlpha = .28; g.fillStyle = q[3]; g.beginPath(); g.arc(X(q[0]), Y(q[1]), q[2] * S, 0, PI2); g.fill(); g.globalAlpha = 1; }); if (f.i[3][0] === 'fire') { g.globalAlpha = .28; g.fillStyle = C.r; g.beginPath(); g.arc(X(-6), Y(-9.3), 3.4 * S, 0, PI2); g.fill(); g.globalAlpha = 1; } }
           if (k === 1) { ring(0, 9, U, 2 * U, floor); ring(9, 14.4, U, 2 * U, alt); box(-9, -0.6, 9, 0, '#d3d8dc'); }
           if (k === 2) { ring(0, 14.4, U, 2 * U, gap); ring(14.4, 19.8, U, 2 * U, floor); ring(19.8, 25.2, U, 2 * U, alt); ring(16.2, 23.4, 0, U, alt); ring(9, 16.2, 0, U, floor); ring(0, 9, 0, U, '#fbe6c6'); }
           if (k === 3) { ring(0, 25.2, U, 2 * U, gap); ring(0, 23.4, 0, U, gap); ring(25.2, 34, U, 2 * U, floor); ring(23.4, 34, 0, U, floor); box(-30.6, -1.3, 30.6, 1.3, floor); [[-1.8, 34, 1.8, 41, C.y], [-1.8, -41, 1.8, -34, C.r], [34, -1.8, 41, 1.8, C.b], [-41, -1.8, -34, 1.8, C.t]].forEach(function (q) { box(q[0], q[1], q[2], q[3], q[4]); }); }
@@ -4047,7 +4052,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         var NAME = {}; APPS.forEach(function (a) { NAME[a[0]] = a; });
         var W = 960, H = 600, S = { a: '', u: '', t: '', p: 0, s: 0, at: 0, by: '', n: 0 };
         // 5 台それぞれの状態。本物のページを映すのは、いちばん近い（座っている）1 台 M だけで、ほかは題名の絵を出す
-        var M = 0, St = [S], dirty = [], shareM = 0; for (var q0 = 1; q0 < 6; q0++) St.push(blank(0)); for (q0 = 0; q0 < 6; q0++) dirty.push(true);
+        var M = 0, St = [S], dirty = [], shareM = 0; for (var q0 = 1; q0 < 7; q0++) St.push(blank(0)); for (q0 = 0; q0 < 7; q0++) dirty.push(true);
         function blank(n) { return { a: '', u: '', t: '', p: 0, s: 0, at: 0, by: '', n: n }; }
         function goM(m) { if (m === M || opened || mouse || !St[m]) return; drop(); near = false; farT = 0; if (awake) sleep(); M = m; S = St[m]; view = ''; last = ''; }
         function put1(m) { var o = { s: pack(St[m]) }; return m ? { m: m, q: o.s } : o; }   // 古い版の人には、2F のパソコンの分だけが伝わる
@@ -4253,9 +4258,9 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         function gathered(pc) { return new Promise(function (ok) { if (pc.iceGatheringState === 'complete') return ok(); var t = setTimeout(ok, 2500); pc.addEventListener('icegatheringstatechange', function () { if (pc.iceGatheringState === 'complete') { clearTimeout(t); ok(); } }); }); }
         function startShare(m5) {
           if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) { toast('この端末のブラウザでは、画面共有を始められません。見ることはできます'); return; }
-          navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 15, width: { max: 1280 }, height: { max: isTouch ? 1280 : 800 } }, audio: true }).then(function (s) {
-            if (share) stopShare(); autoR = 0; share = s; shareM = m5 === 5 ? 5 : M; if (own) own.remove(); own = hid(s); s.getVideoTracks()[0].addEventListener('ended', function () { if (share === s) { stopShare(); } });
-            if (shareM === 5) { var Q5 = St[5] = { a: 'share', u: 'live', t: name + ' さんの画面', p: 1, s: 0, at: performance.now(), by: myId, n: St[5].n + 1, r: 0 }; void Q5; tx('pc', put1(5)); return; }
+          navigator.mediaDevices.getDisplayMedia(m5 === 6 ? { video: { frameRate: 30, width: { max: 1920 }, height: { max: 1080 } }, audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } } : { video: { frameRate: 15, width: { max: 1280 }, height: { max: isTouch ? 1280 : 800 } }, audio: true }).then(function (s) {
+            if (share) stopShare(); autoR = 0; share = s; shareM = m5 >= 5 ? m5 : M; if (m5 === 6) try { s.getVideoTracks()[0].contentHint = 'motion'; } catch (e) {} if (own) own.remove(); own = hid(s); s.getVideoTracks()[0].addEventListener('ended', function () { if (share === s) { stopShare(); } });
+            if (shareM >= 5) { St[shareM] = { a: 'share', u: 'live', t: name + ' さんの画面', p: 1, s: 0, at: performance.now(), by: myId, n: St[shareM].n + 1, r: 0 }; tx('pc', put1(shareM)); return; }
             view = ''; act({ a: 'share', u: 'live', t: name + ' さんの画面', p: 1 });
           }).catch(function (e) { toast(e && e.name === 'NotAllowedError' ? '画面共有をやめました' : '画面共有を始められませんでした'); });
         }
@@ -4473,6 +4478,12 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           hear(); if (awake) { real(true); win.classList.add('show'); ui(); }
           if (!isTouch) { var c = Module.canvas; if (c && c.requestPointerLock) try { var p = c.requestPointerLock(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
         }
+        function big(k) {   // 大きいスクリーン（5 = 講義室、6 = シアター）の画面共有
+          return { start: function () { startShare(k); }, stop: function () { if (share && shareM === k) stopShare(); }, by: function () { return St[k].a === 'share' ? St[k].by : ''; },
+            el: function () { if (share && shareM === k) return own && own.videoWidth ? own : null; var R = rxOf(k); return !R ? null : R.ok && R.v.videoWidth ? R.v : performance.now() - R.imT < 15000 ? R.im : null; },
+            vol: function (x) { var R = RX[k]; if (R) R.v.volume = x; },
+            sound: function (on) { var R = RX[k]; if (!R || !R.ok || R.mu === on) return; R.mu = on; R.v.muted = !on; if (on) R.v.play().catch(function () { R.v.muted = true; R.v.play().catch(function () {}); }); } };
+        }
         var last = '', shT = {}, shI = {}, shC = null;
         var agT = [];
         function again() {
@@ -4520,9 +4531,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           asked: function (p) { if (p && p.i !== myId) St.forEach(function (Q, m) { if (Q.a) setTimeout(function () { tx('pc', put1(m)); }, Q.by === myId ? m * 60 : 400 + Math.random() * 800); }); },
           join: function () { setTimeout(function () { tx('pcq', {}); }, 600); },
           members: function () { St.forEach(function (Q, m) { if (Q.a !== 'share' || Q.by === myId || !Q.by || !st.joined || st.members[Q.by]) return; St[m] = blank(Q.n); dirty[m] = true; if (m === M) { S = St[m]; sync(); ui(); } }); Object.keys(pcs).forEach(function (k) { if (!st.members[k]) { pcs[k].close(); delete pcs[k]; } }); },
-          lec: { start: function () { startShare(5); }, stop: function () { if (share && shareM === 5) stopShare(); }, by: function () { return St[5].a === 'share' ? St[5].by : ''; },
-            el: function () { if (share && shareM === 5) return own && own.videoWidth ? own : null; var R = rxOf(5); return !R ? null : R.ok && R.v.videoWidth ? R.v : performance.now() - R.imT < 15000 ? R.im : null; },
-            sound: function (on) { var R = RX[5]; if (!R || !R.ok || R.mu === on) return; R.mu = on; R.v.muted = !on; if (on) R.v.play().catch(function () { R.v.muted = true; R.v.play().catch(function () {}); }); } },
+          lec: big(5), cine: big(6),
           sharing: function () { return !!share; }, watch: function () { return !!(cur && cur.on && S.a && (S.p || S.a === 'share')); }, mouse: function () { return mouse; }, typing: function () { var a = document.activeElement; return awake && !opened && a && a.tagName === 'INPUT' && win.contains(a); },
           // flags：1 = 画面が見える向き、2 = 自分がこの椅子に座っている（自分の目線）、4 = 照準が画面の上で、手の届く近さ
           frame: function (b, dist, flags, m) {
@@ -4833,7 +4842,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         function about(i) { enter(); cur = 'lift'; $('muT').textContent = nm(i); body.appendChild(mk('p', 'muN', SEC[i][1])); var p = mk('p', '', TH[i][0]); p.style.cssText = 'font-size:17px;line-height:1.95;margin:0 0 18px'; body.appendChild(p); body.appendChild(mk('h4', 'muS', '見どころ')); p = mk('p', '', TH[i][1]); p.style.cssText = 'font-size:16px;line-height:1.9;margin:0'; body.appendChild(p); }
         function lum(c) { var n = parseInt(c.slice(1), 16); return (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11; }
         var tab = 0, flr = 1, spot = null;
-        function inMu() { return here && here[1] < -20; }
+        function inMu() { return here && here[1] < -25; }
         function lift() { tab = 0; guide(); }
         function openGuide() { tab = inMu() ? 0 : 1; if (here && !inMu()) flr = here[1] < -5 ? 0 : here[1] < 3.5 ? 1 : here[1] < 9 ? 2 : here[1] < 13 ? 3 : 4; guide(); }
         function guide() {
@@ -4865,6 +4874,48 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         return { _plan: drawPlan, wants: wants, rev: rev, pic: pic, cap: cap, signs: signs, letters: letters, open: function (k) { art(item(k)); }, theme: theme, about: about, lift: lift, guide: openGuide, board: board, here: function (x, y, z) { here = [x, y, z]; }, _h: function () { return here; }, pos: function (p) { if (spot) Module.HEAPF32.set(spot, p >> 2); }, next: next, go: function () { var g = goTo; goTo = -1; return g; }, isOpen: function () { return shown; }, idle: function () { want.forEach(function (k) { var x = item(k); if (x && !shown) x.im = null; }); want = []; }, _t: function () { return S.map(function (s) { return [s.it.length, s.q.length, s.page]; }); }, _i: item };
       })();
       // ---- 天気：館内スマホの「天気」アプリと、天窓の輪の電光掲示 ----  データは Open-Meteo（キー不要・非商用・CC BY 4.0）
+      // ---- シアター：パソコンの画面を、大きなスクリーンに映す。映像は縮めずにそのまま貼る ----
+      Module.cine = (function () {
+        var win = $('cineWin'), full = $('cineFull'), inR = false, opened = false, was = null, last = 0, avT = 0, av = null, ag = null, bc = null, lastIm = null, idle = '', bs = 0;
+        function P() { return Module.pc && Module.pc.cine; } function by() { return P() ? P().by() : ''; }
+        function nm(k) { return k === myId ? 'あなた' : (st.members[k] || 'だれか') + ' さん'; }
+        function can() { return !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia); }
+        function ui() {
+          var b = by(), me = b === myId; $('cineP').textContent = b ? nm(b) + 'の画面を映しています。' + (me ? 'このウィンドウを裏に回しても続きます。' : '') : can() ? '映画や動画を開いたタブを選ぶと、館内のみんなに見えます。音も流すには、選ぶ画面で「タブの音声も共有する」を入れてください。' : 'この端末からは映せません。パソコンの Chrome か Edge で入った人が映すと、ここで見られます。';
+          $('cineSh').textContent = me ? '映すのをやめる' : b ? '自分の画面に替える' : '画面を映す'; $('cineSh').style.display = can() ? '' : 'none'; $('cineBig').style.display = $('cineV').style.display = b && !me ? '' : 'none';
+        }
+        function open() { if (opened) return; opened = true; if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); win.classList.add('show'); ui(); }
+        function close() { if (!opened) return; opened = false; big(false); win.classList.remove('show'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); if (!isTouch) { var c = Module.canvas; if (c && c.requestPointerLock) try { var p = c.requestPointerLock(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } }
+        function big(on) {
+          var o = full.querySelector('video,img'); if (o) { o.srcObject = null; o.remove(); } full.classList.remove('show'); if (!on) return; var e = P().el(); if (!e) { toast('まだ画面につながっていません。少し待ってください'); return; }
+          if (e.srcObject) { o = document.createElement('video'); o.muted = o.autoplay = o.playsInline = true; o.setAttribute('playsinline', ''); o.srcObject = e.srcObject; o.play().catch(function () {}); } else { o = document.createElement('img'); o.alt = ''; o.src = e.src; } full.insertBefore(o, full.firstChild); full.classList.add('show');
+        }
+        $('cineSh').onclick = function () { if (by() === myId) P().stop(); else P().start(); setTimeout(ui, 300); }; $('cineX').onclick = close; $('cineBig').onclick = function () { big(true); }; $('cineFX').onclick = function () { big(false); }; $('cineVol').oninput = function () { P().vol(this.value / 100); };
+        window.addEventListener('keydown', function (e) { if (opened && e.key === 'Escape') { if (full.classList.contains('show')) big(false); else close(); e.stopImmediatePropagation(); } }, true);
+        ['touchstart', 'touchmove', 'mousedown', 'pointerdown', 'wheel'].forEach(function (t) { [win, full].forEach(function (x) { x.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); }); });
+        function board(t, u) { if (!bc) { bc = document.createElement('canvas'); bc.width = 1024; bc.height = 576; } var g = bc.getContext('2d'), F = '"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif'; g.fillStyle = '#0b0c11'; g.fillRect(0, 0, 1024, 576); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#6d7183'; g.font = '600 54px ' + F; g.fillText(t, 512, 262); g.fillStyle = '#4d5060'; g.font = '26px ' + F; g.fillText(u, 512, 338); }
+        return {
+          open: open, close: close, isOpen: function () { return opened; }, watching: function () { return inR && !!by(); },
+          tick: function (f, p) {   // 1 = 見えている、2 = 部屋の中
+            var n = performance.now(), F = Module.HEAPF32, b = by(), pc = P(); if (inR && !(f & 2)) close(); inR = !!(f & 2); if (b !== was) { was = b; ui(); if (full.classList.contains('show')) big(false); idle = ''; } if (!pc) return 0;
+            if (n - bs > 1000) { bs = n; if (inR && b && b !== myId) pc.vol($('cineVol').value / 100); } if (!f) { pc.sound(false); return 0; }
+            var e = b ? pc.el() : null; pc.sound(inR);
+            if (!e) { F[p] = 16 / 9; F[p + 1] = F[p + 2] = F[p + 3] = 0.03; F[p + 4] = 0; lastIm = null; var k = b ? 'w' : 'i'; if (idle === k || !(f & 1)) return 0; idle = k; if (b) board('まもなく上映', nm(b) + 'の画面をつないでいます'); else board('シアター', '「スクリーンを使う」で、パソコンの画面を映せます'); return 1; }
+            var w = e.videoWidth || e.naturalWidth, h = e.videoHeight || e.naturalHeight; if (!w || !h) return 0; F[p] = w / h; F[p + 4] = 1;
+            if (n - avT > 180) { avT = n; if (!av) { av = document.createElement('canvas'); av.width = 8; av.height = 5; ag = av.getContext('2d', { willReadFrequently: true }); } try { ag.drawImage(e, 0, 0, 8, 5); var d = ag.getImageData(0, 0, 8, 5).data, c = [0, 0, 0]; for (var i = 0; i < d.length; i += 4) for (var j = 0; j < 3; j++) c[j] += d[i + j]; for (j = 0; j < 3; j++) F[p + 1 + j] = Math.pow(c[j] / 40 / 255, 1.25); } catch (x) {} }
+            if (!(f & 1) || full.classList.contains('show') || n - last < ((Module.gq | 0) < 1 ? 62 : isTouch ? 45 : 30)) return 0; if (!e.videoWidth) { if (lastIm === e) return 0; lastIm = e; } last = n; idle = ''; return 1;
+          },
+          tex: function (gl, t) { var e = idle ? bc : P().el() || bc, T = gl.TEXTURE_2D; if (!t || !e) return; gl.bindTexture(T, t); try { gl.texImage2D(T, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, e); } catch (x) {} gl.texParameteri(T, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(T, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(T, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(T, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.bindTexture(T, null); },
+          signs: function (p) {
+            var c = document.createElement('canvas'); c.width = c.height = 1024; var g = c.getContext('2d'), M = '"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif', S = '"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#17171b'; g.fillRect(0, 0, 1024, 1024);
+            g.fillStyle = '#34221a'; g.fillRect(0, 0, 1024, 128); g.strokeStyle = '#c9a65c'; g.lineWidth = 4; g.strokeRect(8, 8, 1008, 112); g.fillStyle = '#faecce'; g.font = '600 82px ' + M; g.fillText('シアター', 512, 66);
+            g.fillStyle = '#1f8a50'; g.fillRect(0, 128, 364, 128); g.fillStyle = '#f4fff6'; g.font = '700 84px ' + S; g.fillText('出口', 182, 196);
+            for (var i = 0; i < 14; i++) { var x = 64 + (i % 8) * 128, y = 320 + Math.floor(i / 8) * 128; g.beginPath(); g.arc(x, y, 54, 0, 7); g.fillStyle = '#3a3b44'; g.fill(); g.lineWidth = 5; g.strokeStyle = '#c9ccd8'; g.stroke(); g.fillStyle = '#fff'; g.font = '700 72px ' + S; g.fillText(String.fromCharCode(65 + i), x, y + 5); }
+            Module.HEAPU8.set(g.getImageData(0, 0, 1024, 1024).data, p);
+          }
+        };
+      })();
+
       // ---- 講義室のスクリーン：写真・手書き・画面共有。同じ部屋の全員に、同じものが見える ----
       Module.lec = (function () {
         var W = 1600, H = 900, INK = ['#1d1f24', '#d8322c', '#1f63d6', '#1c8a4c', '#e07a12', '#8a3fc0', '#ffffff'], WD = [4, 8, 18], MAXP = 30;
@@ -5052,7 +5103,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           },
           signs: function (p) {
             var c = document.createElement('canvas'); c.width = 1024; c.height = 512; var g = c.getContext('2d'), F = '"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-            [['渡り廊下　講義室', '#34221a', '#faecce'], ['講義室', '#34221a', '#faecce'], ['準備中', '#f4eee0', '#4a382a'], ['地下閲覧室', '#34221a', '#faecce']].forEach(function (r, i) { g.fillStyle = r[1]; g.fillRect(0, i * 128, 1024, 128); g.strokeStyle = '#c9a65c'; g.lineWidth = 4; g.strokeRect(8, i * 128 + 8, 1008, 112); g.fillStyle = r[2]; g.font = '600 82px ' + F; g.fillText(r[0], 512, i * 128 + 66); });
+            [['渡り廊下　講義室・シアター', '#34221a', '#faecce'], ['講義室', '#34221a', '#faecce'], ['準備中', '#f4eee0', '#4a382a'], ['地下閲覧室', '#34221a', '#faecce']].forEach(function (r, i) { g.fillStyle = r[1]; g.fillRect(0, i * 128, 1024, 128); g.strokeStyle = '#c9a65c'; g.lineWidth = 4; g.strokeRect(8, i * 128 + 8, 1008, 112); g.fillStyle = r[2]; g.font = '600 82px ' + F; g.fillText(r[0], 512, i * 128 + 66, 930); });
             Module.HEAPU8.set(g.getImageData(0, 0, 1024, 512).data, p);
           },
           // キャラの講義：スライドの絵を足して映す／前に足したものを映す
@@ -5863,6 +5914,13 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         // ---- 登録したモデル：端末の中（IndexedDB）に、照合用の番号（PMX の SHA-256 の先頭）ごとに置く ----
         var boxOf = {};   // 「みんなの箱」から来たモデル：番号 → { f: ファイル名, sha: 中身の版 }
         var many = {}; try { many = JSON.parse(localStorage.getItem('skin_many') || '{}') || {}; } catch (e) {}   // 何体も入った箱の zip：中身の版 → [{ id, n }]
+        var cnt = {};   // zip の中の PMX の数（zip の終わりの目録だけを読むので、全部はダウンロードしない）
+        function peek(f) {
+          if (cnt[f.sha] !== undefined) return Promise.resolve(cnt[f.sha]); if (many[f.sha]) return Promise.resolve(many[f.sha].length);
+          return fetch(skinUrl(f.name, f.sha), { headers: { Range: 'bytes=' + Math.max(0, f.size - 131072) + '-' } }).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) {
+            var d = new Uint8Array(b, Math.max(0, b.byteLength - 131072)), v = new DataView(d.buffer, d.byteOffset, d.length), n = 0; for (var i = 0; i + 46 < d.length; i++) if (v.getUint32(i, true) === 0x02014b50) { var L = v.getUint16(i + 28, true), e = i + 46 + L; if (e <= d.length && /^\.pmx$/i.test(String.fromCharCode.apply(null, d.subarray(e - 4, e)))) n++; i += 45 + L; }
+            cnt[f.sha] = n; return n; });
+        }
         function noteMany(sha, px) { delete many[sha]; many[sha] = px.map(function (f) { return { id: f.id, n: f.name.split('/').pop().replace(/\.pmx$/i, '') }; }); var k = Object.keys(many); if (k.length > 30) delete many[k[0]]; try { localStorage.setItem('skin_many', JSON.stringify(many)); } catch (e) {} }
         function manyName(id) { var b = boxOf[id], x = b && many[b.sha] && many[b.sha].filter(function (q) { return q.id === id; })[0]; return x ? x.n : ''; }
         var waits = {}, have = {}, mem = {}, S = {}, hN = 0, noPeers = false, told = {}, tries = {};
@@ -6080,7 +6138,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
             $('skinBox').scrollTop = 0; return;
           }
           var ids = Object.keys(boxOf).filter(function (id) { return boxOf[id].f === f.name && boxOf[id].sha === f.sha && have[id] !== undefined; });
-          if (ids.length === 1) select(ids[0]); else boxPick(f, false);
+          if (ids.length === 1) { busy = true; say('調べています…'); peek(f).catch(function () { return 1; }).then(function (n) { busy = false; if (n > 1) boxPick(f, false); else select(ids[0]); }); } else boxPick(f, false);
           $('skinBox').scrollTop = 0;
         }
         // 近くの人が箱のスキンを着ていたら、同じものを箱から取ってくる（中身が本当に同じかは、番号で確かめる）
@@ -6115,7 +6173,8 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           BOX.files.forEach(function (f) {
             var on = !!(M.own && boxOf[M.own.id] && boxOf[M.own.id].f === f.name), pic = '👕', p = BOX.pics[f.base];
             if (p) { pic = new Image(); pic.alt = ''; pic.src = skinUrl(p.name, p.sha); }
-            card(pic, f.base.replace(/_/g, ' '), (f.size / 1048576).toFixed(1) + ' MB', on, [[on ? (many[f.sha] ? 'ほかの姿' : '着用中') : '着る', function () { wear(f); }, 0, busy || on && !many[f.sha]], ['説明', function () { readme(f); }, 1]]);
+            var mul = !!many[f.sha] || cnt[f.sha] > 1; if (on && !mul && cnt[f.sha] === undefined) { if (!f.pk) { f.pk = 1; peek(f).then(function (n) { if (n > 1) ui(); }).catch(function () {}); } }
+            card(pic, f.base.replace(/_/g, ' '), (f.size / 1048576).toFixed(1) + ' MB', on, [[on ? (mul ? 'ほかの姿' : '着用中') : '着る', function () { wear(f); }, 0, busy || on && !mul], ['説明', function () { readme(f); }, 1]]);
           });
           $('skinNote').textContent = BOX.state === 'loading' ? '一覧を読み込んでいます…' : BOX.state === 'ng' ? '一覧を読み込めませんでした。少し待ってから開き直してください' : BOX.files.length ? '' : 'まだスキンが入っていません';
         }
@@ -6386,11 +6445,11 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         try { var c0 = JSON.parse(localStorage.getItem('buddy') || 'null'); if (c0) { C.name = String(c0.name || 'キャラ').slice(0, 12); C.id = String(c0.id || ''); C.on = !!c0.on; C.sh = c0.sh !== false; C.pass = String(c0.pass || '').slice(0, 100); C.per = String(c0.per || '').slice(0, 400); } } catch (e) {}
         function save() { try { localStorage.setItem('buddy', JSON.stringify(C)); } catch (e) {} }
         var YB = -9.5, MB = -45.5, PL = [   // [名前, 言い方, x, y, z]
-          ['美術館', '美術館|びじゅつかん|ミュージアム', 0, MB, 7.2], ['新館', '新館', 32.6, MB, -0.2], ['名画の回廊', '回廊|睡蓮|カフェ', -10.6, MB, -54.9], ['講義室', '講義室|教室|こうぎ', -15, YB, -62.2], ['渡り廊下', '渡り廊下|廊下|湖', -6, YB, -72],
+          ['美術館', '美術館|びじゅつかん|ミュージアム', 0, MB, 7.2], ['新館', '新館', 32.6, MB, -0.2], ['名画の回廊', '回廊|睡蓮|カフェ', -10.6, MB, -54.9], ['講義室', '講義室|教室|こうぎ', -15, YB, -62.2], ['渡り廊下', '渡り廊下|廊下|湖', -6, YB, -72], ['シアター', 'シアター|映画', 6.2, -13.1, -61.4],
           ['ビリヤード', 'ビリヤード|玉突き', 9.5, YB, -40.5], ['ゲーム机', 'ゲーム|麻雀|将棋|オセロ|リバーシ', -9.5, YB, -40.8], ['暖炉', '暖炉|焚き火|たき火|だんろ|火のところ', -6, YB, -12.6], ['地下の自習席', '自習|勉強', 0, YB, -20], ['地下', '地下|下の階', 0, YB, -17],
           ['ピアノ', 'ピアノ', 3.4, 4.8, -5], ['2階のパソコン', 'パソコン|PC', -3.2, 4.8, -5], ['本さがし機', '本さがし|本探し|検索', 0, 9.6, -28.5], ['自分の本棚', '自分の本棚|わたしの本棚|俺の本棚|僕の本棚', 7, 9.6, -28.5], ['YouTube Music の部屋', 'youtube|ユーチューブ', 0, 9.6, -36], ['Spotify の部屋', 'spotify|スポティファイ', -36, 9.6, 0], ['ラジオの部屋', 'ラジオ', 0, 9.6, 36], ['Jamendo の部屋', 'jamendo|ジャメンド', 36, 9.6, 0], ['ポッドキャスト', 'ポッドキャスト', -29.5, 9.6, 12.5],
           ['4階', '4階|四階|いちばん上|一番上', 0, 13.6, 35.8], ['3階', '3階|三階', 0, 9.6, 27], ['2階', '2階|二階', 3.4, 4.8, -8], ['おすすめの本', 'おすすめ', 0, 0, 4.4], ['1階', '1階|一階|入口|玄関|エントランス', 0, 0, 5]];
-        function where(x, y, z) { var b = '', bd = 14; PL.forEach(function (p) { if (Math.abs(p[3] - y) > 2) return; var d = Math.hypot(p[2] - x, p[4] - z); if (d < bd) { bd = d; b = p[0]; } }); return b || (y < -20 ? '美術館' : y < -5 ? '地下' : y < 2 ? '1階' : y < 8 ? '2階' : y < 12 ? '3階' : '4階'); }
+        function where(x, y, z) { var b = '', bd = 14; PL.forEach(function (p) { if (Math.abs(p[3] - y) > 2) return; var d = Math.hypot(p[2] - x, p[4] - z); if (d < bd) { bd = d; b = p[0]; } }); return b || (y < -25 ? '美術館' : y < -5 ? '地下' : y < 2 ? '1階' : y < 8 ? '2階' : y < 12 ? '3階' : '4階'); }
         function findPlace(t) { t = t.toLowerCase(); for (var i = 0; i < PL.length; i++) if (new RegExp(PL[i][1], 'i').test(t)) return PL[i]; return null; }
         function pick(a) { return a[Math.random() * a.length | 0]; }
         // ---- 基本の言葉への返事（AI なし） ----
@@ -6697,6 +6756,7 @@ ${String(p?.text??"").slice(0,3e3)}`});if(typeof p?.img==="string"&&/^[A-Za-z0-9
             if (S.on && C.sh) { var k = api.face(), fc = k & 15, hop = F[b + 11] === 4; sendBud(S.x, S.y, S.z, F[b + 10], (S.sit ? 2 | (S.read ? 512 : 0) : (S.read ? 128 : 0) | (F[b + 12] ? 256 : 0)) | (hop ? 8 : 0) | (F[b + 11] === 1 ? 1 << 17 : 0) | fc << 19 | (k & 16 ? 1 << 23 : 0), C.name + '（' + (name || 'ゲスト') + 'のキャラ）', L && PZ && PZ[1] ? PZ : null); } },
           pres: function () { return S.on && C.sh && C.id && Module.mmd.list ? { i: C.id, t: (Module.mmd.list().filter(function (m) { return m.id === C.id; })[0] || {}).title || '', f: Module.mmd.boxFile(C.id) } : null; },
           event: function (e) {
+            if (e === 12) { speak(pick(['ゆっくり休んでね。', 'いつもおつかれさま。少し休もう。']), 1); return; } if (e === 13) { speak('渡り廊下の窓ぎわに、クッションの長いすがあるよ。先にそこへ座ってね。', 1); return; }
             if (L && (e === 1 || e === 2) && !L.lead) return; if (e === 1 && lead) { speak(pick([lead + 'に着いたよ。', '着いた、ここが' + lead + '。']), 2); lead = ''; if (after) { var af = after; after = ''; setTimeout(function () { if (S.on && !lead) act({ do: af }); }, 900); } } else if (e === 2) { speak('ごめん、そこへは行けないみたい。', 7); lead = after = ''; } else if (e === 4) speak('空いてる席が見つからないな。', 7); else if (e === 5 && find) got(); else if (e === 5 && S.mode === 6) speak(pick(['これにしようかな。', 'おもしろそうなの、見つけた。']), 1); else if (e === 6 && find) found(); else if (e === 9) { if (!find) { speak(pick(['ふう、おもしろかった。', '読みおわったよ。']), 1); if (back) { back = 0; Q.push([3]); } } } else if (e === 6) speak('このへんに本棚がないみたい。', 7); else if (e === 7) speak(pick(['こっちだよー。', 'ゆっくりでいいよ、待ってるね。']), 1); else if (e === 8) speak(pick(['おまたせ！', '追いついた。']), 2);
           },
           label: function (x, y, v) {
@@ -6712,7 +6772,7 @@ ${String(p?.text??"").slice(0,3e3)}`});if(typeof p?.img==="string"&&/^[A-Za-z0-9
         };
         function say(n, t, mine) { log.push([n, t, mine]); if (log.length > 30) log.shift(); draw(); }
         function tell(t, quick) {
-          t = String(t || '').trim().slice(0, 120); if (!t || !S.on || busy) return; say('あなた', t, true); if (lcmd(t)) return; if (Module.face) Module.face.talk(t); busy = 1; draw();
+          t = String(t || '').trim().slice(0, 120); if (!t || !S.on || busy) return; say('あなた', t, true); if (lcmd(t)) return; if (/膝枕|膝まくら|ひざまくら|ひざ枕/.test(t)) { Q.push([20]); return; } if (Module.face) Module.face.talk(t); busy = 1; draw();
           var ctx = { name: C.name, place: where(S.x, S.y, S.z), distance: +S.d.toFixed(1), sitting: !!S.sit, reading: !!S.read, log: log.slice(-12), places: api.places };
           if (L && L.data && L.i >= 0 && !quick) { var o = L, w1 = wish(t) || rules(t); if (!w1.do || w1.lost || /^(none|wave|nod|shake)$/.test(w1.do)) { var s1 = o.data.s[o.i]; o.st = 'wait'; if (!o.mv) lpose(3); ctx.lecture = { title: o.data.title, head: s1.head, body: lbody(s1) }; ctx.persona = C.per; ctx.log = ctx.log.slice(0, -1); ctx.doc = know(t) || undefined; call({ text: t, ctx: ctx }).then(function (a) { return a.say; }, function (e) { return 'ごめん、いまうまく答えられないみたい。' + (WHY[e.why] || ''); }).then(function (a) { busy = 0; draw(); if (L !== o) return; o.q = lsent(a); o.st = 'ask'; o.t = 0; }); return; } }
           Promise.resolve(quick ? wish(t) || rules(t) : api.brain(t, ctx)).catch(function () { return rules(t); }).then(function (a) { setTimeout(function () { busy = 0; act(a); draw(); }, 350); });
@@ -6760,7 +6820,7 @@ ${String(p?.text??"").slice(0,3e3)}`});if(typeof p?.img==="string"&&/^[A-Za-z0-9
       // ---- 左上の小さな地図：階の絵は1枚だけ作っておき、動いたときだけ、まわりを切り取って写す ----
       Module.mini = (function () {
         var c = $('mini'), g = c.getContext('2d'), N = c.width, on = false, base = null, bk = -9, tm = 0, key = '', RM = [17, 10, 15, 21, 21, 20], NM = ['B1', '1F', '2F', '3F', '4F', '美術館'];
-        function floor(y) { return y < -20 ? 5 : y < -5 ? 0 : y < 3.5 ? 1 : y < 9 ? 2 : y < 13 ? 3 : 4; }
+        function floor(y) { return y < -25 ? 5 : y < -5 ? 0 : y < 3.5 ? 1 : y < 9 ? 2 : y < 13 ? 3 : 4; }
         function plan(k) {   // 場所 → 絵の中の位置も、いっしょに持つ
           if (bk === k) return base; var e = document.createElement('canvas'), q = e.getContext('2d'); bk = k;
           if (k === 5) { var S = 7.6; e.width = 1200; e.height = 1040; q.fillStyle = '#f4efe4'; q.fillRect(0, 0, 1200, 1040); Module.museum._plan(q, 1180, 8, S, 21, null); base = { e: e, S: S, xy: function (x, z) { return [1180 - (x + 30) * S, 8 + (48 - z) * S]; } }; return base; }
