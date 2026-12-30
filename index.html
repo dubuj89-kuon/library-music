@@ -727,7 +727,8 @@
       <div id="gqSeg" role="group" aria-label="画質"><button data-q="0">とても軽い</button><button data-q="1">軽い</button><button data-q="2">ふつう</button><button data-q="3">きれい</button></div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><label style="display:flex;align-items:center;gap:8px;flex:1 1 auto"><input type="checkbox" id="earChk" style="width:auto"> 🎧 立体音響（イヤホン用）</label><button type="button" id="earTry" style="flex:0 0 auto;width:auto;min-height:40px;padding:0 14px">ためす</button></div>
       <label style="display:flex;align-items:center;gap:10px">🔊 効果音<input type="range" id="sfV" min="0" max="100" style="flex:1;min-width:0"></label>
-      <details id="sfBox" style="margin:2px 0 8px"><summary style="cursor:pointer;padding:8px 0">効果音の箱を見る</summary><div id="sfSt" style="font-size:13px;opacity:.8;margin-bottom:4px"></div><div id="sfL"></div></details>
+      <label style="display:flex;align-items:center;gap:10px">🍃 環境音<input type="range" id="amV" min="0" max="100" style="flex:1;min-width:0"></label>
+      <details id="sfBox" style="margin:2px 0 8px"><summary style="cursor:pointer;padding:8px 0">音の箱を見る</summary><div id="sfSt" style="font-size:13px;opacity:.8;margin-bottom:4px"></div><div id="sfL"></div></details>
       <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="snowChk" style="width:auto"> ❄ 雪を降らせる（冬）</label>
       <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="autoChk" style="width:auto"> 重いとき、自動で少し粗くする</label>
       <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="miniChk" style="width:auto"> 🧭 左上に小さな地図を出す</label>
@@ -786,7 +787,11 @@
         });
         return c;
       })(),
+<<<<<<< HEAD
+      locateFile: function (p) { return p + '?v=1798601451'; },   // 更新したときに古い index.wasm が使われないように
+=======
       locateFile: function (p) { return p + '?v=1798569356'; },   // 更新したときに古い index.wasm が使われないように
+>>>>>>> aa08d93b5c94ce094db742bb0116b2f8677ca0b0
       print: function (t) { console.log(t); },
       printErr: function (t) { console.warn(t); },
       setStatus: function (t) {
@@ -1956,7 +1961,11 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       };
     })();
   </script>
+<<<<<<< HEAD
+  <script async type="text/javascript" src="index.js?v=1798601451"></script>
+=======
   <script async type="text/javascript" src="index.js?v=1798569356"></script>
+>>>>>>> aa08d93b5c94ce094db742bb0116b2f8677ca0b0
 
   <script>
     // ---- みんなで：Supabase Realtime で同じ部屋の人と位置・スタンプを送り合う ----
@@ -2056,6 +2065,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
             .on('broadcast', { event: 'vd' }, function (m) { mine.peerVend(m.payload); })
             .on('broadcast', { event: 'shq' }, function (m) { mine.asked(m.payload); })
             .on('broadcast', { event: 'shd' }, function (m) { mine.got(m.payload); })
+            .on('broadcast', { event: 'dr' }, function (m) { Module.door.recv(m.payload); })
             .on('broadcast', { event: 'pc' }, function (m) { Module.pc.recv(m.payload); })
             .on('broadcast', { event: 'gm' }, function (m) { Module.games.recv(m.payload); }).on('broadcast', { event: 'pl' }, function (m) { Module.pool.recv(m.payload); })
             .on('broadcast', { event: 'lec' }, function (m) { if (Module.lec) Module.lec.recv(m.payload); })
@@ -6311,14 +6321,24 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       // ---- いっしょに過ごすキャラ：話しかけると返事をして、その通りに動く。頭脳（brain）はあとで AI に差し替えられる ----
       // ---- キャラの声：この端末の中で作って鳴らす。声のファイルは、この端末にだけ保存する ----
       // ---- 効果音の箱：sounds フォルダに、決まった名前で入れた音を鳴らす（なければ何も鳴らない） ----
+      Module.door = (function () {
+        var q = 0, last = [0, 0];
+        return { go: function (k, o) { if (k < 0) { var v = q; q = 0; return v; } var st = Module.net && Module.net._st, n = performance.now(); if (st && st.ch && st.joined && n - last[k] > 300) { last[k] = n; st.ch.send({ type: 'broadcast', event: 'dr', payload: { i: st.me && st.id || '', k: k, o: o } }); } return 0; },
+          recv: function (p) { if (!p || (p.k !== 0 && p.k !== 1)) return; q = q & ~(3 << p.k * 2) | (1 | (p.o ? 2 : 0)) << p.k * 2; } };
+      })();
       Module.sfx = (function () {
         // 番号、英語の名前、日本語の名前、説明、大きさ
-        var T = [[1, 'book-take', ['本をとる', '本を取る'], '本をとる', 0.5], [2, 'book-put', ['本をもどす', '本を戻す'], '本を棚にもどす', 0.5], [20, 'book-place', ['本を置く', '本をおく'], '本を置く（台・机）', 0.5], [3, 'book-open', ['本をひらく', '本を開く'], '本をひらく', 0.45], [4, 'book-close', ['本をとじる', '本を閉じる'], '本をとじる', 0.45], [5, 'page', ['めくる', 'ページをめくる'], 'ページをめくる', 0.5], [10, 'step', ['歩く', 'あるく', '足音'], '歩く（木の床・ふつう）', 0.32], [11, 'step-carpet', ['歩くじゅうたん', '足音じゅうたん'], '歩く（じゅうたん）', 0.26], [12, 'step-stone', ['歩く石', '歩く美術館', '足音石'], '歩く（美術館）', 0.32], [6, 'jump', ['ジャンプ'], 'ジャンプ', 0.35], [7, 'land', ['着地'], '着地', 0.45], [8, 'sit', ['座る', 'すわる'], '座る', 0.35], [9, 'stand', ['立つ', 'たつ'], '立つ', 0.35]];
+        var T = [[1, 'book-take', ['本をとる', '本を取る'], '本をとる', 0.5], [2, 'book-put', ['本をもどす', '本を戻す'], '本を棚にもどす', 0.5], [20, 'book-place', ['本を置く', '本をおく'], '本を置く（台・机）', 0.5], [3, 'book-open', ['本をひらく', '本を開く'], '本をひらく', 0.45], [4, 'book-close', ['本をとじる', '本を閉じる'], '本をとじる', 0.45], [5, 'page', ['めくる', 'ページをめくる'], 'ページをめくる', 0.5], [10, 'step', ['歩く', 'あるく', '足音'], '歩く（木の床・ふつう）', 0.32], [11, 'step-carpet', ['歩くじゅうたん', '足音じゅうたん'], '歩く（じゅうたん）', 0.26], [12, 'step-stone', ['歩く石', '歩く美術館', '足音石'], '歩く（美術館）', 0.32], [6, 'jump', ['ジャンプ'], 'ジャンプ', 0.35], [7, 'land', ['着地'], '着地', 0.45], [8, 'sit', ['座る', 'すわる'], '座る', 0.35], [9, 'stand', ['立つ', 'たつ'], '立つ', 0.35],
+          [21, 'door-open', ['扉を開ける', '扉をあける', '扉を開く', 'ドアを開ける'], '扉を開ける', 0.45, '扉・機械'], [22, 'door-close', ['扉を閉める', '扉をしめる', '扉を閉じる', 'ドアを閉める'], '扉を閉める', 0.45], [23, 'machine', ['本さがし機', '本探し機'], '本さがし機から本が出る', 0.4], [26, 'cinema-buzzer', ['上映ブザー', '映画ブザー', 'ブザー'], '映画館で上映が始まる', 0.4],
+          [30, 'amb-hall', ['ホール'], '吹き抜けのホール', 1, '場所の音（くり返し流れる）'], [31, 'amb-basement', ['地下'], '地下の閲覧室', 1], [32, 'amb-lake', ['湖', '湖の廊下'], '湖ぞいの廊下', 1], [33, 'amb-museum', ['美術館'], '美術館', 1], [34, 'amb-cinema', ['映画館'], '映画館', 1], [35, 'amb-lecture', ['講義室'], '講義室', 1],
+          [40, 'far', ['遠くの物音', '物音'], '遠くの物音（ときどき。何個でも）', 0.16, 'ときどき鳴る音'], [36, 'rain', ['雨', '雨の音'], '雨（天気が雨のとき、くり返し）', 1, '天気（スマホの「天気」の1つ目の都市）'], [28, 'thunder', ['雷', 'かみなり'], '雷（雷雨のとき、ときどき）', 0.4],
+          [25, 'bell', ['鐘', '時報'], '1時間ごとの鐘', 0.4, '時間'], [29, 'newyear-bell', ['除夜の鐘'], '除夜の鐘（大晦日の23:45〜0:15、30秒ごと）', 0.45]];
+        function isAmb(k) { return k >= 30 && k < 40; }
         var by = {}, S = {}, vol = 70, list = null, note = '', gh = /^([^.]+)\.github\.io$/.exec(location.hostname), REPO = gh ? gh[1] + '/' + (location.pathname.split('/')[1] || location.hostname) : 'dubuj89-kuon/library-music', out = null, loop = null, going = false, bad = [];
         T.forEach(function (t) { S[t[0]] = { t: t, f: [], last: -1, at: 0 }; by[t[1].replace(/-/g, '')] = t[0]; t[2].forEach(function (n) { by[n.normalize('NFKC')] = t[0]; }); });
         try { var v0 = localStorage.getItem('sfx_vol'); if (v0 !== null) vol = Math.max(0, Math.min(100, +v0 || 0)); } catch (e) {}
         function slot(n) { var m = /^(.*)\.(mp3|m4a|wav|ogg|aac|flac)$/i.exec(n); if (!m) return -1; return by[m[1].normalize('NFKC').toLowerCase().replace(/[\s_\-ー()・]+/g, function (q) { return /ー/.test(q) ? q.replace(/[^ー]/g, '') : ''; }).replace(/\d+$/, '')] || 0; }
-        function put(L) { list = L; bad = []; T.forEach(function (t) { S[t[0]].f = []; }); L.forEach(function (x) { var k = slot(x.name); if (k < 0) return; if (!k || x.size > 3e6) { bad.push(x.name + (k ? '（3MBをこえています）' : '（名前が合っていません）')); return; } S[k].f.push({ n: x.name, u: 'sounds/' + encodeURIComponent(x.name) + '?v=' + String(x.sha || '').slice(0, 8), b: null, s: 0 }); }); draw(); }
+        function put(L) { list = L; bad = []; T.forEach(function (t) { S[t[0]].f = []; }); L.forEach(function (x) { var k = slot(x.name); if (k < 0) return; if (!k || x.size > (isAmb(k) ? 8e6 : 3e6)) { bad.push(x.name + (k ? (isAmb(k) ? '（8MBをこえています）' : '（3MBをこえています）') : '（名前が合っていません）')); return; } S[k].f.push({ n: x.name, u: 'sounds/' + encodeURIComponent(x.name) + '?v=' + String(x.sha || '').slice(0, 8), b: null, s: 0 }); }); draw(); }
         (function () {
           var c = null; try { c = JSON.parse(localStorage.getItem('sfx_box') || 'null'); } catch (e) {} if (c && c.repo !== REPO) c = null; if (c) put(c.list); if (c && Date.now() - c.t < 120000) return;
           fetch('https://api.github.com/repos/' + REPO + '/contents/sounds', { cache: 'no-store' }).then(function (r) { if (r.status === 404) return []; if (!r.ok) throw 0; return r.json(); }).then(function (L) { L = (Array.isArray(L) ? L : []).filter(function (x) { return x.type === 'file' || !x.type; }).map(function (x) { return { name: x.name, sha: x.sha, size: x.size }; }); put(L); try { localStorage.setItem('sfx_box', JSON.stringify({ repo: REPO, t: Date.now(), list: L })); } catch (e) {} }).catch(function () { if (!list) { note = '一覧を取れませんでした。少したってから開き直してください'; draw(); } });
@@ -6330,13 +6350,37 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           var L = [], low = mx; for (i = 0; i < N; i++) { var on = e[i] > mx * 0.22, p = L[L.length - 1]; if (on && (p === undefined || i - p >= 44 && low < mx * 0.12)) { L.push(i); low = mx; } if (L.length && i > L[L.length - 1] + 4 && e[i] < low) low = e[i]; }
           if (L.length < 2) return null; return L.map(function (a, n) { var x = Math.max(0, a * 0.005 - 0.008), z = n + 1 < L.length ? L[n + 1] * 0.005 - 0.015 : b.duration; return [x, Math.min(0.7, z - x)]; }).filter(function (x) { return x[1] > 0.05; });
         }
-        function prep(o, b, k) { var d = b.getChannelData(0), pk = 0, i, a = 0, w = b.sampleRate * 0.05 | 0, s = 0, mx = 0; for (i = 0; i < d.length; i++) { var v = Math.abs(d[i]); if (v > pk) pk = v; s += d[i] * d[i]; if (i % w === w - 1) { if (s > mx) mx = s; s = 0; } } if (!pk) return; while (a < d.length && Math.abs(d[a]) < pk * 0.03) a++; var rms = Math.sqrt(Math.max(mx, s) / w); o.off = Math.max(0, a / b.sampleRate - 0.005); o.g = Math.min(20, 0.22 / (rms + 1e-5), 0.95 / pk); o.b = b; o.cut = k >= 10 && k < 13 && b.duration - o.off > 0.5 ? steps(b) : null; o.loop = !o.cut && k >= 10 && k < 13 && b.duration - o.off > 1.6; }
+        // くり返す環境音：90 秒までにして、終わりと始まりをなめらかにつなぐ
+        function prepA(o, b) {
+          var sr = b.sampleRate, N = Math.min(b.length, sr * 90 | 0), C = Math.min(2, b.numberOfChannels), n = Module._ac.createBuffer(C, N, sr), f = Math.min(sr * 2, N / 4) | 0, e = 0, pk = 0; for (var c = 0; c < C; c++) { var d = n.getChannelData(c); d.set(b.getChannelData(c).subarray(0, N)); for (var i = 0; i < f; i++) { var u = i / f; d[i] = d[i] * Math.sqrt(u) + d[N - f + i] * Math.sqrt(1 - u); } for (i = 0; i < N; i += 3) { var v = d[i]; e += v * v; if (v > pk) pk = v; else if (-v > pk) pk = -v; } }
+          if (!pk) return; o.g = Math.min(8, 0.06 / (Math.sqrt(e / (C * N / 3)) + 1e-5), 0.8 / pk); o.end = (N - f) / sr; o.b = n;
+        }
+        function prep(o, b, k) { if (isAmb(k)) { prepA(o, b); return; }  var d = b.getChannelData(0), pk = 0, i, a = 0, w = b.sampleRate * 0.05 | 0, s = 0, mx = 0; for (i = 0; i < d.length; i++) { var v = Math.abs(d[i]); if (v > pk) pk = v; s += d[i] * d[i]; if (i % w === w - 1) { if (s > mx) mx = s; s = 0; } } if (!pk) return; while (a < d.length && Math.abs(d[a]) < pk * 0.03) a++; var rms = Math.sqrt(Math.max(mx, s) / w); o.off = Math.max(0, a / b.sampleRate - 0.005); o.g = Math.min(20, 0.22 / (rms + 1e-5), 0.95 / pk); o.b = b; o.cut = k >= 10 && k < 13 && b.duration - o.off > 0.5 ? steps(b) : null; o.loop = !o.cut && k >= 10 && k < 13 && b.duration - o.off > 1.6; }
         function get(o, k) { if (o.s) return; o.s = 1; var c = Module._ac; fetch(o.u).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (a) { return new Promise(function (ok, no) { var p = c.decodeAudioData(a, ok, no); if (p && p.catch) p.catch(no); }); }).then(function (b) { prep(o, b, k); draw(); }).catch(function () { o.s = 2; bad.push(o.n + '（読み込めませんでした）'); draw(); }); }
-        function warm() { var c = Module._ac; if (!list || !c || c.state !== 'running') return; T.forEach(function (t) { S[t[0]].f.forEach(function (o) { get(o, t[0]); }); }); }
-        setInterval(function () { warm(); if (loop && performance.now() > loop.till) endLoop(); }, 150);
+        function warm() { var c = Module._ac; if (!list || !c || c.state !== 'running') return; T.forEach(function (t) { if (!isAmb(t[0])) S[t[0]].f.forEach(function (o) { get(o, t[0]); }); }); }
+        setInterval(function () { warm(); around(); if (loop && performance.now() > loop.till) endLoop(); }, 150);
         function bus(c) { if (!out || out.context !== c) { out = c.createGain(); out.connect(c.destination); } out.gain.value = Math.pow(vol / 100, 1.5) * 1.6; return out; }
+        // ---- 環境音：いる場所の音をゆっくり入れかえる。雨・雷・遠くの物音・鐘もここで ----
+        var zone = -1, amb = {}, aVol = 60, aOut = null, farAt = 0, bolt = 0, hour = new Date().getHours(), nyAt = 0; try { var v1 = localStorage.getItem('amb_vol'); if (v1 !== null) aVol = Math.max(0, Math.min(100, +v1 || 0)); } catch (e) {}
+        function lay(k, g) {   // k の音を大きさ g で流す（0 なら消していく）
+          var c = Module._ac, q = S[k], a = amb[k]; if (g <= 0 || !q.f.length) { if (a) { delete amb[k]; a.g.gain.setTargetAtTime(0, c.currentTime, 0.7); try { a.s.stop(c.currentTime + 4); } catch (e) {} a.o.b = null; a.o.s = 0; } return; }
+          if (!a) { var o = q.f[Math.floor(Date.now() / 6e5) % q.f.length]; if (!o.b) { get(o, k); return; } var s = c.createBufferSource(), n = c.createGain(); s.buffer = o.b; s.loop = true; s.loopEnd = o.end; n.gain.value = 0; s.connect(n); n.connect(aOut); s.start(0, Math.random() * o.end); a = amb[k] = { s: s, g: n, o: o, v: -1 }; }
+          if (a.v !== g) { a.v = g; a.g.gain.setTargetAtTime(g * a.o.g, c.currentTime, 1.1); }
+        }
+        function far(k, g, cut) { var c = Module._ac, F = S[k].f.filter(function (o) { return o.b; }); if (!F.length) return false; var o = F[Math.floor(Math.random() * F.length)], s = c.createBufferSource(), n = c.createGain(), l = c.createBiquadFilter(); s.buffer = o.b; l.type = 'lowpass'; l.frequency.value = cut; n.gain.value = o.g * S[k].t[4] * g; s.connect(l); l.connect(n); if (c.createStereoPanner) { var p = c.createStereoPanner(); p.pan.value = Math.random() * 1.6 - 0.8; n.connect(p); p.connect(aOut); } else n.connect(aOut); s.start(0, o.off, 20); return true; }
+        function around() {
+          var c = Module._ac; if (!list || !c || c.state !== 'running' || zone < 0) return; if (!aOut || aOut.context !== c) { aOut = c.createGain(); aOut.connect(c.destination); }
+          var hush = Module.vfile && Module.vfile.on() || Module.kokoro && Module.kokoro.on() || Module.mimi && Module.mimi._t && Module.mimi._t().act ? 0.3 : 1; aOut.gain.setTargetAtTime(Math.pow(aVol / 100, 1.5) * 2 * hush, c.currentTime, 0.5); var w = Module.weather && Module.weather.brief(), k = w ? w.k : '', rain = k === 'rain' ? 0.7 : k === 'heavy' || k === 'bolt' ? 1.1 : k === 'sleet' ? 0.4 : 0, n = performance.now(), D = new Date();
+          for (var i = 0; i < 6; i++) lay(30 + i, aVol && i === zone ? 1 : 0); lay(36, aVol ? rain * [0.9, 0.3, 0.75, 0.3, 0, 0.2][zone] : 0); if (!aVol) return;
+          if (!farAt) farAt = n + 15000 + Math.random() * 25000; if (n > farAt) { farAt = n + 35000 + Math.random() * 65000; if (zone < 4 && zone !== 2) far(40, 0.5 + Math.random() * 0.6, 1500 + Math.random() * 1800); }
+          if (k === 'bolt') { if (!bolt) bolt = n + 8000; if (n > bolt) { bolt = n + 25000 + Math.random() * 60000; far(28, [1, 0.35, 0.9, 0.4, 0.1, 0.3][zone], 3500); } } else bolt = 0;
+          var h = D.getHours(), m = D.getMinutes(), ny = D.getMonth() === 11 && D.getDate() === 31 && h === 23 && m >= 45 || D.getMonth() === 0 && D.getDate() === 1 && h === 0 && m < 15; if (h !== hour) { hour = h; if (!(ny && S[29].f.length)) far(25, zone === 4 ? 0.3 : 1, 9000); } if (ny) { var u = Math.floor(D / 30000); if (u !== nyAt && far(29, zone === 4 ? 0.3 : 1, 9000)) nyAt = u; }
+        }
+        // 扉の音が入っていないときの、かんたんな代わり：木のきしみと「ことん」
+        function wood(k, v) { var c = Module._ac, t = c.currentTime, B = bus(c), op = k === 21; function th(a, f, g, d) { var o = c.createOscillator(), n = c.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f, t + a); o.frequency.exponentialRampToValueAtTime(f * 0.55, t + a + d); n.gain.setValueAtTime(0.0001, t + a); n.gain.exponentialRampToValueAtTime(g * v, t + a + 0.006); n.gain.exponentialRampToValueAtTime(0.0001, t + a + d); o.connect(n); n.connect(B); o.start(t + a); o.stop(t + a + d + 0.02); } if (op) { th(0, 900, 0.05, 0.03); th(0.05, 520, 0.05, 0.04); } else { th(1.02, 120, 0.4, 0.16); th(1.02, 260, 0.12, 0.07); th(1.1, 800, 0.05, 0.03); } return true; }
         function endLoop() { if (!loop) return; var l = loop, c = l.g.context; loop = null; l.g.gain.setTargetAtTime(0, c.currentTime, 0.06); try { l.s.stop(c.currentTime + 0.4); } catch (e) {} }
         function hit(k, v, test) {
+          if (k >= 100) { zone = k - 100; return true; } if (isAmb(k)) return false; if ((k === 21 || k === 22) && vol && S[k] && !S[k].f.length && Module._ac && Module._ac.state === 'running') return wood(k, v || 1);
           var c = Module._ac, q = S[k]; if (!q || !vol || !c || c.state !== 'running') return false; if (!q.f.length) q = S[k === 11 || k === 12 ? 10 : k === 20 ? 2 : k === 2 ? 20 : k]; if ((k === 7 || k === 6) && !q.f.length) return false;
           var F = q.f.filter(function (o) { return o.b; }), n = performance.now(); if (!F.length || n - q.at < 70) return false; q.at = n; var i = Math.floor(Math.random() * F.length); if (F.length > 1 && i === q.last) i = (i + 1) % F.length; q.last = i; var o = F[i], walk = k >= 10 && k < 13, g0 = o.g * q.t[4] * (v || 1);
           if (o.loop && !test) { if (loop && loop.o === o) { loop.till = n + 620; loop.g.gain.setTargetAtTime(g0, c.currentTime, 0.1); return true; } if (loop && F.some(function (x) { return x === loop.o; })) { loop.till = n + 620; return true; } endLoop(); }
@@ -6345,13 +6389,15 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           if (!test) s.playbackRate.value = walk ? 0.94 + Math.random() * 0.12 : 0.97 + Math.random() * 0.06; g.gain.value = g0 * (walk ? 0.85 + Math.random() * 0.3 : 1); if (o.cut && !test) { var m = Math.floor(Math.random() * o.cut.length); if (m === o.cl) m = (m + 1) % o.cut.length; o.cl = m; s.start(0, o.cut[m][0], o.cut[m][1]); } else s.start(0, o.off, 8); return true;
         }
         var was = document.body.classList.contains('reading'); new MutationObserver(function () { var r = document.body.classList.contains('reading'); if (r !== was) { was = r; hit(r ? 3 : 4, 1); } }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        function sample(o, k, b) { var c = Module._ac, n = 0; if (!c || o.s === 2) return; get(o, k); b.textContent = '…'; var t = setInterval(function () { if (!o.b && ++n < 80 && o.s !== 2) return; clearInterval(t); b.textContent = '▶'; if (!o.b) return; var s = c.createBufferSource(), g = c.createGain(); s.buffer = o.b; g.gain.setValueAtTime(o.g * 1.4, c.currentTime); g.gain.setTargetAtTime(0, c.currentTime + 6, 0.5); s.connect(g); g.connect(c.destination); s.start(); s.stop(c.currentTime + 9); }, 150); }
         function draw() {
           var L = $('sfL'); if (!L) return; L.textContent = ''; var have = 0;
-          T.forEach(function (t) { var q = S[t[0]], d = document.createElement('div'), a = document.createElement('span'), m = document.createElement('small'), b = document.createElement('button'), ok = q.f.some(function (o) { return o.b; }); if (q.f.length) have++; a.textContent = (q.f.length ? '✅ ' : '⬜ ') + t[3] + (q.f.length > 1 ? '（' + q.f.length + '個）' : ''); m.textContent = q.f.length ? q.f.map(function (o) { return o.n; }).join('、') : t[2][0] + '.mp3 か ' + t[1] + '.mp3'; a.appendChild(m); b.type = 'button'; b.textContent = '▶'; b.setAttribute('aria-label', t[3] + 'の音をためす'); b.disabled = !ok; b.onclick = function () { q.at = 0; hit(t[0], 1, true); }; d.append(a, b); L.appendChild(d); });
+          T.forEach(function (t) { if (t[5] || t === T[0]) { var hd = document.createElement('b'); hd.style.cssText = 'display:block;margin:12px 0 4px;font-size:14px'; hd.textContent = t[5] || '本・足音・動き'; L.appendChild(hd); } var q = S[t[0]], d = document.createElement('div'), a = document.createElement('span'), m = document.createElement('small'), b = document.createElement('button'), ok = q.f.some(function (o) { return o.b; }); if (q.f.length) have++; a.textContent = (q.f.length ? '✅ ' : '⬜ ') + t[3] + (q.f.length > 1 ? '（' + q.f.length + '個）' : ''); m.textContent = q.f.length ? q.f.map(function (o) { return o.n; }).join('、') : t[2][0] + '.mp3 か ' + t[1] + '.mp3'; a.appendChild(m); b.type = 'button'; b.textContent = '▶'; b.setAttribute('aria-label', t[3] + 'の音をためす'); b.disabled = isAmb(t[0]) ? !q.f.length : !ok; b.onclick = function () { if (isAmb(t[0])) { sample(q.f[0], t[0], b); return; } q.at = 0; hit(t[0], 1, true); }; d.append(a, b); L.appendChild(d); });
           $('sfSt').textContent = (note || (list ? (have ? T.length + '種類のうち' + have + '種類が入っています' : 'まだ空です。GitHub の sounds フォルダに音を入れると鳴ります') : '確認しています…')) + (bad.length ? '　⚠ ' + bad.join('、') : '');
         }
         $('sfV').value = vol; $('sfV').oninput = function () { vol = +this.value; if (out) bus(out.context); if (!vol) endLoop(); try { localStorage.setItem('sfx_vol', vol); } catch (e) {} }; $('sfV').onchange = function () { [10, 5, 1].some(function (k) { S[k].at = 0; return hit(k, 1, true); }); }; draw();
-        return { hit: hit, _t: function () { return { n: list && list.length, bad: bad, loop: !!loop, have: T.map(function (t) { return S[t[0]].f.map(function (o) { return [o.n, !!o.b, +(o.g || 0).toFixed(2), +(o.off || 0).toFixed(2), !!o.loop, o.cut ? o.cut.length : 0]; }); }) }; }, _slot: slot };
+        $('amV').value = aVol; $('amV').oninput = function () { aVol = +this.value; try { localStorage.setItem('amb_vol', aVol); } catch (e) {} };
+        return { hit: hit, _a: function () { return { zone: zone, on: Object.keys(amb), g: aOut && aOut.gain.value }; }, _far: far, _t: function () { return { n: list && list.length, bad: bad, loop: !!loop, have: T.map(function (t) { return S[t[0]].f.map(function (o) { return [o.n, !!o.b, +(o.g || 0).toFixed(2), +(o.off || 0).toFixed(2), !!o.loop, o.cut ? o.cut.length : 0]; }); }) }; }, _slot: slot };
       })();
 
       // ---- 耳かき：動きの順番をここで決めて、同じ時刻に音も鳴らす。音はその場で作り、上を向いている耳にだけ近く聞かせる ----
