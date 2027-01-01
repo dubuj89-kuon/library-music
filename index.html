@@ -545,6 +545,7 @@
     #clBody .pick { display: flex; gap: 10px; flex-wrap: wrap; } #clBody .pick label { display: flex; align-items: center; gap: 8px; font-size: 13px; background: #fff8ea; border-radius: 10px; padding: 4px 12px 4px 4px; cursor: pointer; } #closet input[type=color] { width: 44px; height: 40px; border: 0; padding: 0; background: none; cursor: pointer; }
     #clBody .seg { display: flex; gap: 6px; } #closet .seg button { flex: 1; background: #e2d3b2; } #closet .seg button[aria-pressed="true"] { background: #6b4a2b; color: #fff6e4; }
     #clBody .it { display: flex; gap: 8px; margin-bottom: 8px; } #closet .it button { text-align: left; } #closet .it .go { flex: 1; overflow-wrap: anywhere; } #closet .it .go[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #6b4a2b; } #closet .add { width: 100%; background: #6b4a2b !important; color: #fff6e4 !important; } #closet button:disabled { opacity: .5; cursor: default; }
+    #clBody .bx { display: flex; gap: 8px; } #clBody .bx > div { flex: 1; min-width: 0; background: #fff8ea; border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px; } #closet .bx .use { padding: 0; background: none; text-align: center; font-size: 12px; } .bx .use i { display: flex; height: 40px; border-radius: 9px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(60,40,20,.25); margin-bottom: 4px; } .bx .use i b { flex: 1; } #closet .bx .use[aria-pressed="true"] i { outline: 3px solid #6b4a2b; outline-offset: 2px; } #clBody .bx .no { height: 40px; border-radius: 9px; border: 2px dashed #bda47a; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5c4936; } #closet .bx .in { background: #e2d3b2; font-size: 12.5px; padding: 6px; min-height: 40px; }
     #clSay { min-height: 20px; font-size: 13px; line-height: 1.5; margin-top: 8px; } #clSay.bad { color: #9b1c1c; font-weight: 600; } #clBox > .ft { display: flex; gap: 8px; margin-top: 8px; } #clBox > .ft button { flex: 1; background: #e2d3b2; }
     @media (orientation: portrait) { #clBox { width: auto; right: 0; top: auto; height: 47%; padding: 12px 14px max(10px, env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; box-shadow: 0 -4px 22px rgba(60,40,20,.25); } #clTop { left: 14px; right: 14px; justify-content: space-between; } #clBox h3 { display: none; } #clTab { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; } #closet #clTab button { flex: 1 0 auto; padding: 8px 10px; font-size: 13px; } #clBody { margin-top: 10px; } #clSay { margin-top: 2px; } }
     @media (orientation: landscape) and (max-height: 520px) { #clBox h3 { display: none; } #clBox { width: 46vw; padding-top: 10px; padding-bottom: 8px; } #closet #clTab button { min-height: 38px; padding: 6px 9px; font-size: 13px; } #clBody { margin-top: 8px; } }
@@ -5945,6 +5946,27 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         function picker(w, t, v, go) { var l = el('label'), i = el('input'); i.type = 'color'; i.value = v; i.oninput = function () { go(i.value); }; i.onchange = function () { draw(); }; l.appendChild(i); l.appendChild(document.createTextNode(t)); w.appendChild(l); }
         function eyeSet(k, q) { set('e' + k + side, function () { [0, 1].forEach(function (i) { if (side === 2 || side === i) L.e[i] = q ? q.slice() : null; }); }); }
         function grad(m) { if (!m) return 'linear-gradient(#33246c, #6d62c8 50%, #f0d8f6)'; var q = three(m); return 'linear-gradient(' + q.join(',') + ')'; }
+        // 自分の色の箱：髪は 1 色、瞳は左右まとめて、肌は 1 色
+        var BX = { h: [null, null], e: [null, null], s: [null, null] };
+        try { var b0 = JSON.parse(localStorage.getItem('dress_box') || 'null'); if (b0) ['h', 'e', 's'].forEach(function (k) { [0, 1].forEach(function (i) { var v = b0[k] && b0[k][i]; if (typeof v !== 'object' || !v) return; var q = {}; q[k] = v.v; var n = load(q); BX[k][i] = { v: n[k] }; }); }); } catch (e) {}
+        function boxes(k) {
+          label('自分の色の箱'); var w = el('div', 'bx'), now = JSON.stringify(L[k]);
+          [0, 1].forEach(function (i) {
+            var d = el('div'), x = BX[k][i], a;
+            if (x) {
+              a = el('button', 'use'); var p = el('i'); (k === 'e' ? [x.v[1], x.v[0]].map(function (q) { return q ? 'linear-gradient(' + q.join(',') + ')' : grad(''); }) : [x.v || (k === 'h' ? '#d9d9de' : '#fde9e8')]).forEach(function (c) { var b = el('b'); b.style.background = c; p.appendChild(b); });
+              a.appendChild(p); a.appendChild(document.createTextNode('箱' + (i + 1) + 'の色にする')); a.setAttribute('aria-pressed', JSON.stringify(x.v) === now);
+              a.onclick = function () { set('box', function () { L[k] = JSON.parse(JSON.stringify(x.v)); }); lastK = ''; say('箱' + (i + 1) + 'の色にしました'); draw(); };
+            } else a = el('div', 'no', '箱' + (i + 1) + '：空');
+            d.appendChild(a); var s = el('button', 'in', x ? '今の色に入れかえる' : '今の色を入れる'), sure = false;
+            s.onclick = function () {
+              if (x && !sure && JSON.stringify(x.v) !== JSON.stringify(L[k])) { sure = true; s.textContent = 'もう一度押すと入れかえ'; setTimeout(function () { if (sure) { sure = false; s.textContent = '今の色に入れかえる'; } }, 3500); return; }
+              BX[k][i] = { v: JSON.parse(JSON.stringify(L[k])) }; var good = true; try { localStorage.setItem('dress_box', JSON.stringify(BX)); } catch (e) { good = false; } draw(); say(good ? '箱' + (i + 1) + 'に入れました' : '端末に保存できませんでした', !good);
+            };
+            d.appendChild(s); w.appendChild(d);
+          });
+          body.appendChild(w); if (k === 'e') fine('瞳の箱は、左右の色をまとめて入れます。');
+        }
         function items(k) {
           var D = Module.mmd.dress, A = D ? D.list(k) : [], w = k === 'hair' ? '髪型' : '衣装';
           A.forEach(function (x) { var r = el('div', 'it'), b = el('button', 'go', (x.on ? '✓ ' : '') + x.t); b.setAttribute('aria-pressed', x.on); b.disabled = lock; b.onclick = function () { D.use(k, x.id); }; r.appendChild(b); if (!x.on) { var d = el('button', '', '消す'); d.disabled = lock; d.onclick = function () { D.drop(x.id); draw(); }; r.appendChild(d); } body.appendChild(r); });
@@ -5966,6 +5988,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
             label('好きな色'); w = el('div', 'pick'); picker(w, '自分で選ぶ', c ? c[1] : '#6d62c8', function (v) { eyeSet('m', three(v)); }); var t = el('button', '', fineE ? '細かい色をとじる' : '3か所を別々に選ぶ'); t.onclick = function () { fineE = !fineE; draw(); }; w.appendChild(t); body.appendChild(w);
             if (fineE) { w = el('div', 'pick'); w.style.marginTop = '8px'; ['上（暗い所）', 'まん中', '下（明るい所）'].forEach(function (n, i) { picker(w, n, (c || ['#33246c', '#6d62c8', '#f0d8f6'])[i], function (v) { var q = (L.e[side === 1 ? 1 : 0] || ['#33246c', '#6d62c8', '#f0d8f6']).slice(); q[i] = v; eyeSet('f' + i, q); }); }); body.appendChild(w); }
           } else { swatch(SKIN, L.s, function (v) { set('s', function () { L.s = v; }); }); fine('顔と体の肌は、いつも同じ色に変わります。'); }
+          if (tab === 'hair') boxes('h'); else if (tab === 'eye') boxes('e'); else if (tab === 'skin') boxes('s');
           body.scrollTop = y; foot();
         }
         function zl() { $('clZ').textContent = zT > 0.3 ? '全身を見る' : '顔を見る'; }
