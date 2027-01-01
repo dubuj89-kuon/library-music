@@ -773,6 +773,11 @@
       <div id="mmdHave"></div>
       <div class="row"><button id="mmdSel">自分の zip を選ぶ</button><button id="mmdDel" class="sub" style="display:none">いつもの姿に戻す</button></div>
       <div class="fine">自分で選んだ zip は、この端末の中だけで使います。サイトにもほかの人にも送りません（送るのは名前と照合用の番号だけです）。同じ zip を登録している人どうしなら、お互いに見えます。</div>
+      <div class="sec">着せ替えキャラ（試作）</div>
+      <div class="row"><button id="dressSel">頭・髪・衣装の zip を選ぶ</button></div>
+      <div id="dressSt" role="status" style="font-size:13px;margin:4px 0"></div>
+      <input type="file" id="dressFile" accept=".zip,application/zip" multiple style="display:none">
+      <div class="fine">3つをまとめて選ぶと、1人につながります。1つずつ選んでもかまいません。この端末の中だけで使い、どこにも送りません。</div>
       <div class="sec">ほかの人のモデルを見る</div>
       <div id="mmdPeers" style="font-size:13px"></div>
       <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0"><input type="checkbox" id="autoSkin" style="width:auto"> 近くの人が着ている「みんなのスキン」を自動で読み込む</label>
@@ -799,7 +804,7 @@
         });
         return c;
       })(),
-      locateFile: function (p) { return p + '?v=1798601451'; },   // 更新したときに古い index.wasm が使われないように
+      locateFile: function (p) { return p + '?v=1798812447'; },   // 更新したときに古い index.wasm が使われないように
       print: function (t) { console.log(t); },
       printErr: function (t) { console.warn(t); },
       setStatus: function (t) {
@@ -1969,7 +1974,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       };
     })();
   </script>
-  <script async type="text/javascript" src="index.js?v=1798601451"></script>
+  <script async type="text/javascript" src="index.js?v=1798812447"></script>
 
   <script>
     // ---- みんなで：Supabase Realtime で同じ部屋の人と位置・スタンプを送り合う ----
@@ -5997,6 +6002,113 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
             return new Promise(function (ok) { c.toBlob(function (b) { b.arrayBuffer().then(function (a) { ok(new Uint8Array(a)); }); }, 'image/png'); });
           }).catch(function () { return null; });   // 読めない画像はとばす
         }
+        // ---- 着せ替え：頭・髪・衣装の 3 つの PMX を、同じ名前の骨でつないで 1 つの PMX にする ----
+        function pmxRead(d) {
+          var v = new DataView(d.buffer, d.byteOffset, d.length), p = 9, td = null;
+          function u8() { return v.getUint8(p++); } function i32() { p += 4; return v.getInt32(p - 4, true); } function f32() { p += 4; return v.getFloat32(p - 4, true); }
+          function cnt(lim) { var n = i32(); if (n < 0 || n > lim) throw new Error('PMX の中身を読めません'); return n; }
+          function raw(n) { p += n; return d.subarray(p - n, p); }
+          function idx(s, un) { var x = s === 1 ? (un ? v.getUint8(p) : v.getInt8(p)) : s === 2 ? (un ? v.getUint16(p, true) : v.getInt16(p, true)) : v.getInt32(p, true); p += s; return x; }
+          if (v.getUint32(0, true) !== 0x20584d50) throw new Error('PMX 形式のモデルではありません');
+          var g = []; for (var i = 0, k = v.getUint8(8); i < k; i++) g.push(u8());
+          td = new TextDecoder(g[0] === 1 ? 'utf-8' : 'utf-16le'); function str() { return td.decode(raw(cnt(1e6))); }
+          var o = { title: str() }, n, j; str(); str(); str();
+          n = cnt(1e6); o.vn = n; o.v = [];   // 頂点：場所・向き・貼り方はそのまま、骨の番号だけ取り出す
+          for (i = 0; i < n; i++) { var head = raw(32); p += 16 * g[1]; var t = u8(), b = [], nb = t === 0 ? 1 : t === 1 || t === 3 ? 2 : 4; if (t > 4) throw new Error('対応していない頂点の形です'); for (j = 0; j < nb; j++) b.push(idx(g[5])); o.v.push([head, t, b, raw((t === 0 ? 0 : t === 1 ? 4 : t === 3 ? 40 : 16) + 4)]); }
+          n = cnt(1e7); o.ix = new Int32Array(n); for (i = 0; i < n; i++) o.ix[i] = idx(g[2], true);
+          o.tex = []; n = cnt(1e4); for (i = 0; i < n; i++) o.tex.push(str());
+          o.mat = []; n = cnt(1e4);
+          for (i = 0; i < n; i++) { var m = { n: str(), e: str(), c: raw(44), fl: u8(), ed: raw(20), t: idx(g[3]), s: idx(g[3]), md: u8(), sh: u8() }; m.to = m.sh ? u8() : idx(g[3]); str(); m.k = i32(); o.mat.push(m); }
+          o.bone = []; n = cnt(1e5);
+          for (i = 0; i < n; i++) {
+            var q = { n: str(), e: str(), x: [f32(), f32(), f32()], pa: idx(g[5]), la: i32(), fl: v.getUint16(p, true) }; p += 2;
+            if (q.fl & 1) q.ti = idx(g[5]); else q.tp = raw(12); if (q.fl & 0x300) { q.gr = idx(g[5]); q.gw = raw(4); } if (q.fl & 0x400) q.ax = raw(12); if (q.fl & 0x800) q.lo = raw(24); if (q.fl & 0x2000) q.ek = raw(4);
+            if (q.fl & 0x20) { q.it = idx(g[5]); q.ir = raw(8); q.il = []; for (j = cnt(1e3); j > 0; j--) { var l = [idx(g[5]), u8()]; l.push(l[1] ? raw(24) : null); q.il.push(l); } }
+            o.bone.push(q);
+          }
+          o.mo = []; n = cnt(1e5);
+          for (i = 0; i < n; i++) { var r = { n: str(), e: str(), pn: u8(), t: u8(), o: [] }; for (j = cnt(1e6); j > 0; j--) r.o.push(r.t === 0 ? [idx(g[6]), raw(4)] : r.t === 1 ? [idx(g[2], true), raw(12)] : r.t === 2 ? [idx(g[5]), raw(28)] : r.t === 8 ? [idx(g[4]), raw(113)] : [idx(g[2], true), raw(16)]); o.mo.push(r); r.n = { '悲しい目': '悲し目', 'むっ': 'ムッ' }[r.n] || r.n; }
+          n = cnt(1e5); for (i = 0; i < n; i++) { str(); str(); u8(); for (j = cnt(1e5); j > 0; j--) { var kd = u8(); idx(g[kd ? 6 : 5]); } }
+          o.rb = []; n = cnt(1e5); for (i = 0; i < n; i++) o.rb.push({ n: str(), e: str(), b: idx(g[5]), r: raw(61) });
+          return o;
+        }
+        // 腕や脚の肌を、上に重なる服より少し内側へ入れる（動いたときに、そで口などから肌がのぞかないように）
+        function tuck(m) {
+          function vs(re) { var u = {}, a = 0; m.mat.forEach(function (t) { if (re.test(t.n)) for (var i = a; i < a + t.k; i++) u[m.ix[i]] = 1; a += t.k; }); return Object.keys(u); }
+          function V(i) { var h = m.v[i][0]; return new DataView(h.buffer, h.byteOffset, 32); }
+          var R = 0.14, D = 0.07, g = {}, n = 0;
+          vs(/^服/).forEach(function (i) { var d = V(i), x = d.getFloat32(0, true), y = d.getFloat32(4, true), z = d.getFloat32(8, true), k = Math.floor(x / R) + ',' + Math.floor(y / R) + ',' + Math.floor(z / R); (g[k] = g[k] || []).push([x, y, z]); });
+          vs(/^肌$/).forEach(function (i) {
+            var b = m.bone[m.v[i][2][0]]; if (!b || !/腕|ひじ|足|ひざ/.test(b.n)) return;
+            var d = V(i), p = [0, 4, 8].map(function (o) { return d.getFloat32(o, true); }), c = p.map(function (x) { return Math.floor(x / R); }), best = R * R;
+            for (var a = -1; a < 2; a++) for (var e = -1; e < 2; e++) for (var f = -1; f < 2; f++) (g[(c[0] + a) + ',' + (c[1] + e) + ',' + (c[2] + f)] || []).forEach(function (q) { var w = (q[0] - p[0]) * (q[0] - p[0]) + (q[1] - p[1]) * (q[1] - p[1]) + (q[2] - p[2]) * (q[2] - p[2]); if (w < best) best = w; });
+            if (best >= R * R) return; var k = D * Math.min(1, (1 - Math.sqrt(best) / R) * 2), h = m.v[i][0].slice(), o = new DataView(h.buffer); [0, 4, 8].forEach(function (t, j) { o.setFloat32(t, p[j] - d.getFloat32(12 + t, true) * k, true); }); m.v[i][0] = h; n++;
+          });
+          return n;
+        }
+        // P = [{ k: 印, m: pmxRead の結果 }]。先頭（頭）の骨組みに、ほかの部品だけの骨を足す
+        function pmxJoin(P, title) {
+          var buf = new Uint8Array(1 << 20), v = new DataView(buf.buffer), p = 0, te = new TextEncoder();
+          function need(n) { if (p + n <= buf.length) return; var b = new Uint8Array(Math.max(buf.length * 2, p + n)); b.set(buf); buf = b; v = new DataView(b.buffer); }
+          function u8(x) { need(1); buf[p++] = x; } function i16(x) { need(2); v.setInt16(p, x, true); p += 2; } function i32(x) { need(4); v.setInt32(p, x, true); p += 4; } function f32(x) { need(4); v.setFloat32(p, x, true); p += 4; }
+          function raw(d) { need(d.length); buf.set(d, p); p += d.length; } function str(s) { var d = te.encode(s); i32(d.length); raw(d); }
+          var B = [], by = {}, vo = 0, to = 0, mo = 0, co = 0;
+          P.forEach(function (q) {
+            var m = q.m; q.bm = m.bone.map(function (b, i) {
+              var h = by[b.n]; if (h === undefined) { by[b.n] = B.length; B.push([b, q]); return B.length - 1; }
+              var x = B[h][0].x; if (Math.abs(x[0] - b.x[0]) + Math.abs(x[1] - b.x[1]) + Math.abs(x[2] - b.x[2]) > 0.02) throw new Error('部品どうしの骨の位置が合っていません（' + b.n + '）。同じ体に合わせた部品を選んでください');
+              return h;
+            });
+            q.vo = vo; q.to = to; q.mo = mo; q.co = co; vo += m.vn; to += m.tex.length; mo += m.mat.length; co += m.mo.length;
+          });
+          function bn(q, i) { return i < 0 || i >= q.bm.length ? -1 : q.bm[i]; }
+          raw([0x50, 0x4d, 0x58, 0x20]); f32(2); u8(8); raw([1, 0, 4, 2, 2, 2, 2, 2]); str(title); str(''); str(''); str('');
+          i32(vo); P.forEach(function (q) { q.m.v.forEach(function (x) { raw(x[0]); u8(x[1]); for (var j = 0; j < x[2].length; j++) i16(Math.max(0, bn(q, x[2][j]))); raw(x[3]); }); });
+          i32(P.reduce(function (a, q) { return a + q.m.ix.length; }, 0)); P.forEach(function (q) { need(q.m.ix.length * 4); for (var i = 0; i < q.m.ix.length; i++) { v.setInt32(p, q.m.ix[i] + q.vo, true); p += 4; } });
+          i32(to); P.forEach(function (q) { q.m.tex.forEach(function (t) { str(q.k + '/' + t.replace(/\\/g, '/')); }); });
+          i32(mo); P.forEach(function (q) { function tx(i) { i16(i < 0 ? -1 : i + q.to); }
+            q.m.mat.forEach(function (m) {   // 色は、MMD と同じ明るさ（拡散色 x 0.6 + 環境色）に直しておく
+              str(m.n); str(m.e); var c = new DataView(m.c.buffer, m.c.byteOffset, 44); for (var j = 0; j < 3; j++) f32(Math.min(1, c.getFloat32(j * 4, true) * 0.6 + c.getFloat32(32 + j * 4, true))); raw(m.c.subarray(12)); u8(m.fl); raw(m.ed); tx(m.t); tx(m.s); u8(m.md); u8(m.sh); if (m.sh) u8(m.to); else tx(m.to); str(''); i32(m.k);
+            }); });
+          i32(B.length); B.forEach(function (x) { var b = x[0], q = x[1];
+            str(b.n); str(b.e); b.x.forEach(f32); i16(bn(q, b.pa)); i32(b.la); need(2); v.setUint16(p, b.fl, true); p += 2; if (b.fl & 1) i16(bn(q, b.ti)); else raw(b.tp); if (b.fl & 0x300) { i16(bn(q, b.gr)); raw(b.gw); } if (b.ax) raw(b.ax); if (b.lo) raw(b.lo); if (b.ek) raw(b.ek);
+            if (b.fl & 0x20) { i16(bn(q, b.it)); raw(b.ir); i32(b.il.length); b.il.forEach(function (l) { i16(bn(q, l[0])); u8(l[1]); if (l[2]) raw(l[2]); }); } });
+          i32(co); P.forEach(function (q) { q.m.mo.forEach(function (r) { str(r.n); str(r.e); u8(r.pn); u8(r.t); i32(r.o.length); r.o.forEach(function (o) { if (r.t === 0) i16(o[0] + q.co); else if (r.t === 2) i16(bn(q, o[0])); else if (r.t === 8) i16(o[0] < 0 ? -1 : o[0] + q.mo); else i32(o[0] + q.vo); raw(o[1]); }); }); });
+          i32(0); i32(P.reduce(function (a, q) { return a + q.m.rb.length; }, 0)); P.forEach(function (q) { q.m.rb.forEach(function (r) { str(r.n); str(r.e); i16(bn(q, r.b)); raw(r.r); }); }); i32(0);
+          return buf.slice(0, p);
+        }
+        // 材質の名前から、頭・髪・衣装のどれかを見分ける
+        function partKind(m) { var n = m.mat.map(function (x) { return x.n; }); function h(x) { return n.indexOf(x) >= 0; } var r = []; if (h('顔') && h('瞳左') && h('瞳右')) r.push('head'); if (n.some(function (x) { return /髪/.test(x); })) r.push(n.some(function (x) { return /顔|face|体|肌|服/i.test(x); }) ? 'x' : 'hair'); if (h('肌') && (h('服1') || h('服2'))) r.push('wear'); return r.length === 1 && r[0] !== 'x' ? r[0] : ''; }
+        var parts = {}, PN = { head: '頭', hair: '髪', wear: '衣装' };
+        function partUi(t) { $('dressSt').textContent = t || ''; }
+        function pickParts(list) {
+          if (busy || !list.length) return; busy = true; $('dressSel').disabled = true; $('mmdSel').disabled = true; partUi('開いています…');
+          function end() { busy = false; $('dressSel').disabled = false; $('mmdSel').disabled = false; }
+          var c = Promise.resolve();
+          Array.prototype.slice.call(list, 0, 6).forEach(function (f) {
+            c = c.then(function () { return f.arrayBuffer(); }).then(function (buf) {
+              var es = unzip(buf), px = es.filter(function (e) { return /\.pmx$/i.test(e.name); })[0]; if (!px) throw new Error('「' + f.name + '」の中に PMX が見つかりません');
+              return extract(buf, px).then(function (d) { var m = pmxRead(d), k = partKind(m); if (!k) throw new Error('「' + f.name + '」は、頭・髪・衣装のどれなのか分かりません（材質の名前を見ています）'); parts[k] = { k: k, m: m, buf: buf, es: es, dir: px.name.replace(/[^\/]*$/, ''), f: f.name }; });
+            });
+          });
+          c.then(function () {
+            var no = Object.keys(PN).filter(function (k) { return !parts[k]; }), got = Object.keys(PN).filter(function (k) { return parts[k]; });
+            if (no.length) { end(); partUi('選んだもの：' + got.map(function (k) { return PN[k] + '（' + parts[k].f + '）'; }).join('、') + '　／　あと ' + no.map(function (k) { return PN[k]; }).join('・') + ' の zip を選んでください'); return; }
+            partUi('1人につないでいます…（数秒かかります）');
+            return new Promise(function (ok) { setTimeout(ok, 30); }).then(function () {
+              var P = ['head', 'hair', 'wear'].map(function (k) { return parts[k]; }), ttl = '着せ替え（' + P.map(function (q) { return q.m.title.replace(/^着せ替え_?/, ''); }).join('・') + '）', tk = tuck(parts.wear.m), data = pmxJoin(P, ttl), files = [{ name: 'body.pmx', data: data }], c2 = Promise.resolve();
+              P.forEach(function (q) {
+                var use = {}; q.m.mat.forEach(function (m) { [m.t, m.s].forEach(function (i) { if (i >= 0 && q.m.tex[i]) use[q.m.tex[i].replace(/\\/g, '/')] = 1; }); });
+                q.es.forEach(function (e) { var n = e.name.slice(q.dir.length); if (e.name.indexOf(q.dir) === 0 && /灰色/.test(n)) use[n] = 1; });   // 色を変えるときに使う、灰色の絵
+                Object.keys(use).forEach(function (n) {
+                  var e = q.es.filter(function (x) { return x.name.toLowerCase() === (q.dir + n).toLowerCase(); })[0]; if (!e) throw new Error(PN[q.k] + 'の絵「' + n + '」が zip の中にありません');
+                  c2 = c2.then(function () { return extract(q.buf, e); }).then(function (d) { return toPng(e.name, d); }).then(function (d) { if (!d) throw new Error('絵「' + n + '」を読めません'); files.push({ name: q.k + '/' + n, data: d }); });
+                });
+              });
+              return c2.then(function () { return hash(data); }).then(function (id) { return put(id, ttl, files).then(function () { tries[id] = 0; if (S[id] && S[id].st === 'failed') delete S[id]; parts = {}; end(); partUi('この端末の中だけに登録しました'); select(id); }); });
+            });
+          }).catch(function (e) { parts = {}; end(); partUi('つなげませんでした：' + (e && e.message || e) + '。3つとも、もう一度選んでください'); });
+        }
         // ---- 登録したモデル：端末の中（IndexedDB）に、照合用の番号（PMX の SHA-256 の先頭）ごとに置く ----
         var boxOf = {};   // 「みんなの箱」から来たモデル：番号 → { f: ファイル名, sha: 中身の版 }
         var many = {}; try { many = JSON.parse(localStorage.getItem('skin_many') || '{}') || {}; } catch (e) {}   // 何体も入った箱の zip：中身の版 → [{ id, n }]
@@ -6283,6 +6395,8 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         var ex0 = extract; extract = function (buf, f) { return f.raw ? Promise.resolve(new Uint8Array(buf)) : ex0(buf, f); };
         $('mmdSel').onclick = function () { $('mmdFile').value = ''; $('mmdFile').click(); };
         $('mmdFile').onchange = function () { if (this.files[0]) pick(this.files[0], false); };
+        $('dressSel').onclick = function () { $('dressFile').value = ''; $('dressFile').click(); };
+        $('dressFile').onchange = function () { pickParts(this.files); };
         $('mmdAdd').onclick = function () { $('mmdFile2').value = ''; $('mmdFile2').click(); };
         $('mmdFile2').onchange = function () { if (this.files[0]) pick(this.files[0], true); };
         $('mmdDel').onclick = unuse;
