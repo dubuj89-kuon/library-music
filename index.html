@@ -535,6 +535,19 @@
     @media (pointer: coarse) { #viewBtn.show { display: block; } }
     body.reading #viewBtn, body.piano #viewBtn { display: none !important; }
     #mpBox { max-height: 86vh; overflow-y: auto; }
+    #closet { position: fixed; inset: 0; z-index: 7; display: none; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; color: #2b1d12; } #closet.show { display: block; } #closet:active { cursor: grabbing; }
+    body.closetOn > *:not(#canvas):not(#closet):not(#toast) { visibility: hidden !important; } body.closetOn #toast { z-index: 9; }
+    #clTop { position: absolute; right: max(14px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); display: flex; gap: 8px; } #closet button { font: 600 14px/1.3 inherit; font-family: inherit; border: 0; border-radius: 10px; cursor: pointer; min-height: 44px; padding: 8px 14px; background: #fff8ea; color: #3a2a1a; touch-action: manipulation; } #clTop #clX { background: #6b4a2b; color: #fff6e4; } #closet button:focus-visible, #closet input:focus-visible { outline: 3px solid #2f6f9f; outline-offset: 2px; }
+    #clBox { position: absolute; left: 0; top: 0; bottom: 0; width: min(430px, 44vw); background: #f3e9d4; cursor: default; display: flex; flex-direction: column; box-sizing: border-box; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); box-shadow: 4px 0 22px rgba(60,40,20,.25); }
+    #clBox h3 { margin: 0 0 12px; font-size: 19px; } #clTab { display: flex; gap: 6px; flex-wrap: wrap; } #closet #clTab button { background: #e2d3b2; padding: 8px 12px; } #closet #clTab button[aria-selected="true"] { background: #6b4a2b; color: #fff6e4; }
+    #clBody { flex: 1; overflow-y: auto; margin-top: 14px; touch-action: pan-y; } #clBody .lb { font-weight: 700; margin: 14px 0 8px; font-size: 14px; } #clBody .lb:first-child { margin-top: 0; } #clBody .fine { font-size: 12.5px; line-height: 1.6; color: #5c4936; margin: 8px 0; }
+    #clBody .clsw { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; align-items: start; padding: 4px 3px; } #closet .clsw button { display: block; padding: 0 0 4px; background: none; font-size: 11px; font-weight: 500; text-align: center; min-width: 0; } .clsw i { display: block; height: 44px; border-radius: 10px; margin: 3px 3px 5px; box-shadow: inset 0 0 0 1px rgba(60,40,20,.25); } .clsw button[aria-pressed="true"] i { box-shadow: inset 0 0 0 1px rgba(60,40,20,.25), 0 0 0 3px #f3e9d4, 0 0 0 6px #6b4a2b; }
+    #clBody .pick { display: flex; gap: 10px; flex-wrap: wrap; } #clBody .pick label { display: flex; align-items: center; gap: 8px; font-size: 13px; background: #fff8ea; border-radius: 10px; padding: 4px 12px 4px 4px; cursor: pointer; } #closet input[type=color] { width: 44px; height: 40px; border: 0; padding: 0; background: none; cursor: pointer; }
+    #clBody .seg { display: flex; gap: 6px; } #closet .seg button { flex: 1; background: #e2d3b2; } #closet .seg button[aria-pressed="true"] { background: #6b4a2b; color: #fff6e4; }
+    #clBody .it { display: flex; gap: 8px; margin-bottom: 8px; } #closet .it button { text-align: left; } #closet .it .go { flex: 1; overflow-wrap: anywhere; } #closet .it .go[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #6b4a2b; } #closet .add { width: 100%; background: #6b4a2b !important; color: #fff6e4 !important; } #closet button:disabled { opacity: .5; cursor: default; }
+    #clSay { min-height: 20px; font-size: 13px; line-height: 1.5; margin-top: 8px; } #clSay.bad { color: #9b1c1c; font-weight: 600; } #clBox > .ft { display: flex; gap: 8px; margin-top: 8px; } #clBox > .ft button { flex: 1; background: #e2d3b2; }
+    @media (orientation: portrait) { #clBox { width: auto; right: 0; top: auto; height: 47%; padding: 12px 14px max(10px, env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; box-shadow: 0 -4px 22px rgba(60,40,20,.25); } #clTop { left: 14px; right: 14px; justify-content: space-between; } #clBox h3 { display: none; } #clTab { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; } #closet #clTab button { flex: 1 0 auto; padding: 8px 10px; font-size: 13px; } #clBody { margin-top: 10px; } #clSay { margin-top: 2px; } }
+    @media (orientation: landscape) and (max-height: 520px) { #clBox h3 { display: none; } #clBox { width: 46vw; padding-top: 10px; padding-bottom: 8px; } #closet #clTab button { min-height: 38px; padding: 6px 9px; font-size: 13px; } #clBody { margin-top: 8px; } }
     #skin, #terms { position: fixed; inset: 0; z-index: 8; display: none; align-items: center; justify-content: center; background: rgba(10,7,4,.55); }
     #skin.show, #terms.show { display: flex; } #terms { z-index: 9; }
     #skinBox, #terms > div { width: min(560px, 92vw); max-height: 88vh; overflow-y: auto; box-sizing: border-box; background: #f3e9d4; color: #2b1d12; border-radius: 14px; padding: 0 16px 16px;
@@ -716,13 +729,17 @@
     <div><kbd>クリック</kbd> 本を持つ　<kbd>F</kbd> 本を開く</div>
     <div><kbd>E</kbd> 座る・立つ　<kbd>Q</kbd> 本を戻す　<kbd>R</kbd> 置く・さがす・しまう</div>
     <div><kbd>Space</kbd> ジャンプ　<kbd>C</kbd> しゃがむ　<kbd>Enter</kbd> チャット</div>
-    <div><kbd>V</kbd> 視点を切り替える　<kbd>N</kbd> ピアノの音　<kbd>X</kbd> スマホ　<kbd>B</kbd> 表情（もう一度で戻る）　<kbd>K</kbd> キャラ</div>
+    <div><kbd>V</kbd> 視点を切り替える　<kbd>N</kbd> ピアノの音　<kbd>X</kbd> スマホ　<kbd>B</kbd> 表情（もう一度で戻る）　<kbd>K</kbd> キャラ　<kbd>L</kbd> 着せ替え</div>
     <div><kbd>M</kbd> 世界・名前　<kbd>T</kbd> 時刻を進める</div>
     <div>本を開いて <kbd>G</kbd> イヤホン　<kbd>P</kbd> スピーカー</div>
     <div><kbd>Esc</kbd> マウスを出す　<kbd>H</kbd> この表示を隠す</div>
   </div>
   <div id="labels"></div>
   <div id="idle" role="dialog" aria-label="通信を切りました"><div><b>通信を切りました</b><p id="idleT"></p><button id="idleGo">もどる</button></div></div>
+  <div id="closet" role="dialog" aria-modal="true" aria-label="クローゼット" tabindex="-1" style="outline:none">
+    <div id="clTop"><button id="clZ">顔を見る</button><button id="clX">とじる</button></div>
+    <div id="clBox"><h3>クローゼット</h3><div id="clTab" role="tablist"></div><div id="clBody"></div><div id="clSay" role="status"></div><div class="ft"><button id="clBack">1つ前に戻す</button><button id="clAll">全部もとの色に戻す</button></div></div>
+  </div>
   <div id="toast"></div>
   <div id="mp" role="dialog" aria-label="みんなで">
     <div id="mpBox">
@@ -775,6 +792,7 @@
       <div class="fine">自分で選んだ zip は、この端末の中だけで使います。サイトにもほかの人にも送りません（送るのは名前と照合用の番号だけです）。同じ zip を登録している人どうしなら、お互いに見えます。</div>
       <div class="sec">着せ替えキャラ（試作）</div>
       <div class="row"><button id="dressSel">頭・髪・衣装の zip を選ぶ</button></div>
+      <button id="clOpen" style="display:none;width:100%;margin-top:6px">👗 クローゼットを開く</button>
       <div id="dressSt" role="status" style="font-size:13px;margin:4px 0"></div>
       <input type="file" id="dressFile" accept=".zip,application/zip" multiple style="display:none">
       <div class="fine">3つをまとめて選ぶと、1人につながります。1つずつ選んでもかまいません。この端末の中だけで使い、どこにも送りません。</div>
@@ -804,7 +822,7 @@
         });
         return c;
       })(),
-      locateFile: function (p) { return p + '?v=1798812447'; },   // 更新したときに古い index.wasm が使われないように
+      locateFile: function (p) { return p + '?v=1798820702'; },   // 更新したときに古い index.wasm が使われないように
       print: function (t) { console.log(t); },
       printErr: function (t) { console.warn(t); },
       setStatus: function (t) {
@@ -1974,7 +1992,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       };
     })();
   </script>
-  <script async type="text/javascript" src="index.js?v=1798812447"></script>
+  <script async type="text/javascript" src="index.js?v=1798820702"></script>
 
   <script>
     // ---- みんなで：Supabase Realtime で同じ部屋の人と位置・スタンプを送り合う ----
@@ -5900,6 +5918,86 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       Module.piano = piano;
 
       // ---- MMD モデルの表情 ----
+      // ---- クローゼット：着せ替えキャラの髪型・髪・瞳・肌・衣装を選ぶ。選んだものは端末の中に覚える ----
+      Module.closet = (function () {
+        var HAIR = [['', '銀（もと）', '#d9d9de'], ['#2b2530', '黒'], ['#4a3128', 'こげ茶'], ['#7d5236', '茶'], ['#b98254', '亜麻'], ['#e6bd6a', '金'], ['#f3e3b8', '白金'], ['#e2877a', '赤毛'], ['#b5343c', '赤'], ['#f2b3c6', '桜'], ['#e07aa6', 'ピンク'], ['#a68ad0', '藤'], ['#6a58a8', '紫'], ['#4a63a8', '紺青'], ['#93c9e8', '水色'], ['#7cc9b4', '若葉'], ['#3f7d63', '深緑'], ['#f7f7fa', '白']];
+        var EYE = [['', '青紫（もと）', '#6d62c8'], ['#2f7fd0', '青'], ['#39b0d8', '水色'], ['#1f9a8c', '青緑'], ['#3f9a4e', '緑'], ['#9aa52c', '黄緑'], ['#d09a1c', '金'], ['#c8702a', '琥珀'], ['#85542f', '茶'], ['#c03434', '赤'], ['#d8588c', 'ピンク'], ['#8f4cc0', '紫'], ['#6f7686', '灰'], ['#3a3540', '黒']];
+        var SKIN = [['', 'もとの色', '#fde9e8'], ['#fff3f0', '色白'], ['#fbe0d2', '桃色寄り'], ['#f6d9bf', '黄み寄り'], ['#ecc6a4', '標準'], ['#dcae88', '健康的'], ['#c4906a', '小麦'], ['#a4714f', '褐色'], ['#7f543b', '濃いめ']];
+        var TAB = [['style', '髪型'], ['hair', '髪の色'], ['eye', '瞳の色'], ['skin', '肌の色'], ['wear', '衣装']], tab = 'hair', open = false, can = 0, root = $('closet'), body = $('clBody'), side = 2, fineE = false, lock = false;
+        var yaw = 0.25, pit = 0.04, zoom = 0, zT = 0, L = { h: '', e: [null, null], s: '' }, hist = [], lay = [0, 0, 1, 1];
+        function hx(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }); }
+        function ok(h) { return typeof h === 'string' && /^#[0-9a-f]{6}$/i.test(h); }
+        function css(c) { return '#' + c.map(function (v) { return ('0' + Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16)).slice(-2); }).join(''); }
+        function hsl(c) { var a = Math.max(c[0], c[1], c[2]), b = Math.min(c[0], c[1], c[2]), l = (a + b) / 2, d = a - b, h = 0; if (d > 1e-5) h = a === c[0] ? ((c[1] - c[2]) / d + 6) % 6 : a === c[1] ? (c[2] - c[0]) / d + 2 : (c[0] - c[1]) / d + 4; return [h / 6, d > 1e-5 ? d / (1 - Math.abs(2 * l - 1)) : 0, l]; }
+        function rgb(h, s, l) { h = (h % 1 + 1) % 1; var c = (1 - Math.abs(2 * l - 1)) * Math.min(1, s), f = h * 6, x = c * (1 - Math.abs(f % 2 - 1)), m = l - c / 2, r = f < 1 ? [c, x, 0] : f < 2 ? [x, c, 0] : f < 3 ? [0, c, x] : f < 4 ? [0, x, c] : f < 5 ? [x, 0, c] : [c, 0, x]; return r.map(function (v) { return v + m; }); }
+        // えらんだ 1 色から、暗い所・中間・明るい所を作る。暗い所は青よりに、明るい所は少し色相をずらして、透明感を残す
+        function three(m) { var c = hsl(hx(m)), h = c[0], s = c[1], l = c[2], cool = h > 0.08 && h < 0.55 ? 0.05 : h >= 0.55 && h < 0.75 ? 0.03 : -0.04; return [css(rgb(h + cool, s * 0.95, Math.max(0.05, l * 0.34))), m, css(rgb(h - cool * 1.2, Math.min(1, s * 0.95 + (s > 0.05 ? 0.1 : 0)), Math.min(0.93, 0.62 + l * 0.42)))]; }
+        function load(x) { var n = { h: '', e: [null, null], s: '' }; if (x) { if (ok(x.h)) n.h = x.h; if (ok(x.s)) n.s = x.s; if (Array.isArray(x.e)) [0, 1].forEach(function (i) { var q = x.e[i]; if (Array.isArray(q) && q.length === 3 && q.every(ok)) n.e[i] = q.slice(); }); } return n; }
+        try { L = load(JSON.parse(localStorage.getItem('dress_look') || 'null')); } catch (e) {}
+        function save() { try { localStorage.setItem('dress_look', JSON.stringify(L)); } catch (e) {} }
+        var lastK = '', lastT = 0;
+        function set(k, f) { var n = performance.now(); if (k !== lastK || n - lastT > 900) { hist.push(JSON.stringify(L)); if (hist.length > 40) hist.shift(); } lastK = k; lastT = n; f(); save(); foot(); }   // 色をぐりぐり動かしている間は、まとめて 1 回と数える
+        function foot() { $('clBack').disabled = !hist.length; $('clAll').disabled = !L.h && !L.e[0] && !L.e[1] && !L.s; }
+        function say(t, bad) { $('clSay').textContent = t || ''; $('clSay').classList.toggle('bad', !!bad); }
+        function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+        function label(t) { body.appendChild(el('div', 'lb', t)); } function fine(t) { body.appendChild(el('div', 'fine', t)); }
+        function swatch(list, cur, go, bg) { var w = el('div', 'clsw'); list.forEach(function (x) { var b = el('button'), i = el('i'); i.style.background = bg ? bg(x[0]) || x[2] || x[0] : x[2] || x[0]; b.appendChild(i); b.appendChild(document.createTextNode(x[1])); b.setAttribute('aria-pressed', cur === x[0]); b.onclick = function () { go(x[0]); draw(); }; w.appendChild(b); }); body.appendChild(w); }
+        function picker(w, t, v, go) { var l = el('label'), i = el('input'); i.type = 'color'; i.value = v; i.oninput = function () { go(i.value); }; i.onchange = function () { draw(); }; l.appendChild(i); l.appendChild(document.createTextNode(t)); w.appendChild(l); }
+        function eyeSet(k, q) { set('e' + k + side, function () { [0, 1].forEach(function (i) { if (side === 2 || side === i) L.e[i] = q ? q.slice() : null; }); }); }
+        function grad(m) { if (!m) return 'linear-gradient(#33246c, #6d62c8 50%, #f0d8f6)'; var q = three(m); return 'linear-gradient(' + q.join(',') + ')'; }
+        function items(k) {
+          var D = Module.mmd.dress, A = D ? D.list(k) : [], w = k === 'hair' ? '髪型' : '衣装';
+          A.forEach(function (x) { var r = el('div', 'it'), b = el('button', 'go', (x.on ? '✓ ' : '') + x.t); b.setAttribute('aria-pressed', x.on); b.disabled = lock; b.onclick = function () { D.use(k, x.id); }; r.appendChild(b); if (!x.on) { var d = el('button', '', '消す'); d.disabled = lock; d.onclick = function () { D.drop(x.id); draw(); }; r.appendChild(d); } body.appendChild(r); });
+          if (!A.length) fine('いま着ているものは、前の版で登録したものです。増やす前に、頭・髪・衣装の zip を3つとも、もう一度選んでください。');
+          var a = el('button', 'add', A.length ? w + 'の zip を足す' : 'zip を3つ選ぶ'); a.disabled = lock; a.onclick = function () { D.add(); }; body.appendChild(a);
+          fine('足したものは、この端末の中だけに入ります。同じ体に合わせて作った zip だけが使えます。');
+        }
+        function draw() {
+          if (!open) return; var y = body.scrollTop; body.textContent = ''; var T = $('clTab'); T.textContent = '';
+          TAB.forEach(function (x) { var b = el('button', '', x[1]); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', x[0] === tab); b.onclick = function () { tab = x[0]; zT = tab === 'wear' ? 0 : tab === 'style' ? 0.55 : 1; say(''); draw(); body.scrollTop = 0; zl(); }; T.appendChild(b); });
+          var w;
+          if (tab === 'style') items('hair'); else if (tab === 'wear') items('wear');
+          else if (tab === 'hair') {
+            swatch(HAIR, L.h, function (v) { set('h', function () { L.h = v; }); }); label('好きな色'); w = el('div', 'pick'); picker(w, '自分で選ぶ', L.h || '#d9d9de', function (v) { set('h', function () { L.h = v; }); }); body.appendChild(w); fine('眉も同じ色になります。髪飾りは変わりません。');
+          } else if (tab === 'eye') {
+            w = el('div', 'seg'); [[2, '両目'], [1, '右目'], [0, '左目']].forEach(function (x) { var b = el('button', '', x[1]); b.setAttribute('aria-pressed', side === x[0]); b.onclick = function () { side = x[0]; draw(); }; w.appendChild(b); }); body.appendChild(w); if (side < 2) fine((side ? '右目' : '左目') + 'は、キャラ本人から見た向きです。');
+            var c = L.e[side === 1 ? 1 : 0], same = JSON.stringify(L.e[0]) === JSON.stringify(L.e[1]); label('色');
+            swatch(EYE, side === 2 && !same ? null : c ? c[1] : '', function (v) { eyeSet('p', v ? three(v) : null); }, grad);
+            label('好きな色'); w = el('div', 'pick'); picker(w, '自分で選ぶ', c ? c[1] : '#6d62c8', function (v) { eyeSet('m', three(v)); }); var t = el('button', '', fineE ? '細かい色をとじる' : '3か所を別々に選ぶ'); t.onclick = function () { fineE = !fineE; draw(); }; w.appendChild(t); body.appendChild(w);
+            if (fineE) { w = el('div', 'pick'); w.style.marginTop = '8px'; ['上（暗い所）', 'まん中', '下（明るい所）'].forEach(function (n, i) { picker(w, n, (c || ['#33246c', '#6d62c8', '#f0d8f6'])[i], function (v) { var q = (L.e[side === 1 ? 1 : 0] || ['#33246c', '#6d62c8', '#f0d8f6']).slice(); q[i] = v; eyeSet('f' + i, q); }); }); body.appendChild(w); }
+          } else { swatch(SKIN, L.s, function (v) { set('s', function () { L.s = v; }); }); fine('顔と体の肌は、いつも同じ色に変わります。'); }
+          body.scrollTop = y; foot();
+        }
+        function zl() { $('clZ').textContent = zT > 0.3 ? '全身を見る' : '顔を見る'; }
+        function size() {   // 人を映せる広さを伝える：縦長の画面は上、横長は右
+          var W = innerWidth, H = innerHeight, r = $('clBox').getBoundingClientRect(); if (W < H) { var f = r.top / H; lay = [0, 1 - f, 1, f * 0.94]; } else { var g = 1 - r.right / W; lay = [r.right / W, 0, g, 0.94]; }
+        }
+        function show(v) {
+          if (v === open) return; if (v && !(can & 2)) { toast('クローゼットは、着せ替えキャラを着ているときに使えます'); return; } if (v && !(can & 4)) { toast('クローゼットは、立っているときに、手に何も持たずに開いてください'); return; }
+          open = v; document.body.classList.toggle('closetOn', v); root.classList.toggle('show', v);
+          if (v) { ['skin', 'mp'].forEach(function (i) { $(i).classList.remove('show'); }); if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); yaw = 0.25; pit = 0.04; zT = zoom = tab === 'wear' ? 0 : 1; hist = []; say(''); Module.mmd.dress.ready.then(draw); draw(); size(); zl(); root.focus({ preventScroll: true }); } else drag = {};
+        }
+        var drag = {};
+        function inBox(e) { return e.target.closest && e.target.closest('#clBox,#clTop'); }
+        root.addEventListener('pointerdown', function (e) { if (inBox(e)) return; drag[e.pointerId] = [e.clientX, e.clientY]; try { root.setPointerCapture(e.pointerId); } catch (x) {} });
+        root.addEventListener('pointermove', function (e) { var d = drag[e.pointerId]; if (!d) return; var K = Object.keys(drag); if (K.length === 2) { var o = drag[K[0] === String(e.pointerId) ? K[1] : K[0]], a = Math.hypot(d[0] - o[0], d[1] - o[1]), b = Math.hypot(e.clientX - o[0], e.clientY - o[1]); zT = Math.max(0, Math.min(1, zT + (b - a) / 260)); zl(); } else { yaw -= (e.clientX - d[0]) * 0.009; pit = Math.max(-0.35, Math.min(0.75, pit + (e.clientY - d[1]) * 0.006)); } d[0] = e.clientX; d[1] = e.clientY; });
+        ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { root.addEventListener(t, function (e) { delete drag[e.pointerId]; }); });
+        root.addEventListener('wheel', function (e) { if (inBox(e)) return; e.preventDefault(); zT = Math.max(0, Math.min(1, zT - e.deltaY * 0.0012)); zl(); }, { passive: false });
+        ['touchstart', 'touchmove', 'touchend', 'mousedown', 'mouseup', 'mousemove', 'click', 'pointerdown', 'pointermove', 'pointerup', 'wheel'].forEach(function (t) { root.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+        ['keydown', 'keyup', 'keypress'].forEach(function (t) { window.addEventListener(t, function (e) {   // 開いている間は、歩くなどのキーを館内へ渡さない
+          if (!open) return; e.stopImmediatePropagation(); if (t === 'keydown' && e.key === 'Escape') { show(false); return; } if (t !== 'keydown' || /INPUT/.test((e.target || {}).tagName || '')) return; if (e.key === 'ArrowLeft') yaw += 0.15; else if (e.key === 'ArrowRight') yaw -= 0.15; }, true); });
+        window.addEventListener('keydown', function (e) { if (open || !(can & 2) || (e.key !== 'l' && e.key !== 'L') || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return; var a = document.activeElement; if (a && /INPUT|TEXTAREA|IFRAME/.test(a.tagName) || /\b(pcUse|reading|piano)\b/.test(document.body.className)) return; show(true); });
+        window.addEventListener('resize', function () { if (open) size(); });
+        $('clX').onclick = function () { show(false); }; $('clZ').onclick = function () { zT = zT > 0.3 ? 0 : 1; zl(); };
+        $('clBack').onclick = function () { if (!hist.length) return; L = load(JSON.parse(hist.pop())); lastK = ''; save(); draw(); }; $('clAll').onclick = function () { set('all', function () { L = load(null); }); draw(); };
+        $('clOpen').onclick = function () { show(true); };
+        return {
+          get: function (c, p) { if (c !== can) { can = c; $('clOpen').style.display = c & 2 ? '' : 'none'; } if (open && !(c & 4) && !lock) show(false); if (!open) return 0; zoom += (zT - zoom) * 0.16; var F = Module.HEAPF32, q = p >> 2; F[q] = yaw; F[q + 1] = pit; F[q + 2] = zoom; F[q + 3] = lay[0]; F[q + 4] = lay[1]; F[q + 5] = lay[2]; F[q + 6] = lay[3]; return 1; },
+          look: function (h, p) { var F = Module.HEAPF32, q = p >> 2, a = L.h ? hx(L.h) : [1, 1, 1], i, j; F[q] = L.h ? 1 : 0; for (i = 0; i < 3; i++) F[q + 1 + i] = a[i]; for (i = 0; i < 2; i++) { F[q + 4 + i * 10] = L.e[i] ? 1 : 0; for (j = 0; j < 3; j++) { a = L.e[i] ? hx(L.e[i][j]) : [0, 0, 0]; F[q + 5 + i * 10 + j * 3] = a[0]; F[q + 6 + i * 10 + j * 3] = a[1]; F[q + 7 + i * 10 + j * 3] = a[2]; } } a = L.s ? hx(L.s) : [0.992, 0.914, 0.910]; F[q + 24] = a[0] / 0.992; F[q + 25] = a[1] / 0.914; F[q + 26] = a[2] / 0.910; return 1; },
+          say: function (t, bad) { if (open) say(t, bad); }, busy: function (v) { lock = v; draw(); }, show: show, _t: function () { return { open: open, can: can, yaw: yaw, zoom: zoom, lay: lay, L: L, tab: tab }; }
+        };
+      })();
+
       Module.face = (function () {
         var L = [['おまかせ', '✨'], ['ほほえむ', '🙂'], ['にっこり', '😊'], ['大笑い', '😆'], ['ウィンク', '😉'], ['照れる', '☺️'], ['びっくり', '😲'], ['困る', '😟'], ['悲しい', '😢'], ['怒る', '😠'], ['ジト目', '😒'], ['眠い', '😪'], ['きりっ', '😎'], ['てへっ', '😜']];
         var cur = 0, mask = -1, open = false, was = false, till = 0, hint = 0, hintT = 0, can = false, vis = false, box = $('facePan'), B = $('faceBtn');
@@ -6079,36 +6177,59 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         }
         // 材質の名前から、頭・髪・衣装のどれかを見分ける
         function partKind(m) { var n = m.mat.map(function (x) { return x.n; }); function h(x) { return n.indexOf(x) >= 0; } var r = []; if (h('顔') && h('瞳左') && h('瞳右')) r.push('head'); if (n.some(function (x) { return /髪/.test(x); })) r.push(n.some(function (x) { return /顔|face|体|肌|服/i.test(x); }) ? 'x' : 'hair'); if (h('肌') && (h('服1') || h('服2'))) r.push('wear'); return r.length === 1 && r[0] !== 'x' ? r[0] : ''; }
-        var parts = {}, PN = { head: '頭', hair: '髪', wear: '衣装' };
-        function partUi(t) { $('dressSt').textContent = t || ''; }
-        function pickParts(list) {
-          if (busy || !list.length) return; busy = true; $('dressSel').disabled = true; $('mmdSel').disabled = true; partUi('開いています…');
-          function end() { busy = false; $('dressSel').disabled = false; $('mmdSel').disabled = false; }
-          var c = Promise.resolve();
-          Array.prototype.slice.call(list, 0, 6).forEach(function (f) {
-            c = c.then(function () { return f.arrayBuffer(); }).then(function (buf) {
-              var es = unzip(buf), px = es.filter(function (e) { return /\.pmx$/i.test(e.name); })[0]; if (!px) throw new Error('「' + f.name + '」の中に PMX が見つかりません');
-              return extract(buf, px).then(function (d) { var m = pmxRead(d), k = partKind(m); if (!k) throw new Error('「' + f.name + '」は、頭・髪・衣装のどれなのか分かりません（材質の名前を見ています）'); parts[k] = { k: k, m: m, buf: buf, es: es, dir: px.name.replace(/[^\/]*$/, ''), f: f.name }; });
+        // 部品は 1 つずつ端末に置く：parts = 番号 → { k: 頭・髪・衣装, t: 名前 }、'p:' + 番号 = 中身、combo = いまの組み合わせ
+        var PN = { head: '頭', hair: '髪', wear: '衣装' }, parts = {}, combo = {}, partsReady = store('readonly', function (s) { return s.get('parts'); }).then(function (x) { if (x) parts = x; return store('readonly', function (s) { return s.get('combo'); }); }).then(function (x) { if (x) combo = x; }).catch(function () {});
+        function partUi(t, bad) { $('dressSt').textContent = t || ''; if (Module.closet) Module.closet.say(t, bad); }
+        function dressBusy(v) { busy = v; $('dressSel').disabled = v; $('mmdSel').disabled = v; if (Module.closet) Module.closet.busy(v); }
+        // zip 1 つを調べて、端末に置く
+        function savePart(f) {
+          return f.arrayBuffer().then(function (buf) {
+            var es = unzip(buf), px = es.filter(function (e) { return /\.pmx$/i.test(e.name); })[0]; if (!px) throw new Error('「' + f.name + '」の中に PMX が見つかりません');
+            var dir = px.name.replace(/[^\/]*$/, '');
+            return extract(buf, px).then(function (d) {
+              var m = pmxRead(d), k = partKind(m), use = {}, files = [], c = Promise.resolve(); if (!k) throw new Error('「' + f.name + '」は、頭・髪・衣装のどれなのか分かりません（材質の名前を見ています）');
+              m.mat.forEach(function (x) { [x.t, x.s].forEach(function (i) { if (i >= 0 && m.tex[i]) use[m.tex[i].replace(/\\/g, '/')] = 1; }); });
+              es.forEach(function (e) { var n = e.name.slice(dir.length); if (e.name.indexOf(dir) === 0 && /灰色/.test(n)) use[n] = 1; });   // 色を変えるときに使う、灰色の絵
+              Object.keys(use).forEach(function (n) {
+                var e = es.filter(function (x) { return x.name.toLowerCase() === (dir + n).toLowerCase(); })[0]; if (!e) throw new Error(PN[k] + 'の絵「' + n + '」が zip の中にありません');
+                c = c.then(function () { return extract(buf, e); }).then(function (b) { return toPng(e.name, b); }).then(function (b) { if (!b) throw new Error('絵「' + n + '」を読めません'); files.push({ name: n, data: b }); });
+              });
+              return c.then(function () { return hash(d); }).then(function (h) {
+                var id = k + '-' + h, t = m.title.replace(/^着せ替え_?/, '').replace(k === 'hair' ? /^髪/ : k === 'wear' ? /^衣装/ : /^$/, '') || PN[k]; parts[id] = { k: k, t: t };
+                return store('readwrite', function (s) { s.put(parts, 'parts'); return s.put({ pmx: d, files: files }, 'p:' + id); }).then(function () { return [k, id]; }, function () { delete parts[id]; throw new Error('端末に保存できませんでした。空き容量を確かめてください'); });
+              });
             });
           });
-          c.then(function () {
-            var no = Object.keys(PN).filter(function (k) { return !parts[k]; }), got = Object.keys(PN).filter(function (k) { return parts[k]; });
-            if (no.length) { end(); partUi('選んだもの：' + got.map(function (k) { return PN[k] + '（' + parts[k].f + '）'; }).join('、') + '　／　あと ' + no.map(function (k) { return PN[k]; }).join('・') + ' の zip を選んでください'); return; }
-            partUi('1人につないでいます…（数秒かかります）');
-            return new Promise(function (ok) { setTimeout(ok, 30); }).then(function () {
-              var P = ['head', 'hair', 'wear'].map(function (k) { return parts[k]; }), ttl = '着せ替え（' + P.map(function (q) { return q.m.title.replace(/^着せ替え_?/, ''); }).join('・') + '）', tk = tuck(parts.wear.m), data = pmxJoin(P, ttl), files = [{ name: 'body.pmx', data: data }], c2 = Promise.resolve();
-              P.forEach(function (q) {
-                var use = {}; q.m.mat.forEach(function (m) { [m.t, m.s].forEach(function (i) { if (i >= 0 && q.m.tex[i]) use[q.m.tex[i].replace(/\\/g, '/')] = 1; }); });
-                q.es.forEach(function (e) { var n = e.name.slice(q.dir.length); if (e.name.indexOf(q.dir) === 0 && /灰色/.test(n)) use[n] = 1; });   // 色を変えるときに使う、灰色の絵
-                Object.keys(use).forEach(function (n) {
-                  var e = q.es.filter(function (x) { return x.name.toLowerCase() === (q.dir + n).toLowerCase(); })[0]; if (!e) throw new Error(PN[q.k] + 'の絵「' + n + '」が zip の中にありません');
-                  c2 = c2.then(function () { return extract(q.buf, e); }).then(function (d) { return toPng(e.name, d); }).then(function (d) { if (!d) throw new Error('絵「' + n + '」を読めません'); files.push({ name: q.k + '/' + n, data: d }); });
-                });
-              });
-              return c2.then(function () { return hash(data); }).then(function (id) { return put(id, ttl, files).then(function () { tries[id] = 0; if (S[id] && S[id].st === 'failed') delete S[id]; parts = {}; end(); partUi('この端末の中だけに登録しました'); select(id); }); });
-            });
-          }).catch(function (e) { parts = {}; end(); partUi('つなげませんでした：' + (e && e.message || e) + '。3つとも、もう一度選んでください'); });
         }
+        // 3 つを 1 人につないで着る
+        function combine(c) {
+          partUi('1人につないでいます…（数秒かかります）'); var P = [], q = new Promise(function (ok) { setTimeout(ok, 30); });
+          Object.keys(PN).forEach(function (k) { q = q.then(function () { return store('readonly', function (s) { return s.get('p:' + c[k]); }); }).then(function (x) { if (!x) throw new Error(PN[k] + 'のデータが端末に残っていません。zip を選び直してください'); P.push({ k: k, m: pmxRead(x.pmx), files: x.files }); }); });
+          return q.then(function () {
+            var ttl = '着せ替え（' + P.map(function (x) { return x.m.title.replace(/^着せ替え_?/, ''); }).join('・') + '）', files; tuck(P[2].m); files = [{ name: 'body.pmx', data: pmxJoin(P, ttl) }];
+            P.forEach(function (p) { p.files.forEach(function (f) { files.push({ name: p.k + '/' + f.name, data: f.data }); }); });
+            return hash(files[0].data).then(function (id) { return put(id, ttl, files).then(function () {
+              combo = { head: c.head, hair: c.hair, wear: c.wear }; store('readwrite', function (s) { return s.put(combo, 'combo'); }).catch(function () {});
+              tries[id] = 0; if (S[id] && S[id].st === 'failed') delete S[id]; dressBusy(false); partUi('この端末の中だけに登録しました'); select(id);
+            }); });
+          });
+        }
+        function pickParts(list) {
+          if (busy || !list.length) return; dressBusy(true); partUi('開いています…'); var now = {}, c = partsReady;
+          Array.prototype.slice.call(list, 0, 8).forEach(function (f) { c = c.then(function () { return savePart(f); }).then(function (x) { now[x[0]] = x[1]; }); });
+          c.then(function () {
+            var w = {}; Object.keys(PN).forEach(function (k) { w[k] = now[k] || half[k] || (parts[combo[k]] ? combo[k] : ''); }); var no = Object.keys(PN).filter(function (k) { return !w[k]; });
+            if (no.length) { half = w; dressBusy(false); partUi('選んだもの：' + Object.keys(PN).filter(function (k) { return w[k]; }).map(function (k) { return PN[k] + '（' + parts[w[k]].t + '）'; }).join('、') + '　／　あと ' + no.map(function (k) { return PN[k]; }).join('・') + ' の zip を選んでください'); return; }
+            half = {}; return combine(w);
+          }).catch(function (e) { half = {}; dressBusy(false); partUi('つなげませんでした：' + (e && e.message || e), true); });
+        }
+        var half = {};
+        M.dress = {
+          list: function (k) { return Object.keys(parts).filter(function (id) { return parts[id].k === k; }).map(function (id) { return { id: id, t: parts[id].t, on: combo[k] === id }; }); },
+          use: function (k, id) { if (busy || !parts[id] || combo[k] === id) return; var c = { head: combo.head, hair: combo.hair, wear: combo.wear }; c[k] = id; dressBusy(true); combine(c).catch(function (e) { dressBusy(false); partUi('替えられませんでした：' + (e && e.message || e), true); }); },
+          drop: function (id) { if (busy || !parts[id] || combo[parts[id].k] === id) return; delete parts[id]; store('readwrite', function (s) { s.put(parts, 'parts'); return s.delete('p:' + id); }).catch(function () {}); },
+          add: function () { $('dressSel').onclick(); }, ready: partsReady
+        };
         // ---- 登録したモデル：端末の中（IndexedDB）に、照合用の番号（PMX の SHA-256 の先頭）ごとに置く ----
         var boxOf = {};   // 「みんなの箱」から来たモデル：番号 → { f: ファイル名, sha: 中身の版 }
         var many = {}; try { many = JSON.parse(localStorage.getItem('skin_many') || '{}') || {}; } catch (e) {}   // 何体も入った箱の zip：中身の版 → [{ id, n }]
