@@ -573,6 +573,8 @@
     #skinBox .row { display: flex; gap: 8px; margin-top: 6px; } #skinBox .row > * { flex: 1; }
     #skinBox .sec { margin: 16px 0 6px; font-weight: 700; } #skinBox .fine { font-size: 12px; opacity: .75; margin-top: 6px; }
     #skinGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+    .ptGo { display: flex; gap: 12px; align-items: stretch; background: #0F1722; border: 1px solid rgba(212,175,55,.3); border-radius: 6px; padding: 10px; } #ptPic { width: 96px; min-height: 110px; border-radius: 5px; background: #1E2C3F center top / cover no-repeat; flex-shrink: 0; } .ptGo > div:last-child { flex: 1; display: flex; flex-direction: column; gap: 6px; } .ptGo span { font-size: 12.5px; color: #9AA7B8; flex: 1; line-height: 1.5; }
+    #clBody .pt { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; } #closet .pt button { position: relative; padding: 0 0 7px; display: flex; flex-direction: column; text-align: left; overflow: hidden; min-width: 0; font-size: 12.5px; border-radius: 6px; } .pt i { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; background: #0F1722 center / cover no-repeat; font-style: normal; font-size: 30px; color: #D4AF37; } .pt b { padding: 6px 8px 0; font-weight: 600; overflow-wrap: anywhere; } .pt small { padding: 1px 8px 0; font-size: 11px; color: #9AA7B8; font-weight: 400; } #closet .pt button[aria-pressed="true"] { border: 1.5px solid #D4AF37; box-shadow: inset 0 0 12px rgba(226,194,117,.3); } .pt button[aria-pressed="true"] small { color: #E2C275; } #clBody details { margin-top: 12px; } #clBody summary { cursor: pointer; font-size: 13px; padding: 12px 0; } #clBody pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 12.5px; line-height: 1.7; color: #C9D2DC; margin: 0; user-select: text; -webkit-user-select: text; }
     .sk { display: flex; flex-direction: column; background: #0F1722; border: 2px solid rgba(30,44,63,.55); border-radius: 12px; overflow: hidden; }
     .sk.on { border-color: #D4AF37; }
     .sk .pic { height: 110px; display: flex; align-items: center; justify-content: center; background: #0F1722; font-size: 44px; }
@@ -835,6 +837,7 @@
       <div id="skinHead"><h3>スキンを選ぶ</h3><button id="skinClose" class="sub">とじる</button></div>
       <div id="mmdSt">使っていません</div>
       <div id="mmdPick"></div>
+      <div id="ptTop" style="display:none"><div class="sec">着せ替えキャラ</div><div class="ptGo"><div id="ptPic"></div><div><b>自分だけの姿をつくる</b><span>髪型・髪の色・瞳・肌・衣装を選べます</span><button id="ptWear">着る</button></div></div></div>
       <div class="sec">みんなが着られるスキン</div>
       <div id="skinGrid"></div>
       <div id="skinNote"></div>
@@ -842,7 +845,7 @@
       <div id="mmdHave"></div>
       <div class="row"><button id="mmdSel">自分の zip を選ぶ</button><button id="mmdDel" class="sub" style="display:none">いつもの姿に戻す</button></div>
       <div class="fine">自分で選んだ zip は、この端末の中だけで使います。サイトにもほかの人にも送りません（送るのは名前と照合用の番号だけです）。同じ zip を登録している人どうしなら、お互いに見えます。</div>
-      <div class="sec">着せ替えキャラ（試作）</div>
+      <div class="sec">自分の zip で着せ替え</div>
       <div class="row"><button id="dressSel">頭・髪・衣装の zip を選ぶ</button></div>
       <button id="clOpen" style="display:none;width:100%;margin-top:6px">👗 クローゼットを開く</button>
       <div id="dressSt" role="status" style="font-size:13px;margin:4px 0"></div>
@@ -874,7 +877,7 @@
         });
         return c;
       })(),
-      locateFile: function (p) { return p + '?v=1798860294'; },   // 更新したときに古い index.wasm が使われないように
+      locateFile: function (p) { return p + '?v=1798865891'; },   // 更新したときに古い index.wasm が使われないように
       print: function (t) { console.log(t); },
       printErr: function (t) { console.warn(t); },
       setStatus: function (t) {
@@ -2044,7 +2047,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       };
     })();
   </script>
-  <script async type="text/javascript" src="index.js?v=1798860294"></script>
+  <script async type="text/javascript" src="index.js?v=1798865891"></script>
 
   <script>
     // ---- みんなで：Supabase Realtime で同じ部屋の人と位置・スタンプを送り合う ----
@@ -2119,7 +2122,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       }
 
       // 名簿に載せる自分の情報。使っているモデルは「名前と照合用の番号」だけ（ファイルは送らない）
-      function mePres() { var o = Module.mmd && Module.mmd.own; return { name: name, hue: myHue, mi: o ? o.id : '', mt: o ? o.title : '', mf: o ? Module.mmd.boxFile(o.id) : '', bd: Module.buddy ? Module.buddy.pres() : null }; }
+      function mePres() { var o = Module.mmd && Module.mmd.own; return { name: name, hue: myHue, mi: o ? o.id : '', mt: o ? o.title : '', mf: o ? Module.mmd.boxFile(o.id) : '', bd: Module.buddy ? Module.buddy.pres() : null, dc: o && /^着せ替え/.test(o.title) && Module.mmd.dress && Module.closet ? { p: Module.mmd.dress.code(), c: Module.closet.code() } : null }; }
       function base(k) { return String(k || '').replace(/~b$/, ''); }
       function who(k) { return base(k) !== k ? (st.members[base(k)] || 'ゲスト') + ' さんのキャラ' : (st.members[k] || 'ゲスト') + ' さん'; }
       function join(code) {
@@ -2162,7 +2165,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
               st.pm = {};   // だれがどのモデルを使っているか（名簿の最後の記録が新しい）
               Object.keys(ps).forEach(function (k) {
                 var a = ps[k] || [], x = a[a.length - 1] || {};
-                if (k !== myId && /^[0-9a-f]{16}$/.test(x.mi || '')) st.pm[k] = { id: x.mi, title: String(x.mt || 'モデル').slice(0, 60), file: String(x.mf || '').slice(0, 160) };
+                if (k !== myId && /^[0-9a-f]{16}$/.test(x.mi || '')) st.pm[k] = { id: x.mi, title: String(x.mt || 'モデル').slice(0, 60), file: String(x.mf || '').slice(0, 160), dc: x.dc && Module.closet ? { p: Array.isArray(x.dc.p) && x.dc.p.length === 3 && x.dc.p.every(function (q) { return Array.isArray(q) && typeof q[0] === 'string' && q[0].length < 160 && /^[0-9a-f]{10}$/.test(q[1]); }) ? x.dc.p : null, c: Module.closet.clean(x.dc.c) } : null };
                 var y = x.bd; if (k !== myId && y && /^[0-9a-f]{16}$/.test(y.i || '')) st.pm[k + '~b'] = { id: y.i, title: String(y.t || 'モデル').slice(0, 60), file: String(y.f || '').slice(0, 160) };
               });
               Object.keys(st.members).forEach(function (k) { if (!mem[k] && k !== myId) toast(st.members[k] + ' が退出しました'); });
@@ -2239,6 +2242,8 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
       }
       function sayBud(t) { if (st.ch && st.joined && crowd()) st.ch.send({ type: 'broadcast', event: 'bs', payload: { i: myId, t: t, l: Module.buddy && Module.buddy._lec() ? 1 : 0, v: Module.voice ? Module.voice.vid() : '' } }); if (!t) bn.P = null; }   // 空なら「帰った」
       function budIn(p) { if (!p || !p.i || p.i === myId) return; var k = p.i + '~b'; if (!p.t) { delete st.peers[k]; if (Module.voice) Module.voice.peerOff(k); return; } var q = st.peers[k]; if (q) { q.say = String(p.t).slice(0, 160); q.sayT = performance.now() + Math.min(8000, q.say.length * 70); if (p.v && Module.voice) Module.voice.peer(k, q.say, String(p.v), p.l ? 1 : 0); if (p.l && Module.buddy) Module.buddy.hear(String(q.n || '').replace(/（.*$/, '').slice(0, 14), q.say); } }
+      var dcT = 0; function dress(now) { clearTimeout(dcT); dcT = setTimeout(function () { var o = Module.mmd && Module.mmd.own; if (o && /^着せ替え/.test(o.title) && st.ch && st.joined) { var s = JSON.stringify(mePres().dc); if (s !== dress.s) { dress.s = s; st.ch.track(mePres()); } } }, now ? 100 : 4000); }   // 色をいじっている間は送らず、落ち着いたら 1 回だけ
+      function dcOf(i) { var p = st.pm && st.pm[order[i]]; return p && p.dc ? p.dc.c : null; }
       function budPres() { if (st.ch && st.joined) st.ch.track(mePres()); }
       function crowd() { var n = 0; for (var k in st.members) if (k !== myId) n++; return n; }
       var mn = {};
@@ -6359,7 +6364,8 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         function three(m) { var c = hsl(hx(m)), h = c[0], s = c[1], l = c[2], cool = h > 0.08 && h < 0.55 ? 0.05 : h >= 0.55 && h < 0.75 ? 0.03 : -0.04; return [css(rgb(h + cool, s * 0.95, Math.max(0.05, l * 0.34))), m, css(rgb(h - cool * 1.2, Math.min(1, s * 0.95 + (s > 0.05 ? 0.1 : 0)), Math.min(0.93, 0.62 + l * 0.42)))]; }
         function load(x) { var n = { h: '', e: [null, null], s: '' }; if (x) { if (ok(x.h)) n.h = x.h; if (ok(x.s)) n.s = x.s; if (Array.isArray(x.e)) [0, 1].forEach(function (i) { var q = x.e[i]; if (Array.isArray(q) && q.length === 3 && q.every(ok)) n.e[i] = q.slice(); }); } return n; }
         try { L = load(JSON.parse(localStorage.getItem('dress_look') || 'null')); } catch (e) {}
-        function save() { try { localStorage.setItem('dress_look', JSON.stringify(L)); } catch (e) {} }
+        function tell(now) { if (Module.net && Module.net.dress) Module.net.dress(now); }
+        function save() { try { localStorage.setItem('dress_look', JSON.stringify(L)); } catch (e) {} tell(); }
         var lastK = '', lastT = 0;
         function set(k, f) { var n = performance.now(); if (k !== lastK || n - lastT > 900) { hist.push(JSON.stringify(L)); if (hist.length > 40) hist.shift(); } lastK = k; lastT = n; f(); save(); foot(); }   // 色をぐりぐり動かしている間は、まとめて 1 回と数える
         function foot() { $('clBack').disabled = !hist.length; $('clAll').disabled = !L.h && !L.e[0] && !L.e[1] && !L.s; }
@@ -6394,21 +6400,27 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           body.appendChild(w); if (k === 'e') fine('瞳の箱は、左右の色をまとめて入れます。');
         }
         function items(k) {
-          var D = Module.mmd.dress, A = D ? D.list(k) : [], w = k === 'hair' ? '髪型' : '衣装';
-          A.forEach(function (x) { var r = el('div', 'it'), b = el('button', 'go', (x.on ? '✓ ' : '') + x.t); b.setAttribute('aria-pressed', x.on); b.disabled = lock; b.onclick = function () { D.use(k, x.id); }; r.appendChild(b); if (!x.on) { var d = el('button', '', '消す'); d.disabled = lock; d.onclick = function () { D.drop(x.id); draw(); }; r.appendChild(d); } body.appendChild(r); });
-          if (!A.length) fine('いま着ているものは、前の版で登録したものです。増やす前に、頭・髪・衣装の zip を3つとも、もう一度選んでください。');
-          var a = el('button', 'add', A.length ? w + 'の zip を足す' : 'zip を3つ選ぶ'); a.disabled = lock; a.onclick = function () { D.add(); }; body.appendChild(a);
-          fine('足したものは、この端末の中だけに入ります。同じ体に合わせて作った zip だけが使えます。');
+          var D = Module.mmd.dress, A = D ? D.list(k) : [], X = D ? D.box(k) : [], w = k === 'hair' ? '髪型' : k === 'head' ? '顔' : '衣装', g, d, p;
+          if (X.length) { g = el('div', 'pt'); X.forEach(function (x) { var b = el('button'), i = el('i', '', x.pic ? '' : x.t.slice(0, 1)); if (x.pic) i.style.backgroundImage = 'url("' + x.pic + '")'; b.appendChild(i); b.appendChild(el('b', '', x.t)); b.appendChild(el('small', '', x.on ? '着用中' : x.have ? '取得ずみ' : (x.size / 1048576).toFixed(1) + ' MB')); b.setAttribute('aria-pressed', x.on); b.disabled = lock; b.onclick = function () { if (!x.on) x.go(); }; g.appendChild(b); }); body.appendChild(g); }
+          else fine(D && D.state() === 'loading' ? '一覧を読み込んでいます…' : D && D.state() === 'ng' ? '一覧を読み込めませんでした。少し待ってから開き直してください' : 'みんなの' + w + 'は、まだ入っていません。');
+          d = el('details'); d.open = mine || A.some(function (x) { return x.on; }); d.ontoggle = function () { mine = d.open; }; d.appendChild(el('summary', '', '自分の zip を使う' + (A.length ? '（' + A.length + '）' : ''))); p = body; body = d;
+          A.forEach(function (x) { var r = el('div', 'it'), b = el('button', 'go', (x.on ? '✓ ' : '') + x.t); b.setAttribute('aria-pressed', x.on); b.disabled = lock; b.onclick = function () { D.use(k, x.id); }; r.appendChild(b); if (!x.on) { var q = el('button', '', '消す'); q.disabled = lock; q.onclick = function () { D.drop(x.id); draw(); }; r.appendChild(q); } body.appendChild(r); });
+          var a = el('button', 'add', w + 'の zip を足す'); a.disabled = lock; a.onclick = function () { D.add(); }; body.appendChild(a);
+          fine('ここで足したものは、この端末の中だけに入ります。同じ体に合わせて作った zip だけが使えます。'); body = p; body.appendChild(d);
+        }
+        var mine = false;
+        function about() {   // 箱の README：作者と利用条件
+          var D = Module.mmd.dress; if (!D) return; var d = el('details'), t = el('pre', '', ''); d.appendChild(el('summary', '', '作者と利用条件')); d.appendChild(t); d.ontoggle = function () { if (!d.open || t.textContent) return; var z = D.readme(); if (!z) { t.textContent = '説明の文書は入っていません。'; return; } t.textContent = '読み込んでいます…'; z.then(function (x) { t.textContent = x.replace(/^\ufeff/, '').slice(0, 8000); }, function () { t.textContent = '読み込めませんでした。'; }); }; body.appendChild(d);
         }
         function draw() {
           if (!open) return; var y = body.scrollTop; body.textContent = ''; var T = $('clTab'); T.textContent = '';
-          TAB.forEach(function (x) { var b = el('button', '', x[1]); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', x[0] === tab); b.onclick = function () { tab = x[0]; zT = tab === 'wear' ? 0 : tab === 'style' ? 0.55 : 1; say(''); draw(); body.scrollTop = 0; zl(); }; T.appendChild(b); });
+          var DR = Module.mmd.dress, TB = DR && DR.box('head').length > 1 ? [['head', '顔']].concat(TAB) : TAB; if (tab === 'head' && TB === TAB) tab = 'style';
+          TB.forEach(function (x) { var b = el('button', '', x[1]); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', x[0] === tab); b.onclick = function () { tab = x[0]; zT = tab === 'wear' ? 0 : tab === 'style' ? 0.55 : 1; say(''); draw(); body.scrollTop = 0; zl(); }; T.appendChild(b); });
           var w;
           if (tab === 'style') {
-            label('前髪ごしに見える目と眉'); w = el('div', 'seg'); FR.forEach(function (x, i) { var b = el('button', '', x[1]); b.setAttribute('aria-pressed', fr === i); b.onclick = function () { fr = i; try { localStorage.setItem('dress_fringe', String(i)); } catch (e) {} zT = 1; zl(); draw(); }; w.appendChild(b); }); body.appendChild(w);
-            label('髪のなびき'); w = el('div', 'seg'); SW.forEach(function (x, i) { var b = el('button', '', x); b.setAttribute('aria-pressed', sw === i); b.onclick = function () { sw = i; try { localStorage.setItem('dress_sway', String(i)); } catch (e) {} zT = 0.3; zl(); draw(); }; w.appendChild(b); }); body.appendChild(w);
-            label('髪型'); items('hair');
-          } else if (tab === 'wear') items('wear');
+            items('hair'); label('前髪ごしに見える目と眉'); w = el('div', 'seg'); FR.forEach(function (x, i) { var b = el('button', '', x[1]); b.setAttribute('aria-pressed', fr === i); b.onclick = function () { fr = i; try { localStorage.setItem('dress_fringe', String(i)); } catch (e) {} tell(); zT = 1; zl(); draw(); }; w.appendChild(b); }); body.appendChild(w);
+            label('髪のなびき'); w = el('div', 'seg'); SW.forEach(function (x, i) { var b = el('button', '', x); b.setAttribute('aria-pressed', sw === i); b.onclick = function () { sw = i; try { localStorage.setItem('dress_sway', String(i)); } catch (e) {} tell(); zT = 0.3; zl(); draw(); }; w.appendChild(b); }); body.appendChild(w); about();
+          } else if (tab === 'head') items('head'); else if (tab === 'wear') { items('wear'); about(); }
           else if (tab === 'hair') {
             swatch(HAIR, L.h, function (v) { set('h', function () { L.h = v; }); }); label('好きな色'); w = el('div', 'pick'); picker(w, '自分で選ぶ', L.h || '#d9d9de', function (v) { set('h', function () { L.h = v; }); }); body.appendChild(w); fine('眉も同じ色になります。髪飾りは変わりません。');
           } else if (tab === 'eye') {
@@ -6428,7 +6440,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         function show(v) {
           if (v === open) return; if (v && !(can & 2)) { toast('クローゼットは、着せ替えキャラを着ているときに使えます'); return; } if (v && !(can & 4)) { toast('クローゼットは、立っているときに、手に何も持たずに開いてください'); return; }
           open = v; document.body.classList.toggle('closetOn', v); root.classList.toggle('show', v);
-          if (v) { ['skin', 'mp'].forEach(function (i) { $(i).classList.remove('show'); }); if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); yaw = 0.25; pit = 0.04; zT = zoom = tab === 'wear' ? 0 : 1; hist = []; say(''); Module.mmd.dress.ready.then(draw); draw(); size(); zl(); root.focus({ preventScroll: true }); } else drag = {};
+          if (v) { ['skin', 'mp'].forEach(function (i) { $(i).classList.remove('show'); }); if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); yaw = 0.25; pit = 0.04; zT = zoom = tab === 'wear' ? 0 : 1; hist = []; say(''); Module.mmd.dress.ready.then(draw); Module.mmd.dress.load(true); draw(); size(); zl(); root.focus({ preventScroll: true }); } else { drag = {}; tell(true); }
         }
         var drag = {};
         function inBox(e) { return e.target.closest && e.target.closest('#clBox,#clTop'); }
@@ -6446,11 +6458,15 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         $('clOpen').onclick = function () { show(true); };
         return {
           get: function (c, p) { if (c !== can) { can = c; $('clOpen').style.display = c & 2 ? '' : 'none'; } if (open && !(c & 4) && !lock) show(false); if (!open) return 0; zoom += (zT - zoom) * 0.16; var F = Module.HEAPF32, q = p >> 2; F[q] = yaw; F[q + 1] = pit; F[q + 2] = zoom; F[q + 3] = lay[0]; F[q + 4] = lay[1]; F[q + 5] = lay[2]; F[q + 6] = lay[3]; return 1; },
-          look: function (h, p) { var F = Module.HEAPF32, q = p >> 2, a = L.h ? hx(L.h) : [1, 1, 1], i, j; F[q] = L.h ? 1 : 0; for (i = 0; i < 3; i++) F[q + 1 + i] = a[i]; for (i = 0; i < 2; i++) { F[q + 4 + i * 10] = L.e[i] ? 1 : 0; for (j = 0; j < 3; j++) { a = L.e[i] ? hx(L.e[i][j]) : [0, 0, 0]; F[q + 5 + i * 10 + j * 3] = a[0]; F[q + 6 + i * 10 + j * 3] = a[1]; F[q + 7 + i * 10 + j * 3] = a[2]; } } a = L.s ? hx(L.s) : [0.992, 0.914, 0.910]; F[q + 24] = a[0] / 0.992; F[q + 25] = a[1] / 0.914; F[q + 26] = a[2] / 0.910; F[q + 27] = FR[fr][0]; F[q + 28] = sw; return 1; },
-          say: function (t, bad) { if (open) say(t, bad); }, busy: function (v) { lock = v; draw(); }, show: show, _t: function () { return { open: open, can: can, yaw: yaw, zoom: zoom, lay: lay, L: L, tab: tab }; }
+          code: function () { return { l: L, f: fr, w: sw }; }, clean: function (x) { return x && typeof x === 'object' ? { l: load(x.l), f: FR[x.f] ? +x.f : 2, w: SW[x.w] ? +x.w : 1 } : null; },
+          look: function (h, p) { var L0 = L, f0 = fr, s0 = sw, o = h < 0 ? Module.net && Module.net.dcOf(-1 - h) : null; if (h < 0 && !o) return 0; if (o) { L = o.l; fr = o.f; sw = o.w; } try { return look1(h, p); } finally { L = L0; fr = f0; sw = s0; } },
+          _look: function (h, p) { var F = Module.HEAPF32, q = p >> 2, a = L.h ? hx(L.h) : [1, 1, 1], i, j; F[q] = L.h ? 1 : 0; for (i = 0; i < 3; i++) F[q + 1 + i] = a[i]; for (i = 0; i < 2; i++) { F[q + 4 + i * 10] = L.e[i] ? 1 : 0; for (j = 0; j < 3; j++) { a = L.e[i] ? hx(L.e[i][j]) : [0, 0, 0]; F[q + 5 + i * 10 + j * 3] = a[0]; F[q + 6 + i * 10 + j * 3] = a[1]; F[q + 7 + i * 10 + j * 3] = a[2]; } } a = L.s ? hx(L.s) : [0.992, 0.914, 0.910]; F[q + 24] = a[0] / 0.992; F[q + 25] = a[1] / 0.914; F[q + 26] = a[2] / 0.910; F[q + 27] = FR[fr][0]; F[q + 28] = sw; return 1; },
+          say: function (t, bad) { if (open) say(t, bad); }, busy: function (v) { lock = v; draw(); }, redraw: function () { draw(); }, show: show, _t: function () { return { open: open, can: can, yaw: yaw, zoom: zoom, lay: lay, L: L, tab: tab }; }
         };
       })();
 
+      function look1(h, p) { return Module.closet._look(h, p); }
+      setTimeout(function () { try { Module.mmd.dress.sweep(); } catch (e) {} }, 60000);   // もう見かけない人の姿を片づける
       Module.face = (function () {
         var L = [['おまかせ', '✨'], ['ほほえむ', '🙂'], ['にっこり', '😊'], ['大笑い', '😆'], ['ウィンク', '😉'], ['照れる', '☺️'], ['びっくり', '😲'], ['困る', '😟'], ['悲しい', '😢'], ['怒る', '😠'], ['ジト目', '😒'], ['眠い', '😪'], ['きりっ', '😎'], ['てへっ', '😜']];
         var cur = 0, mask = -1, open = false, was = false, till = 0, hint = 0, hintT = 0, can = false, vis = false, box = $('facePan'), B = $('faceBtn');
@@ -6632,7 +6648,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         function partKind(m) { var n = m.mat.map(function (x) { return x.n; }); function h(x) { return n.indexOf(x) >= 0; } var r = []; if (h('顔') && h('瞳左') && h('瞳右')) r.push('head'); if (n.some(function (x) { return /髪/.test(x); })) r.push(n.some(function (x) { return /顔|face|体|肌|服/i.test(x); }) ? 'x' : 'hair'); if (h('肌') && (h('服1') || h('服2'))) r.push('wear'); return r.length === 1 && r[0] !== 'x' ? r[0] : ''; }
         // 部品は 1 つずつ端末に置く：parts = 番号 → { k: 頭・髪・衣装, t: 名前 }、'p:' + 番号 = 中身、combo = いまの組み合わせ
         var PN = { head: '頭', hair: '髪', wear: '衣装' }, parts = {}, combo = {}, partsReady = store('readonly', function (s) { return s.get('parts'); }).then(function (x) { if (x) parts = x; return store('readonly', function (s) { return s.get('combo'); }); }).then(function (x) { if (x) combo = x; }).catch(function () {});
-        function partUi(t, bad) { $('dressSt').textContent = t || ''; if (Module.closet) Module.closet.say(t, bad); }
+        function partUi(t, bad) { if (quiet) return; $('dressSt').textContent = t || ''; if (Module.closet) Module.closet.say(t, bad); }
         function dressBusy(v) { busy = v; $('dressSel').disabled = v; $('mmdSel').disabled = v; if (Module.closet) Module.closet.busy(v); }
         // zip 1 つを調べて、端末に置く
         function savePart(f) {
@@ -6648,24 +6664,27 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
                 c = c.then(function () { return extract(buf, e); }).then(function (b) { return toPng(e.name, b); }).then(function (b) { if (!b) throw new Error('絵「' + n + '」を読めません'); files.push({ name: n, data: b }); });
               });
               return c.then(function () { return hash(d); }).then(function (h) {
-                var id = k + '-' + h, t = m.title.replace(/^着せ替え_?/, '').replace(k === 'hair' ? /^髪/ : k === 'wear' ? /^衣装/ : /^$/, '') || PN[k], fn = f.name.normalize('NFC').replace(/\.zip$/i, '').replace(k === 'hair' ? /^髪[_ ]*/ : k === 'wear' ? /^衣装[_ ]*/ : /^頭[_ ]*/, ''); if (fn !== f.name.normalize('NFC').replace(/\.zip$/i, '') && /[^\d\s_()（）-]/.test(fn)) t = fn.replace(/_(?=\d)/g, '').replace(/_/g, ' '); parts[id] = { k: k, t: t };   // 一覧の名前は zip の名前から（番号ちがいを見分けられるように）
+                var id = k + '-' + h, t = m.title.replace(/^着せ替え_?/, '').replace(k === 'hair' ? /^髪/ : k === 'wear' ? /^衣装/ : /^$/, '') || PN[k], fn = f.name.normalize('NFC').replace(/\.zip$/i, '').replace(k === 'hair' ? /^髪[_ ]*/ : k === 'wear' ? /^衣装[_ ]*/ : /^頭[_ ]*/, ''); if (fn !== f.name.normalize('NFC').replace(/\.zip$/i, '') && /[^\d\s_()（）-]/.test(fn)) t = fn.replace(/_(?=\d)/g, '').replace(/_/g, ' '); parts[id] = { k: k, t: t }; if (f.box) { parts[id].f = f.box.name; parts[id].s = f.box.sha; }   // 一覧の名前は zip の名前から（番号ちがいを見分けられるように）
                 return store('readwrite', function (s) { s.put(parts, 'parts'); return s.put({ pmx: d, files: files }, 'p:' + id); }).then(function () { return [k, id]; }, function () { delete parts[id]; throw new Error('端末に保存できませんでした。空き容量を確かめてください'); });
               });
             });
           });
         }
         // 3 つを 1 人につないで着る
-        function combine(c) {
-          partUi('1人につないでいます…（数秒かかります）'); var P = [], q = new Promise(function (ok) { setTimeout(ok, 30); });
+        function build(c) {
+          var P = [], q = new Promise(function (ok) { setTimeout(ok, 30); });
           Object.keys(PN).forEach(function (k) { q = q.then(function () { return store('readonly', function (s) { return s.get('p:' + c[k]); }); }).then(function (x) { if (!x) throw new Error(PN[k] + 'のデータが端末に残っていません。zip を選び直してください'); P.push({ k: k, m: pmxRead(x.pmx), files: x.files }); }); });
           return q.then(function () {
             var ttl = '着せ替え（' + P.map(function (x) { return x.m.title.replace(/^着せ替え_?/, ''); }).join('・') + '）', files; tuck(P[2].m); files = [{ name: 'body.pmx', data: pmxJoin(P, ttl) }];
             P.forEach(function (p) { p.files.forEach(function (f) { files.push({ name: p.k + '/' + f.name, data: f.data }); }); });
-            return hash(files[0].data).then(function (id) { return put(id, ttl, files).then(function () {
-              combo = { head: c.head, hair: c.hair, wear: c.wear }; store('readwrite', function (s) { return s.put(combo, 'combo'); }).catch(function () {});
-              tries[id] = 0; if (S[id] && S[id].st === 'failed') delete S[id]; dressBusy(false); partUi('この端末の中だけに登録しました'); select(id);
-            }); });
+            return hash(files[0].data).then(function (id) { return { id: id, ttl: ttl, files: files }; });
           });
+        }
+        function combine(c) {
+          partUi('1人につないでいます…（数秒かかります）'); return build(c).then(function (r) { var id = r.id; return put(id, r.ttl, r.files).then(function () {
+              combo = { head: c.head, hair: c.hair, wear: c.wear }; store('readwrite', function (s) { return s.put(combo, 'combo'); }).catch(function () {});
+              tries[id] = 0; if (S[id] && S[id].st === 'failed') delete S[id]; dressBusy(false); partUi('着替えました'); select(id);
+            }); });
         }
         function pickParts(list) {
           if (busy || !list.length) return; dressBusy(true); partUi('開いています…'); var now = {}, c = partsReady;
@@ -6676,9 +6695,64 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
             half = {}; return combine(w);
           }).catch(function (e) { half = {}; dressBusy(false); partUi('つなげませんでした：' + (e && e.message || e), true); });
         }
-        var half = {};
+        var half = {}, PB = { files: [], pics: {}, rd: null, st: '', t: 0 };
+        function kindOf(n) { return /^髪/.test(n) ? 'hair' : /^衣装/.test(n) ? 'wear' : /^頭/.test(n) ? 'head' : ''; }
+        function setParts(L) {
+          PB.files = []; PB.pics = {}; PB.rd = null;
+          L.forEach(function (x) { var n = x.name.normalize('NFC'), m = /^(.*)\.(zip|png|jpe?g|webp)$/i.exec(n), k; if (/^readme\.(md|txt)$/i.test(n)) PB.rd = x; if (!m) return; if (!/zip/i.test(m[2])) { PB.pics[m[1]] = partUrl(x); return; } if ((k = kindOf(n))) PB.files.push({ name: n, url: partUrl(x), sha: x.sha, size: x.size, base: m[1], k: k, label: m[1].replace(/^(髪|衣装|頭)[_ ]*(?=\D)/, '').replace(/_(?=\d)/g, '').replace(/_/g, ' ') || PN[k] }); });
+          PB.files.sort(function (a, b) { return a.base.localeCompare(b.base, 'ja', { numeric: true }); });
+        }
+        function partUrl(x) { return 'parts/' + encodeURIComponent(x.name) + '?v=' + String(x.sha || '').slice(0, 10); }
+        function partId(f) { return Object.keys(parts).filter(function (i) { return parts[i].k === f.k && parts[i].f === f.name && parts[i].s === f.sha; })[0]; }
+        function shown() { ptTop(); if (Module.closet) Module.closet.redraw(); }
+        function loadParts(force) {
+          var now = Date.now(), c = null; try { c = JSON.parse(localStorage.getItem('part_box') || 'null'); } catch (e) {} if (c && c.repo !== REPO) c = null;
+          if (c && !PB.st) { setParts(c.list); PB.st = 'ok'; shown(); } if (c && !force && now - c.t < 120000 || PB.t && now - PB.t < 15000) return Promise.resolve();
+          PB.t = now; if (!PB.st) PB.st = 'loading';
+          return fetch('https://api.github.com/repos/' + REPO + '/contents/parts', { cache: 'no-store' }).then(function (r) { if (r.status === 404) return []; if (!r.ok) throw 0; return r.json(); }).then(function (L) {
+            L = L.filter(function (x) { return x.type === 'file' || !x.type; }).map(function (x) { return { name: x.name, sha: x.sha, size: x.size }; }); setParts(L); PB.st = 'ok'; try { localStorage.setItem('part_box', JSON.stringify({ repo: REPO, t: now, list: L })); } catch (e) {}
+            return partsReady.then(function () {   // 箱から外された部品は、この端末からも消す
+              var lost = Object.keys(parts).filter(function (i) { return parts[i].f && !PB.files.some(function (f) { return f.name === parts[i].f; }); }), worn = lost.some(function (i) { return combo[parts[i].k] === i; }); if (!lost.length || busy) return;
+              lost.forEach(function (i) { var k = parts[i].k; delete parts[i]; if (combo[k] === i) delete combo[k]; store('readwrite', function (q) { q.put(parts, 'parts'); q.put(combo, 'combo'); return q.delete('p:' + i); }).catch(function () {}); });
+              if (worn) { var was = M.own && /^着せ替え/.test(M.own.title); Object.keys(have).forEach(function (i) { if (/^着せ替え（/.test(have[i])) remove(i); }); if (was) toast('着ていた部品が箱から外されたので、いつもの姿に戻しました'); }
+            });
+          }).then(shown).catch(function () { if (PB.st !== 'ok') PB.st = 'ng'; shown(); });
+        }
+        function fetchPart(f) {   // 端末になければ取ってきて、番号を返す
+          var i = partId(f); if (i) return Promise.resolve(i);
+          return savePart({ name: f.name, box: f, arrayBuffer: function () { return getSkin({ url: f.url, size: f.size }, function (t) { partUi(PN[f.k] + '「' + f.label + '」を' + t); }); } }).then(function (x) { if (x[0] !== f.k) throw new Error('「' + f.name + '」の中身は' + PN[x[0]] + 'です。箱のファイルの名前を確かめてください'); return x[1]; });
+        }
+        // f に選んだ部品（なければ、足りないところだけ箱の最初の部品で埋める）
+        function wearParts(f) {
+          if (busy) return Promise.resolve(); dressBusy(true); partUi('用意しています…'); var c = {}, q = partsReady;
+          Object.keys(PN).forEach(function (k) { q = q.then(function () { if (f && f.k === k) return fetchPart(f); if (parts[combo[k]]) return combo[k]; var d = PB.files.filter(function (x) { return x.k === k; })[0]; if (!d) throw new Error('箱に' + PN[k] + 'が入っていません'); return fetchPart(d); }).then(function (i) { c[k] = i; }); });
+          return q.then(function () { return combine(c); }).catch(function (e) { dressBusy(false); partUi('着替えられませんでした：' + (e && e.message || e), true); });
+        }
+        function ptTop() {
+          var all = Object.keys(PN).every(function (k) { return PB.files.some(function (f) { return f.k === k; }); }) || Object.keys(PN).every(function (k) { return parts[combo[k]]; }), on = M.own && /^着せ替え/.test(M.own.title); $('ptTop').style.display = all ? '' : 'none'; if (!all) return;
+          var h = PB.files.filter(function (f) { return f.k === 'head' && PB.pics[f.base]; })[0] || PB.files.filter(function (f) { return f.k === 'hair' && PB.pics[f.base]; })[0]; $('ptPic').style.backgroundImage = h ? 'url("' + PB.pics[h.base] + '")' : ''; var b = $('ptWear'); b.textContent = on ? 'クローゼットを開く' : '着る'; b.disabled = busy; b.onclick = on ? function () { $('clOpen').onclick(); } : function () { b.disabled = true; wearParts(null).then(ptTop); };
+        }
+        // 着せ替えで作った姿は、新しい 2 つだけ残す（端末の空きとメモリのため）。近くの人やキャラが使っているものは消さない
+        function tidy(id) {
+          if (!/^着せ替え（/.test(have[id] || '')) return; var L = []; try { L = JSON.parse(localStorage.getItem('dress_recent') || '[]'); } catch (e) {} L = [id].concat(L.filter(function (x) { return x !== id; })).slice(0, 2); try { localStorage.setItem('dress_recent', JSON.stringify(L)); } catch (e) {}
+          setTimeout(function () { sweep(id); }, 3000);
+        }
+        function sweep(id) {
+          if (busy) return; var L = []; try { L = JSON.parse(localStorage.getItem('dress_recent') || '[]'); } catch (e) {} var bd = ''; try { bd = JSON.stringify(Module.buddy && Module.buddy.pres() || ''); } catch (e) {} Object.keys(have).forEach(function (x) { if (/^着せ替え（/.test(have[x]) && L.indexOf(x) < 0 && !(M.own && M.own.id === x) && bd.indexOf(x) < 0 && !Object.keys(st.pm || {}).some(function (k) { return st.pm[k].id === x; })) remove(x); });
+        }
+        // ほかの人の着せ替え：箱から同じ部品を取って組み立てる。できたものの番号が、その人の番号と同じときだけ使う
+        function dressGet(id, p) {
+          var a = autoTry[id] || (autoTry[id] = { n: 0, t: 0 }); if (busy || a.n >= 3 || Date.now() - a.t < 15000) return; a.t = Date.now();
+          var F = p.map(function (q) { return PB.files.filter(function (f) { return f.name === q[0] && f.sha.slice(0, 10) === q[1]; })[0]; }); if (PB.st !== 'ok' || F.some(function (f) { return !f; })) { a.l = (a.l || 0) + 1; if (a.l < 4) loadParts(true); return; }
+          a.n++; dressBusy(true); quiet = true; if (Module.closet) Module.closet.say('ほかの人の姿を用意しています…'); var c = {}, q = partsReady; F.forEach(function (f) { q = q.then(function () { return fetchPart(f); }).then(function (i) { c[f.k] = i; }); });
+          q.then(function () { return build(c); }).then(function (r) { if (r.id !== id) { a.n = 3; throw new Error('番号がちがいます'); } return put(id, r.ttl, r.files); }).catch(function (e) { console.warn('ほかの人の着せ替え：' + (e && e.message || e)); }).then(function () { quiet = false; dressBusy(false); if (Module.closet) Module.closet.say(''); ui(); });
+        }
+        var quiet = false;
         M.dress = {
-          list: function (k) { return Object.keys(parts).filter(function (id) { return parts[id].k === k; }).map(function (id) { return { id: id, t: parts[id].t, on: combo[k] === id }; }); },
+          get: dressGet, sweep: function () { sweep(M.own ? M.own.id : ''); }, code: function () { var L = Object.keys(PN).map(function (k) { var q = parts[combo[k]]; return q && q.f ? [q.f, q.s.slice(0, 10)] : null; }); return L.every(Boolean) ? L : null; },
+          load: loadParts, state: function () { return PB.st; }, readme: function () { return PB.rd ? fetch(partUrl(PB.rd)).then(function (r) { if (!r.ok) throw 0; return r.text(); }) : null; },
+          box: function (k) { return PB.files.filter(function (f) { return f.k === k; }).map(function (f) { var i = partId(f); return { t: f.label, pic: PB.pics[f.base] || '', size: f.size, have: !!i, on: !!i && combo[k] === i, go: function () { wearParts(f); } }; }); },
+          list: function (k) { return Object.keys(parts).filter(function (id) { return parts[id].k === k && !parts[id].f; }).map(function (id) { return { id: id, t: parts[id].t, on: combo[k] === id }; }); },
           use: function (k, id) { if (busy || !parts[id] || combo[k] === id) return; var c = { head: combo.head, hair: combo.hair, wear: combo.wear }; c[k] = id; dressBusy(true); combine(c).catch(function (e) { dressBusy(false); partUi('替えられませんでした：' + (e && e.message || e), true); }); },
           drop: function (id) { if (busy || !parts[id] || combo[parts[id].k] === id) return; delete parts[id]; store('readwrite', function (s) { s.put(parts, 'parts'); return s.delete('p:' + id); }).catch(function () {}); },
           add: function () { $('dressSel').onclick(); }, ready: partsReady
@@ -6734,7 +6808,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
           M.sel = id;
           busy = false; $('mmdSel').disabled = false;
           M.own = { id: id, title: have[id] || 'モデル' };
-          say('使っています：' + M.own.title); $('mmdDel').style.display = ''; toast('モデルを読み込みました');
+          say('使っています：' + M.own.title); tidy(id); ptTop(); $('mmdDel').style.display = ''; toast('モデルを読み込みました');
           store('readwrite', function (x) { return x.put(id, 'sel'); }).catch(function () {});
           if (st.ch && st.joined) st.ch.track(mePres());
           ui();
@@ -6742,7 +6816,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         function select(id) { busy = true; $('mmdSel').disabled = true; $('mmdPick').innerHTML = ''; say('読み込んでいます…（数秒かかります）');
           var s = S[id]; if (s && s.st === 'ready') { M.q.push(s.h * 10 + 1); using(id); } else { if (s && s.st === 'failed') s.st = ''; ensure(id, true); } }
         function unuse() {
-          M.q.push(2); mark(false); M.own = null; M.sel = null; say('使っていません'); $('mmdDel').style.display = 'none'; $('mmdPick').innerHTML = '';
+          M.q.push(2); mark(false); M.own = null; M.sel = null; say('使っていません'); $('mmdDel').style.display = 'none'; $('mmdPick').innerHTML = ''; setTimeout(ptTop, 0);
           store('readwrite', function (x) { return x.delete('sel'); }).catch(function () {});
           if (st.ch && st.joined) st.ch.track(mePres());
           ui();
@@ -6824,7 +6898,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
             box.appendChild(d);
           });
           var pm = st.pm || {}, t = Object.keys(pm).map(function (k) {
-            return '・' + esc(who(k)) + '：「' + esc(pm[k].title) + '」' + (have[pm[k].id] !== undefined ? '（見えます）' : inBox(pm[k].file) ? (autoOn() ? '（近づくと自動で読み込みます）' : '（自動の読み込みを切っています）') : '<b>（同じ zip を登録すると見えます）</b>');
+            return '・' + esc(who(k)) + '：「' + esc(pm[k].title) + '」' + (have[pm[k].id] !== undefined ? '（見えます）' : inBox(pm[k].file) || pm[k].dc && pm[k].dc.p ? (autoOn() ? '（近づくと自動で読み込みます）' : '（自動の読み込みを切っています）') : '<b>（同じ zip を登録すると見えます）</b>');
           });
           if (Module.buddy) Module.buddy.refresh();
           $('mmdPeers').innerHTML = (t.length ? t.join('<br>') : 'いま、モデルを使っている人はほかにいません') + (M.note ? '<div style="margin-top:4px">' + esc(M.note) + '</div>' : '');
@@ -6836,7 +6910,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         M.peers = function () {
           var w = wanted();
           Object.keys(st.pm || {}).forEach(function (k) {
-            var p = st.pm[k]; if (w[p.id] === undefined || told[k + p.id] || (p.file && autoOn())) return; told[k + p.id] = 1;
+            var p = st.pm[k]; if (w[p.id] === undefined || told[k + p.id] || ((p.file || p.dc && p.dc.p) && autoOn())) return; told[k + p.id] = 1;
             toast(who(k) + 'のモデル「' + p.title + '」は、同じ zip を 👥 →「スキンを選ぶ」から登録すると見えます');
           });
           ui();
@@ -6882,7 +6956,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         }
         // 箱の zip を取ってくる。進み具合も出す
         function getSkin(f, tell) {
-          return fetch(skinUrl(f.name, f.sha)).then(function (r) {
+          return fetch(f.url || skinUrl(f.name, f.sha)).then(function (r) {
             if (r.status === 404) throw new Error('まだ公開の準備中です。1〜2分たってから、もう一度押してください');
             if (!r.ok) throw new Error('ダウンロードできません（HTTP ' + r.status + '）');
             if (!r.body || !r.body.getReader) return r.arrayBuffer();
@@ -6916,7 +6990,8 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         // 近くの人が箱のスキンを着ていたら、同じものを箱から取ってくる（中身が本当に同じかは、番号で確かめる）
         function autoGet(id) {
           if (busy || !autoOn() || crashed) return;
-          var pm = st.pm || {}, k = Object.keys(pm).filter(function (x) { return pm[x].id === id && pm[x].file; })[0]; if (!k) return;
+          var pm = st.pm || {}, dk = Object.keys(pm).filter(function (x) { return pm[x].id === id && pm[x].dc && pm[x].dc.p; })[0]; if (dk && M.dress) { M.dress.get(id, pm[dk].dc.p); return; }
+          var k = Object.keys(pm).filter(function (x) { return pm[x].id === id && pm[x].file; })[0]; if (!k) return;
           var f = inBox(pm[k].file); if (!f) { if (!autoTry['l' + id]) { autoTry['l' + id] = 1; loadBox(true); } return; }
           var a = autoTry[id] || (autoTry[id] = { n: 0, t: 0 }); if (a.n >= 3 || Date.now() - a.t < 20000) return;
           a.n++; a.t = Date.now(); boxPick(f, true);
@@ -6953,7 +7028,7 @@ window.AOZORA={"own": [["宇治拾遺物語", "二十話", "AIによる現代語
         M.boxFile = function (id) { return boxOf[id] ? boxOf[id].f : ''; };
         $('autoSkin').checked = autoOn();
         $('autoSkin').onchange = function () { try { localStorage.setItem('skin_auto', this.checked ? '1' : '0'); } catch (e) {} ui(); };
-        $('skinOpen').onclick = function () { $('mp').classList.remove('show'); $('skin').classList.add('show'); $('skinBox').scrollTop = 0; loadBox(true); };
+        $('skinOpen').onclick = function () { $('mp').classList.remove('show'); $('skin').classList.add('show'); $('skinBox').scrollTop = 0; loadBox(true); loadParts(true); partsReady.then(ptTop); };
         $('skinClose').onclick = function () { $('skin').classList.remove('show'); };
         $('skin').onclick = function (e) { if (e.target === this) this.classList.remove('show'); };
         $('terms').onclick = function (e) { if (e.target === this || e.target.tagName === 'BUTTON') this.classList.remove('show'); };
@@ -7989,7 +8064,7 @@ ${String(p?.text??"").slice(0,3e3)}`});if(typeof p?.img==="string"&&/^[A-Za-z0-9
         };
       })();
 
-      Module.net = { pose: pose, send: send, fill: fill, label: label, labelsDone: labelsDone, join: join, leave: leave, _st: st };
+      Module.net = { dress: dress, dcOf: dcOf, pose: pose, send: send, fill: fill, label: label, labelsDone: labelsDone, join: join, leave: leave, _st: st };
     })();
   </script>
 </body>
